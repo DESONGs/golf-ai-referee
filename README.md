@@ -1,8 +1,10 @@
 # GolfRef AI · 第 5 洞
 
+**仅限非商业学习、试用和本地修改。商用及对外分发均须事先取得书面授权。** [查看许可](LICENSE) · [申请授权](https://github.com/DESONGs/golf-ai-referee/issues/new?title=GolfRef%20AI%20授权申请)
+
 一颗白球停在砖铺面上，球童问「往哪里抛？」在裁判长工作台上，先看原球位和旗杆方向，再核对 AI 建议，最后决定签发、暂缓或改判。
 
-**[下载完整项目 ZIP](https://github.com/DESONGs/golf-ai-referee/archive/refs/heads/design/hole-05.zip)** · [演示视频](prototype/GolfRef-05.mp4) · [产品设计与操作图解](design/README.md)
+**[下载完整项目 ZIP](https://github.com/DESONGs/golf-ai-referee/archive/refs/heads/main.zip)** · [演示视频](prototype/GolfRef-05.mp4) · [产品设计与操作图解](design/README.md)
 
 解压后用 Chrome 打开 **`prototype/GolfRef-05.html`**。若只想试用，点击 [单文件原型](prototype/GolfRef-05.html) 后选择 Download raw file，保存并双击打开。GitHub 文件页不会执行交互脚本。
 
@@ -31,4 +33,8 @@ node tests/report.cjs
 
 ### 使用边界
 
-页面以本地状态模拟角色协作，刷新或切换章节会重载记录。没有在线 AI 推理、真实消息投递或手机 AR 测距。现场影像仅供授权范围内复核。单案数据不能代表球场整体准确率。
+页面以本地状态模拟角色协作，刷新或切换章节会重载记录。没有在线 AI 推理、真实消息投递或手机 AR 测距。单案数据不能代表球场整体准确率。
+
+### 授权范围
+
+商业产品、客户交付和企业内部业务运营均须先取得书面授权。即使免费，也须另行获准后才能对外分发原版或修改版。现场影像、原声和品牌标志仅限随项目本地展示。GitHub 服务条款允许的查看和 Fork 权利保留。第三方内容遵循[各自许可](THIRD_PARTY_NOTICES.md)。

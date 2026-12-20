@@ -1,5 +1,7 @@
 # Turnsu × GolfRef AI — 高尔夫规则 AI 辅助执裁原型
 
+[项目许可](../LICENSE) · 仅限非商业学习、试用和本地修改。商用及对外分发须事先取得书面授权。
+
 基于 **Turnsu Design System v3.3**（全面「去卡片化」无框平铺画布 × TDesign Token 契约 × Series 04 `agent` 智能编排系 × 原版灵猫与 `t` 矢量标志）构建的双端交互前端原型。
 
 ## 目录结构
