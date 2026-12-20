@@ -1,0 +1,76 @@
+#app .gridCase:not(.compact) video{height:260px;width:146.25px}
+#app .gridCase:not(.compact) .cuts button{padding:7px 0}
+#app .gridCase:not(.compact) .cuts{padding:10px 16px}
+#app .gridCase .cuts button em{line-height:1.4}
+#app .initial05{padding:19px 23px 14px}
+#app .kline,#app .eyeline,#app .headline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#app .kline strong{font-weight:600;color:var(--turnsu-orange-text);font-size:13px}
+#app .kline span,#app .eyeline span{font-size:12px;color:var(--td-text-color-secondary)}
+#app .headline{margin-top:9px}
+#app .headline h3{font-size:24px;line-height:1.35;letter-spacing:-.025em;font-weight:620;margin:0}
+#app .headline b{font-size:23px;color:var(--td-success-color);font-weight:580}
+#app .recc{margin:7px 0 0;font-size:15px;line-height:1.6;font-weight:550}
+#app .why,#app .verification{padding-top:13px;margin-top:14px;border-top:1px solid var(--td-hairline)}
+#app .why p,#app .mobile-rec p,#app .fieldInstruction p{font-size:13px;line-height:1.68;color:var(--td-text-color-primary);margin:0}
+#app .why strong{font-weight:600}
+#app .why p+p,#app .mobile-rec p{margin-top:9px}
+#app .eyeline strong{font-size:14px;font-weight:600;line-height:1.5}
+#app .verification ol{list-style:none;margin:10px 0 0;padding:0}
+#app .verification li{display:flex;align-items:baseline;gap:10px;font-size:13px;line-height:1.55;margin-top:7px}
+#app .verification li b{flex:none;font-weight:550;color:var(--turnsu-orange-text)}
+#app .verification li span{color:var(--td-text-color-primary)}
+#app .fieldInstruction{padding:12px 14px}
+#app .fieldInstruction p{margin-top:6px}
+#app .fieldWrap{padding:0 23px 15px}
+#app .mobileplate{display:none}
+#app .report{padding:13px 0 15px;margin:0}
+#app .report .eyeline{margin-bottom:10px}
+#app .shotPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app .shotPair figure{margin:0;min-width:0}
+#app .shotPair figure>div{position:relative;overflow:hidden;background:#272520;border-radius:6px;aspect-ratio:720/510;width:100%}
+#app .shotPair figure img{width:100%;position:absolute;height:auto;display:block}
+#app .shotPair figure.ballShot img{top:-103.72549%}
+#app .shotPair figure.cartShot img{top:-43.13725%}
+#app .shotPair svg{position:absolute;inset:0;width:100%;height:100%}
+#app .shotPair figcaption{display:flex;gap:10px;margin-top:6px;align-items:center;font-size:12px;font-weight:500}
+#app .shotPair time{color:var(--td-text-color-secondary);font-size:11px;font-family:ui-monospace,monospace}
+#app .report p.compare{margin:11px 0 6px;font-weight:500;font-size:13px;color:var(--td-text-color-primary)}
+#app .compare b{font:600 12px/18px -apple-system,sans-serif;display:inline-block;border-radius:50%;color:white;width:18px;margin:0 6px 0 0;text-align:center}
+#app .compare b.A{background:#086549}#app .compare b.B{background:#995409;margin-left:7px}
+#app .report p.muted,#app .mobileplate>p{color:var(--td-text-color-secondary);font-size:12px;margin:5px 0 7px;line-height:1.6}
+#app .report .refs{margin-top:8px}
+#app .mobile-rec{margin-block:8px 15px;padding:12px}
+#app .mobile-rec .eyeline strong{color:var(--turnsu-orange-text);font-size:13px}
+#app .mobile-rec p{font-size:13px}
+#app .ts-device-surface:has(.mobile-rec) .gridCase.compact video{height:180px;width:102px}
+#app .ts-device-surface:has(.mobile-rec) .gridCase.compact .cuts button{padding-block:5px}
+#app .ts-device-surface:has(.mobile-rec) .gridCase.compact .cuts p{display:none}
+#app .ts-device-surface:has(.mobile-rec) .overflow-y-auto>.py-4{padding-block:9px}
+#app .ts-device-surface:has(.mobile-rec) .ts-agent-gate .eyeline span{font-size:11px}
+#app .desk-grid .ts-row .mono{font-size:11px}
+@media(min-width:1024px) and (max-height:900px){
+#app .gridCase:not(.compact) video{height:216px;width:122px}
+#app .gridCase:not(.compact) .cuts button{padding-block:4px}
+#app .gridCase:not(.compact) .cuts button em{display:none}
+#app .desk-grid section>.py-4,#app .desk-grid section .custom-scroll>.py-4{padding-block:10px}
+#app .initial05{padding:13px 17px}
+#app .fieldWrap{padding:0 17px 12px}
+#app .why,#app .verification{padding-top:10px;margin-top:10px}
+#app .why p,#app .fieldInstruction p,#app .verification li{font-size:12.5px;line-height:1.53}
+#app .verification li{margin-top:5px}
+#app .initial05 .recc{font-size:14px}
+#app .report .shotPair{max-width:412px}
+#app .report .eyeline{margin-bottom:7px}
+#app .report p.compare{margin-top:7px}
+}
+@media(max-width:1023px){
+#app .initial05{padding:14px 16px}
+#app .mobileplate{display:block;margin-top:12px}
+#app .fieldWrap{padding:0 16px 14px}
+#app .kline span,#app .eyeline span{font-size:11px}
+#app .initial05 .headline h3{font-size:22px}
+#app .initial05 .recc{font-size:14px}
+#app .report .compare{font-size:12px}
+#app .shotPair figcaption{gap:6px;font-size:11px}
+#app .shotPair time{font-size:10px}
+}
