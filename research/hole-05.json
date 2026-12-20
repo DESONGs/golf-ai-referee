@@ -1,0 +1,330 @@
+{
+  "about": "第 5 洞回放样例。由本地实测日志、上次读片与现场陈述整理，未通过 AR 手机或在线 LLM 执行。null 表示未观测或无法验证，不等于 0 或否。精简字段是给裁判系统的建议输入。",
+  "case_id": "GolfRef-05",
+  "hole": 5,
+  "source": {
+    "sha256": "d37bb7790aa304dfeae6408d4fa2ff231d9d9ea038f3c3af0395e9f619ac1e42",
+    "container": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "hevc",
+          "codec_type": "video",
+          "width": 720,
+          "height": 1280,
+          "r_frame_rate": "29/1",
+          "nb_frames": "350"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "r_frame_rate": "0/0",
+          "nb_frames": "521"
+        }
+      ],
+      "format": {
+        "duration": "12.097596",
+        "size": "2004458"
+      }
+    },
+    "frame_origin": 0,
+    "pixel_convention": "720×1280 竖屏，左上为原点，x 向右、y 向下。xywh 为左上角与宽高。时间按帧号/29。"
+  },
+  "measured_on_mac": {
+    "ball_detection": {
+      "model": "Golf-Ball-Broadcast-Model / golfballyolov8n.pt",
+      "size": 640,
+      "confidence_min": 0.25,
+      "observations": [
+        {
+          "frame": 171,
+          "seconds": 5.8966,
+          "bbox_xywh_px": [
+            651.1465,
+            804.7332,
+            15.5746,
+            14.9297
+          ],
+          "center_px": [
+            658.934,
+            812.198
+          ],
+          "center_x_pct": 91.52,
+          "detection_score": 0.3055
+        },
+        {
+          "frame": 172,
+          "seconds": 5.931,
+          "bbox_xywh_px": [
+            658.6118,
+            809.5627,
+            16.0156,
+            15.8818
+          ],
+          "center_px": [
+            666.62,
+            817.504
+          ],
+          "center_x_pct": 92.59,
+          "detection_score": 0.4883
+        },
+        {
+          "frame": 174,
+          "seconds": 6.0,
+          "bbox_xywh_px": [
+            669.3358,
+            823.4214,
+            15.6272,
+            15.2776
+          ],
+          "center_px": [
+            677.149,
+            831.06
+          ],
+          "center_x_pct": 94.05,
+          "detection_score": 0.3741
+        },
+        {
+          "frame": 177,
+          "seconds": 6.1034,
+          "bbox_xywh_px": [
+            670.1813,
+            847.2356,
+            16.597,
+            15.6111
+          ],
+          "center_px": [
+            678.48,
+            855.041
+          ],
+          "center_x_pct": 94.23,
+          "detection_score": 0.3829
+        },
+        {
+          "frame": 178,
+          "seconds": 6.1379,
+          "bbox_xywh_px": [
+            661.4928,
+            853.1504,
+            16.0035,
+            15.634
+          ],
+          "center_px": [
+            669.495,
+            860.967
+          ],
+          "center_x_pct": 92.99,
+          "detection_score": 0.5213
+        },
+        {
+          "frame": 179,
+          "seconds": 6.1724,
+          "bbox_xywh_px": [
+            650.9816,
+            863.4795,
+            16.5391,
+            16.2671
+          ],
+          "center_px": [
+            659.251,
+            871.613
+          ],
+          "center_x_pct": 91.56,
+          "detection_score": 0.5817
+        },
+        {
+          "frame": 181,
+          "seconds": 6.2414,
+          "bbox_xywh_px": [
+            650.0577,
+            882.6873,
+            16.5231,
+            16.0288
+          ],
+          "center_px": [
+            658.319,
+            890.702
+          ],
+          "center_x_pct": 91.43,
+          "detection_score": 0.3719
+        }
+      ],
+      "score_meaning": "检测分数，未经本任务校准，不代表判法正确率。"
+    },
+    "optical_flow": {
+      "start_frame": 174,
+      "end_frame": 163,
+      "tracked_center_px": [
+        526.96,
+        793.33
+      ],
+      "prior_review_px": [
+        526,
+        792
+      ],
+      "difference_px": 1.64,
+      "metric_error_m": null
+    },
+    "generic_segmentation": {
+      "model": "FastSAM-s",
+      "size": 640,
+      "label": "object",
+      "probe_note": "探针由研究者指定，前两点沿用历史标记，各候选均无草地或路沿类别。",
+      "mask_count_frame_349": 91,
+      "probes": {
+        "A": {
+          "frame": 349,
+          "probe_px": [
+            97,
+            626
+          ],
+          "masks": [
+            {
+              "id": 1,
+              "score": 0.8381,
+              "area_px": 506031
+            },
+            {
+              "id": 73,
+              "score": 0.2922,
+              "area_px": 31355
+            }
+          ]
+        },
+        "B": {
+          "frame": 349,
+          "probe_px": [
+            579,
+            499
+          ],
+          "masks": [
+            {
+              "id": 2,
+              "score": 0.7631,
+              "area_px": 74285
+            },
+            {
+              "id": 46,
+              "score": 0.4103,
+              "area_px": 74531
+            }
+          ]
+        },
+        "paving": {
+          "frame": 349,
+          "probe_px": [
+            360,
+            780
+          ],
+          "masks": [
+            {
+              "id": 1,
+              "score": 0.8381,
+              "area_px": 506031
+            }
+          ]
+        },
+        "ball_center": {
+          "frame": 174,
+          "probe_px": [
+            677,
+            831
+          ],
+          "masks": [
+            {
+              "id": 0,
+              "score": 0.9468,
+              "area_px": 585362
+            }
+          ]
+        }
+      }
+    },
+    "ground_alignment": {
+      "method": "连续地面单应性敏感性试验",
+      "runs": 12,
+      "reached_last_frame": 11,
+      "reliable": false,
+      "reason": "投影对取景范围和步长敏感，未得到可信的米制距离。"
+    }
+  },
+  "reviewed_inputs": {
+    "visual_review": {
+      "frames": [
+        163,
+        174
+      ],
+      "observation": "可见白球位于砖铺面，是否属一般区域和铺面的规则定性尚待核实。",
+      "source": "上次读片及本次画面复核"
+    },
+    "candidate_labels": {
+      "frame": 349,
+      "A": "车旁近侧草肩",
+      "B": "路对面的草地",
+      "source": "上次讨论沿用的人工区域标记，非模型分类"
+    },
+    "reported_hole_direction": {
+      "source": "用户现场补充",
+      "value": "远处人群方向",
+      "surveyed": false
+    }
+  },
+  "ar_session": {
+    "available": false,
+    "tracking_state": null,
+    "pose_camera_to_anchor_m": null,
+    "camera_intrinsics_px": null,
+    "depth_map": null,
+    "depth_quality": null,
+    "return_check_error_m": null
+  },
+  "geometry": {
+    "ball_ground_xyz_m": null,
+    "curb_polylines_m": null,
+    "hole_bearing_local_deg": null,
+    "hole_bearing_error_deg": null,
+    "hole_distance_m": null,
+    "candidates": [
+      {
+        "label": "A",
+        "spot_local_m": null,
+        "distance_to_ball_m": null,
+        "distance_change_to_hole_m": null,
+        "no_nearer": null,
+        "stance_clear": null,
+        "swing_clear": null
+      },
+      {
+        "label": "B",
+        "spot_local_m": null,
+        "distance_to_ball_m": null,
+        "distance_change_to_hole_m": null,
+        "no_nearer": null,
+        "stance_clear": null,
+        "swing_clear": null
+      }
+    ],
+    "nearest_complete_relief_point": null
+  },
+  "missing": [
+    "当天有效当地规则及铺面定性",
+    "同一局部坐标下的原球和两侧路沿",
+    "原球至真实洞口的方向及不确定范围",
+    "没有妨碍时合理的站位、球杆和挥杆是否完全不受影响"
+  ],
+  "proposed_handoff": {
+    "source": "研究者示范，未执行线上工具、未签发",
+    "candidate_rules": [
+      "16.1a",
+      "16.1b",
+      "14.3"
+    ],
+    "local_rules_version": null,
+    "allow_exact_spot": false,
+    "allow_auto_issue": false,
+    "referee_draft": "若球位于一般区域、铺面属可补救的不可移动妨碍物且无排除情形，倾向可选免罚补救。按现场指认可先核 A，同时比较其他合规点。原片不能确认 A 最近、不更近洞或完全脱离。",
+    "caddie_pending": "正在核查。请在同一段画面内拍清白球、两侧路沿，并指认洞口方向。",
+    "issued_text": null
+  }
+}

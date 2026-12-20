@@ -1,0 +1,137 @@
+/**
+ * Turnsu Design System v3.3 — Borderless Flat Canvas & TDesign-Aligned Token Sheet
+ *
+ * ============================================================================
+ * CORE DESIGN SYSTEM LAWS
+ * ============================================================================
+ * 1. 全面「去卡片化」（Borderless Flat Canvas — Linear / Apple Mail Grammar）:
+ *    - Continuous pure flat canvas (`#FFFFFF` / dark `#191816`).
+ *    - NO card-in-card boxes, NO screenfuls of bordered rectangles, NO heavy pills.
+ *    - Structure via 1px hairline rules (`--ts-hairline` / `--td-hairline`) and
+ *      generous whitespace (`--ts-section-gap: 96px`).
+ *    - Single Focal Surface Rule: at most ONE softly-framed product preview canvas
+ *      per landing/marketing page; internal rows remain borderless full-bleed hairlines.
+ * 2. Turnsu v3.2 Canonical Brand Laws Preserved:
+ *    - Original Cat + "t" SVG (`turnsu-lockup.svg` / `turnsu-lockup-light.svg`), `#FD7106`.
+ *    - Dual Accessible Primary Buttons (NO muddy brown `#C45200` / `#D85D16`!):
+ *      * Default Primary Action: Carbon Ink `#121211` bg + `#FFFFFF` text (16.8:1 AAA)
+ *      * Brand Accent Action: Turnsu Orange `#FD7106` bg + `#17100A` text (6.76:1 AA+)
+ *    - Never put small white text on `#FD7106`.
+ */
+
+:root {
+  /* ==========================================================================
+   * 1. Turnsu Canonical Brand Colors (v3.2+ Official — Mapped to TDesign Tokens)
+   * ========================================================================== */
+  --turnsu-logo-orange: #fd7106;
+  --turnsu-brand-ink: #17100a; /* High-contrast text ON #FD7106 (6.76:1) */
+  --turnsu-ink: #121211;       /* Primary carbon button bg & headline ink (16.8:1) */
+  --turnsu-paper: #f5f2ed;
+
+  --td-brand-color-1: #fff5eb;
+  --td-brand-color-2: #ffe4cc;
+  --td-brand-color-3: #ffc694;
+  --td-brand-color-4: #ff9b50;
+  --td-brand-color-5: #fd7106; /* Canonical Turnsu Orange */
+  --td-brand-color-6: #e86200; /* Hover state on brand surface */
+  --td-brand-color-7: #121211; /* Default Primary Action (Carbon Ink AAA) */
+  --td-brand-color-8: #2c2a27; /* Carbon Ink Hover */
+
+  --td-brand-color: var(--turnsu-logo-orange);
+  --td-action-primary-bg: var(--turnsu-ink);
+  --td-action-primary-hover: #2c2a27;
+  --td-action-primary-text: #ffffff;
+  --td-action-brand-bg: var(--turnsu-logo-orange);
+  --td-action-brand-hover: #ea6500;
+  --td-action-brand-text: var(--turnsu-brand-ink);
+
+  /* Accessible dark-orange text ink on white (for subtle inline numbers/kicker only) */
+  --turnsu-orange-text: #b84b00;
+
+  /* ==========================================================================
+   * 2. Functional / Semantic Dot Colors (6px Inline Dots — No Heavy Pills)
+   * ========================================================================== */
+  --td-success-color: #08784f;
+  --td-info-color: #1d5bd6;
+  --td-warning-color: #b4690e;
+  --td-error-color: #c92532;
+
+  /* ==========================================================================
+   * 3. Borderless Flat Canvas & Ultra-Fine Hairlines (Linear / Apple Mail × TDesign)
+   * ========================================================================== */
+  --td-gray-color-1: #fafafa;
+  --td-gray-color-2: #f3f3f3;
+  --td-gray-color-3: #eaeaea;
+  --td-gray-color-4: #dcdcdc;
+  --td-gray-color-6: #a6a6a6;
+  --td-gray-color-7: #8b8b8b;
+  --td-gray-color-9: #5e5e5e;
+  --td-gray-color-12: #2c2c2c;
+  --td-gray-color-14: #121211;
+
+  --td-bg-color-page: #ffffff;
+  --td-bg-color-container: #ffffff;
+  --td-bg-color-subtle: #fafafa;
+  --td-bg-color-row-hover: rgba(18, 18, 17, 0.022);
+  --td-bg-color-row-active: rgba(253, 113, 6, 0.05);
+
+  /* 1px Hairline Dividers (Replaces All Card Boxes) */
+  --ts-hairline-subtle: rgba(18, 18, 17, 0.06);
+  --ts-hairline: rgba(18, 18, 17, 0.09);
+  --ts-hairline-strong: rgba(18, 18, 17, 0.16);
+  --td-hairline-subtle: var(--ts-hairline-subtle);
+  --td-hairline: var(--ts-hairline);
+  --td-hairline-strong: var(--ts-hairline-strong);
+  --td-component-stroke: var(--ts-hairline);
+  --td-component-border: var(--ts-hairline-strong);
+
+  /* Text Hierarchy */
+  --td-text-color-primary: #121211;
+  --td-text-color-secondary: rgba(18, 18, 17, 0.6);
+  --td-text-color-placeholder: rgba(18, 18, 17, 0.4);
+  --td-text-color-disabled: rgba(18, 18, 17, 0.25);
+  --td-text-color-anti: #ffffff;
+
+  /* ==========================================================================
+   * 4. Typography Tokens (TDesign Scale)
+   * ========================================================================== */
+  --td-font-family: 'PingFang SC', 'Inter', -apple-system, BlinkMacSystemFont,
+    'HarmonyOS Sans SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --td-font-family-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  --td-font-size-body-small: 12px;
+  --td-font-size-body-medium: 14px;
+  --td-font-size-body-large: 16px;
+  --td-font-size-title-large: 20px;
+  --td-font-size-headline-medium: 28px;
+  --td-font-size-display-large: 46px;
+
+  --td-line-height-body-small: 20px;
+  --td-line-height-body-medium: 22px;
+  --td-line-height-body-large: 26px;
+
+  /* ==========================================================================
+   * 5. Radius, Single-Canvas Shadow & Whitespace Rhythm (8px Base)
+   * ========================================================================== */
+  --td-radius-small: 2px;
+  --td-radius-default: 6px;
+  --td-radius-medium: 8px;
+  --td-radius-large: 10px;
+  --td-radius-circle: 50%;
+
+  --td-shadow-canvas: 0 1px 2px rgba(18, 18, 17, 0.04), 0 12px 32px rgba(18, 18, 17, 0.045);
+
+  --td-spacer-1: 8px;
+  --td-spacer-2: 16px;
+  --td-spacer-3: 24px;
+  --td-spacer-4: 32px;
+  --td-spacer-6: 48px;
+  --td-spacer-8: 64px;
+  --ts-section-gap: 96px;
+  --td-section-gap: var(--ts-section-gap);
+  --td-section-gap-mobile: 64px;
+
+  --td-layout-max-width: 1120px;
+  --td-header-height: 60px;
+}

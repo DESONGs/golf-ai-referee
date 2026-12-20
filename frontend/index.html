@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnsu × GolfRef AI · 高尔夫规则 AI 辅助执裁交互原型</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* ==========================================================================
+     * Turnsu Design System v3.3 — Borderless Flat Canvas × Series 04 (Agent)
+     * Scoped on .ts-root so host variables stay untouched; full Light & Dark sync
+     * ========================================================================== */
+    .ts-root,
+    .ts-root[data-theme="light"] {
+      --turnsu-logo-orange: #fd7106;
+      --turnsu-brand-ink: #17100a;
+      --turnsu-ink: #121211;
+      --turnsu-orange-text: #b84b00;
+
+      --td-brand-color: #fd7106;
+      --td-action-primary-bg: #121211;
+      --td-action-primary-hover: #2c2a27;
+      --td-action-primary-text: #ffffff;
+      --td-action-brand-bg: #fd7106;
+      --td-action-brand-hover: #ea6500;
+      --td-action-brand-text: #17100a;
+
+      --td-success-color: #08784f;
+      --td-info-color: #1d5bd6;
+      --td-warning-color: #b4690e;
+      --td-error-color: #c92532;
+
+      --td-bg-color-page: #ffffff;
+      --td-bg-color-container: #ffffff;
+      --td-bg-color-subtle: #fafafa;
+      --td-bg-color-row-hover: rgba(18, 18, 17, 0.024);
+      --td-bg-color-row-active: rgba(253, 113, 6, 0.048);
+      --ts-agent-gate-bg: rgba(253, 113, 6, 0.042);
+
+      --ts-hairline-subtle: rgba(18, 18, 17, 0.06);
+      --ts-hairline: rgba(18, 18, 17, 0.09);
+      --ts-hairline-strong: rgba(18, 18, 17, 0.16);
+      --td-hairline-subtle: var(--ts-hairline-subtle);
+      --td-hairline: var(--ts-hairline);
+      --td-hairline-strong: var(--ts-hairline-strong);
+
+      --td-text-color-primary: #121211;
+      --td-text-color-secondary: rgba(18, 18, 17, 0.62);
+      --td-text-color-placeholder: rgba(18, 18, 17, 0.42);
+
+      --td-shadow-canvas: 0 1px 2px rgba(18, 18, 17, 0.04), 0 12px 32px rgba(18, 18, 17, 0.055);
+      --td-radius-default: 6px;
+      --td-radius-medium: 8px;
+      --td-header-height: 60px;
+
+      --td-font-family: 'PingFang SC', 'Inter', -apple-system, BlinkMacSystemFont,
+        'HarmonyOS Sans SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+      --td-font-family-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+        Menlo, Monaco, Consolas, monospace;
+    }
+
+    .ts-root[data-theme="dark"] {
+      --turnsu-logo-orange: #fd7106;
+      --turnsu-brand-ink: #17100a;
+      --turnsu-ink: #f5f2ed;
+      --turnsu-orange-text: #ff9e52;
+
+      --td-brand-color: #fd7106;
+      --td-action-primary-bg: #f5f2ed;
+      --td-action-primary-hover: #ffffff;
+      --td-action-primary-text: #121211;
+      --td-action-brand-bg: #fd7106;
+      --td-action-brand-hover: #ff8426;
+      --td-action-brand-text: #17100a;
+
+      --td-success-color: #3ce09a;
+      --td-info-color: #669eff;
+      --td-warning-color: #ffb057;
+      --td-error-color: #ff6b78;
+
+      --td-bg-color-page: #191816;
+      --td-bg-color-container: #191816;
+      --td-bg-color-subtle: #201f1c;
+      --td-bg-color-row-hover: rgba(245, 242, 237, 0.032);
+      --td-bg-color-row-active: rgba(253, 113, 6, 0.085);
+      --ts-agent-gate-bg: rgba(253, 113, 6, 0.075);
+
+      --ts-hairline-subtle: rgba(245, 242, 237, 0.065);
+      --ts-hairline: rgba(245, 242, 237, 0.11);
+      --ts-hairline-strong: rgba(245, 242, 237, 0.20);
+      --td-hairline-subtle: var(--ts-hairline-subtle);
+      --td-hairline: var(--ts-hairline);
+      --td-hairline-strong: var(--ts-hairline-strong);
+
+      --td-text-color-primary: #f5f2ed;
+      --td-text-color-secondary: rgba(245, 242, 237, 0.64);
+      --td-text-color-placeholder: rgba(245, 242, 237, 0.42);
+
+      --td-shadow-canvas: 0 2px 6px rgba(0, 0, 0, 0.28), 0 18px 40px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    .ts-root {
+      font-family: var(--td-font-family);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--td-text-color-primary);
+      background-color: var(--td-bg-color-page);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mono {
+      font-family: var(--td-font-family-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Hairline utilities */
+    .hl-b { border-bottom: 1px solid var(--td-hairline); }
+    .hl-t { border-top: 1px solid var(--td-hairline); }
+    .hl-r { border-right: 1px solid var(--td-hairline); }
+    .hl-l { border-left: 1px solid var(--td-hairline); }
+    .hl-subtle-b { border-bottom: 1px solid var(--td-hairline-subtle); }
+    .hl-subtle-t { border-top: 1px solid var(--td-hairline-subtle); }
+    .hl-box { border: 1px solid var(--td-hairline); }
+
+    /* Turnsu v3.3 Dual Accessible Primary Buttons (AAA Carbon Ink + AA+ Brand Orange) */
+    .t-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--td-radius-default);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--td-text-color-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .t-btn:focus-visible {
+      outline: 2px solid var(--td-brand-color);
+      outline-offset: 2px;
+    }
+    .t-btn--sm { height: 32px; padding: 0 12px; font-size: 12px; }
+    .t-btn--lg { height: 48px; padding: 0 20px; font-size: 15px; font-weight: 600; }
+
+    .t-btn--primary {
+      background-color: var(--td-action-primary-bg);
+      color: var(--td-action-primary-text);
+      font-weight: 500;
+    }
+    .t-btn--primary:hover { background-color: var(--td-action-primary-hover); }
+
+    .t-btn--brand {
+      background-color: var(--td-action-brand-bg);
+      color: var(--td-action-brand-text);
+      font-weight: 600;
+    }
+    .t-btn--brand:hover { background-color: var(--td-action-brand-hover); }
+
+    .t-btn--ghost {
+      border-color: var(--td-hairline-strong);
+      color: var(--td-text-color-primary);
+    }
+    .t-btn--ghost:hover { background-color: var(--td-bg-color-row-hover); }
+
+    .t-btn--danger-ghost {
+      border-color: var(--td-hairline-strong);
+      color: var(--td-error-color);
+    }
+    .t-btn--danger-ghost:hover {
+      border-color: var(--td-error-color);
+      background-color: var(--td-bg-color-row-hover);
+    }
+
+    .t-btn--link {
+      height: auto;
+      padding: 4px 2px;
+      color: var(--td-text-color-secondary);
+      font-size: 12px;
+    }
+    .t-btn--link:hover { color: var(--turnsu-orange-text); }
+
+    /* Turnsu v3.3 Dot + Text Status (Replaces Heavy Capsules) */
+    .status-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--td-text-color-secondary);
+      white-space: nowrap;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .dot--brand { background-color: var(--td-brand-color); }
+    .dot--success { background-color: var(--td-success-color); }
+    .dot--warning { background-color: var(--td-warning-color); }
+    .dot--error { background-color: var(--td-error-color); }
+    .dot--info { background-color: var(--td-info-color); }
+
+    /* Flat Header Nav Tab with 2px Turnsu Orange Active Underline */
+    .ts-nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: var(--td-header-height);
+      padding: 0 4px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--td-text-color-secondary);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .ts-nav-tab:hover { color: var(--td-text-color-primary); }
+    .ts-nav-tab.is-active {
+      color: var(--td-text-color-primary);
+      font-weight: 600;
+    }
+    .ts-nav-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--td-brand-color);
+    }
+
+    /* Flat Sub-Filter Tab with 2px Active Underline */
+    .ts-sub-tab {
+      position: relative;
+      padding: 10px 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--td-text-color-secondary);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .ts-sub-tab:hover { color: var(--td-text-color-primary); }
+    .ts-sub-tab.is-active {
+      color: var(--td-text-color-primary);
+      font-weight: 600;
+    }
+    .ts-sub-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--td-brand-color);
+    }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    /* Linear / Apple Mail Row List */
+    .ts-row {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--td-hairline-subtle);
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      color: inherit;
+    }
+    .ts-row:hover { background-color: var(--td-bg-color-row-hover); }
+    .ts-row.is-active {
+      background-color: var(--td-bg-color-row-active);
+      border-left-color: var(--td-brand-color);
+    }
+
+    /* Turnsu Series 04 (Agent) Approval Gate Surface */
+    .ts-agent-gate {
+      border-left: 2px solid var(--td-brand-color);
+      background-color: var(--ts-agent-gate-bg);
+      padding: 14px 16px;
+    }
+
+    /* Hairline Text Input & Select */
+    .ts-input {
+      width: 100%;
+      background-color: transparent;
+      color: var(--td-text-color-primary);
+      border: 1px solid var(--td-hairline-strong);
+      border-radius: var(--td-radius-default);
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .ts-input:focus { border-color: var(--td-brand-color); }
+    .ts-input::placeholder { color: var(--td-text-color-placeholder); }
+
+    /* Single Framed Surface for Mobile Device Canvas (Rule of Restraint) */
+    .ts-device-surface {
+      width: 100%;
+      max-width: 392px;
+      height: 724px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--td-bg-color-page);
+      border: 1px solid var(--td-hairline-strong);
+      border-radius: 24px;
+      box-shadow: var(--td-shadow-canvas);
+      overflow: hidden;
+    }
+
+    .ts-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--turnsu-orange-text);
+    }
+
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: var(--td-hairline-strong);
+      border-radius: 999px;
+    }
+
+    @keyframes pulseWave {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: pulseWave 0.85s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-in { animation: fadeUp 0.2s ease-out; }
+  </style>
+</head>
+<body>
+  <div id="app" class="ts-root" data-theme="light" data-series="agent"></div>
+
+  <script>
+    // =========================================================================
+    // Turnsu Original Brand SVGs (Untouched Canonical Paths — Zero Tampering!)
+    // =========================================================================
+    function turnsuLockupSvg(isDark) {
+      const wordStroke = isDark ? '#F5F2ED' : '#121211';
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 350 1200 320" fill="none" class="block h-[24px] w-auto shrink-0" role="img" aria-label="turnsu">
+          <g stroke="#FD7106" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="8.5" d="M360 464 C365 457 365 449 361 443 C353 435 343 428 330 427 L313 407 L305 434 L285 427 C289 447 294 465 300 477 C307 491 296 505 285 518 C268 537 259 552 259 568 C259 593 279 611 314 611 H239 C219 611 208 604 208 590 C208 579 215 571 224 571"/>
+            <path stroke-width="8.5" d="M344 489 C366 483 381 466 393 447 C399 436 407 429 416 426"/>
+            <path stroke-width="8.5" d="M414 446 C406 459 405 476 394 491 C384 506 372 516 362 528 C350 542 344 558 345 575 C345 584 343 590 341 595 C350 596 357 601 356 611 H334"/>
+            <path stroke-width="14" d="M462 382 V556 C462 589 473 605 501 605 H512"/>
+            <path stroke-width="14" d="M416 425 H512"/>
+          </g>
+          <g stroke="${wordStroke}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M554 445 V534 C554 579 575 605 620.5 605 C666 605 687 579 687 534 V445"/>
+            <path d="M742 604 V510 C742 471 770 444 809 444 H816"/>
+            <path d="M850 604 V510 C850 467 870 444 914 444 C956 444 978 467 978 510 V604"/>
+            <path d="M1135 458 C1118 446 1101 442 1080 442 C1049 442 1033 457 1033 479 C1033 499 1048 505 1081 515 C1118 526 1145 536 1145 561 C1145 589 1126 605 1088 605 C1067 605 1046 599 1033 587"/>
+            <path d="M1194 445 V534 C1194 579 1215 605 1260.5 605 C1306 605 1327 579 1327 534 V445"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function turnsuSymbolSvg(heightPx = 20) {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="160 350 384 320" fill="none" style="height:${heightPx}px;width:auto" class="block shrink-0" role="img" aria-label="turnsu symbol">
+          <g stroke="#FD7106" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="8.5" d="M360 464 C365 457 365 449 361 443 C353 435 343 428 330 427 L313 407 L305 434 L285 427 C289 447 294 465 300 477 C307 491 296 505 285 518 C268 537 259 552 259 568 C259 593 279 611 314 611 H239 C219 611 208 604 208 590 C208 579 215 571 224 571"/>
+            <path stroke-width="8.5" d="M344 489 C366 483 381 466 393 447 C399 436 407 429 416 426"/>
+            <path stroke-width="8.5" d="M414 446 C406 459 405 476 394 491 C384 506 372 516 362 528 C350 542 344 558 345 575 C345 584 343 590 341 595 C350 596 357 601 356 611 H334"/>
+            <path stroke-width="14" d="M462 382 V556 C462 589 473 605 501 605 H512"/>
+            <path stroke-width="14" d="M416 425 H512"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Crisp Linear-style 1.5px SVG Icons (Zero Emoji Policy — Turnsu Rule 10)
+    const ICON = {
+      check: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4L6.4 11.6L12.8 4.8"/></svg>`,
+      cross: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>`,
+      clock: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></svg>`,
+      car: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5v-2l1.4-3.3A1.2 1.2 0 0 1 5 4.5h6a1.2 1.2 0 0 1 1.1.7l1.4 3.3v2"/><path d="M2 10.5h12v1.8a.7.7 0 0 1-.7.7H12v-1H4v1H2.7a.7.7 0 0 1-.7-.7v-1.8z"/><circle cx="4.5" cy="9" r=".7" fill="currentColor"/><circle cx="11.5" cy="9" r=".7" fill="currentColor"/></svg>`,
+      video: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.8" y="3.8" width="8.6" height="8.4" rx="1.6"/><path d="M10.4 6.6l3.8-2v6.8l-3.8-2"/></svg>`,
+      play: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3.2l8.5 4.8-8.5 4.8V3.2z"/></svg>`,
+      pause: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="3" width="3.2" height="10" rx=".8"/><rect x="9.3" y="3" width="3.2" height="10" rx=".8"/></svg>`,
+      send: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2L7.2 8.8"/><path d="M14 2l-4.2 12-2.6-5.2L2 6.2 14 2z"/></svg>`,
+      sun: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1"/></svg>`,
+      moon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.8A5.4 5.4 0 0 1 6.2 2.8a5.4 5.4 0 1 0 7 7z"/></svg>`,
+      arrowRight: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg>`,
+      arrowLeft: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8h-9M7 4.5L3.5 8 7 11.5"/></svg>`,
+      audio: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.6L8.5 3.4v9.2L5.1 9.8H2.5V6.2z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.8 3.8a5.8 5.8 0 0 1 0 8.4"/></svg>`,
+      db: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="3.8" rx="5.2" ry="2"/><path d="M2.8 3.8v8.4c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2V3.8"/><path d="M2.8 8c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2"/></svg>`
+    };
+
+    // =========================================================================
+    // Domain Data & Shared Real-Time State (Demo / 功能示意数据)
+    // =========================================================================
+    const SCENARIO_PRESETS = {
+      cartpath: {
+        label: '球车道不可动妨碍物补救',
+        defaultText: '9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。',
+        aiTags: ['不可动妨碍物', '站位受阻', '一般区域'],
+        aiConfidence: 97,
+        ruleCode: 'Rule 16.1b',
+        ruleTitle: '一般区域内异常球场状况（不可动妨碍物）免罚补救',
+        ruleExcerpt: '当球位于一般区域且受不可动妨碍物（含人工铺设球车道）对球位、预期站位或挥杆区域的妨碍时，球员可确定最近完全补救点（NPCR），并在 1 支球杆范围内抛球（不得更靠近球洞），免罚杆。',
+        aiPrimary: '准予免罚杆补救：确定距球最近的完全补救点（NPCR），在 1 支球杆范围内抛球，不得更靠近球洞。',
+        aiSecondary: null,
+        precedentRef: 'DB-018 · 球车道边缘站位受阻标准补救',
+        steps: [
+          { label: '视频抽帧 · 识别沥青路面与球体距离 14cm', ms: '210ms' },
+          { label: '检索 R&A 2023 规则条文 Rule 16.1b', ms: '135ms' },
+          { label: '比对私有蒸馏判例库 DB-018（匹配度 98%）', ms: '82ms' }
+        ],
+        isSimple: true,
+        voiceSummary: '9号洞球停球车道边，站位踩路面。AI 97% 置信度建议按规则 16.1b 免罚一杆范围抛球。'
+      },
+      water: {
+        label: '红桩边界压线与临时积水冲突',
+        defaultText: '14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。',
+        aiTags: ['红桩罚杆区边界', '临时积水冲突', '界线模糊'],
+        aiConfidence: 68,
+        ruleCode: 'Rule 17.1a / 16.1a',
+        ruleTitle: '罚杆区界线判定与异常球场状况补救互斥',
+        ruleExcerpt: '球的任何部分触及或越过罚杆区界线即视为位于罚杆区内（Rule 17.1a），罚杆区内不可依据 Rule 16.1 临时积水获得免罚补救。若界线因暴雨冲刷难以辨识，须由裁判长依事实裁定或适用当地规则。',
+        aiPrimary: '选项 A（严格规则主推荐）：球触及红线即属红桩罚杆区，不可免罚补救，须照打或罚 1 杆按 Rule 17.1d 补救。',
+        aiSecondary: '选项 B（Delay 特殊/现场核实）：若暴雨冲刷致红线失真，划入 Delay 赴现场复核，确属一般区域则准予临时积水免罚补救。',
+        precedentRef: 'DB-034 · 雨后红线冲刷边界模糊现场裁定指引',
+        steps: [
+          { label: '视频抽帧 · 检测到红桩标线冲刷褪色与积水重叠', ms: '280ms' },
+          { label: '规则冲突校验 · Rule 17.1a 与 Rule 16.1a 互斥', ms: '195ms' },
+          { label: '生成双候选方案 A/B · 置信度偏低提示人工裁量', ms: '110ms' }
+        ],
+        isSimple: false,
+        voiceSummary: '14号洞红桩边界压线且有积水，AI 置信度 68%，存在方案 A/B 冲突，建议 Delay 现场核查。'
+      },
+      bunker: {
+        label: '沙坑内移除松散自然物',
+        defaultText: '球在果岭边沙坑内，球后方有两片落叶，球员想移走落叶但担心碰动沙子导致球滚动，询问规则允许的操作边界。',
+        aiTags: ['沙坑区域', '松散自然物', '测试沙质禁令'],
+        aiConfidence: 95,
+        ruleCode: 'Rule 12.2a / 12.2b',
+        ruleTitle: '沙坑内允许移走松散自然物，但不得故意触沙测试或造成球移动',
+        ruleExcerpt: '依据 Rule 12.2a，球员可在沙坑内移走松散自然物（如树叶、树枝），前提是不得造成球移动（若致球移动则罚 1 杆并放回原位），且不得在球前后故意触沙测试沙质。',
+        aiPrimary: '允许移走落叶（免罚）：提醒球员轻拿落叶，切勿压实沙面或触动球体；若造成球移动须罚 1 杆并放回原位。',
+        aiSecondary: null,
+        precedentRef: 'DB-022 · 沙坑移除落叶风险告知标准话术',
+        steps: [
+          { label: '视频抽帧 · 定位沙坑区域与球后方松散落叶', ms: '190ms' },
+          { label: '检索 R&A 规则 Rule 12.2a / 12.2b', ms: '120ms' },
+          { label: '比对私有蒸馏判例库 DB-022（匹配度 96%）', ms: '74ms' }
+        ],
+        isSimple: true,
+        voiceSummary: '沙坑内移除落叶。AI 95% 置信度建议依据规则 12.2a 允许移除，提醒不得致球移动。'
+      },
+      embedded: {
+        label: '湿软球道嵌入球免罚补救',
+        defaultText: '第二杆落球后直接砸进湿软球道，球体陷入自身打痕约三分之一深度，请问能否免罚拔起擦拭并抛球？',
+        aiTags: ['嵌入球', '一般区域球道', '自身打痕'],
+        aiConfidence: 96,
+        ruleCode: 'Rule 16.3b',
+        ruleTitle: '一般区域内嵌入球免罚补救',
+        ruleExcerpt: '当球在一般区域嵌入自身产生的打痕中且球体部分低于地面水平面时，球员可标记拿起并擦拭球，在紧邻嵌入点正后方 1 支球杆范围内抛球（不得更靠近球洞），免罚杆。',
+        aiPrimary: '准予嵌入球免罚补救（Rule 16.3b）：可标记拿起并擦拭球，在嵌入点正后方 1 支球杆范围内抛球。',
+        aiSecondary: null,
+        precedentRef: 'DB-011 · 湿软球道嵌入球深度判定标准',
+        steps: [
+          { label: '视频抽帧 · 球体低于草皮平面约 35% 属自身打痕', ms: '205ms' },
+          { label: '检索 R&A 规则 Rule 16.3b', ms: '115ms' },
+          { label: '比对私有蒸馏判例库 DB-011（匹配度 97%）', ms: '68ms' }
+        ],
+        isSimple: true,
+        voiceSummary: '球嵌入球道自身打痕。AI 96% 置信度建议按规则 16.3b 免罚一杆范围抛球并可擦球。'
+      },
+      windSign: {
+        label: '阵风吹倒导流牌压球位移',
+        defaultText: '11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。',
+        aiTags: ['外力影响', '球位难还原', '特殊/公平裁量'],
+        aiConfidence: 71,
+        ruleCode: 'Rule 9.6 / Rule 1.2',
+        ruleTitle: '外力移动球须估算原位放回 + 特殊状况公平原则',
+        ruleExcerpt: '已知或几乎确定球被外力移动时，免罚杆并将球放回原位（不知准确原位则估算）；因赛场设施倒塌严重破坏球位状态，裁判长可依据 Rule 1.2 做特殊公平裁量。',
+        aiPrimary: '选项 A（常规 Rule 9.6）：免罚杆，由球员与同组估算原位将球放回，尽量恢复原球位。',
+        aiSecondary: '选项 B（Delay 特殊/人情裁量）：因赛事设施倒塌压毁长草，需裁判长考量公平原则决定是否重塑周边球位。',
+        precedentRef: 'DB-039 · 赛事导流板倒塌影响球位裁量记录',
+        steps: [
+          { label: '视频抽帧 · 识别赛事导流牌倾倒及长草压毁痕迹', ms: '245ms' },
+          { label: '检索 Rule 9.6 与 Rule 1.2 公平原则条款', ms: '160ms' },
+          { label: '判定涉及赛事责任与特殊裁量 · 建议人工介入', ms: '92ms' }
+        ],
+        isSimple: false,
+        voiceSummary: '11号洞大风吹倒导流牌压球且原位受损，已划入 Delay 依公平原则人工裁量。'
+      },
+      tireTrack: {
+        label: '早间修草机车辙压痕（当地规则冲突）',
+        defaultText: '4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？',
+        aiTags: ['机械压痕', '未标蓝线', '当地规则冲突'],
+        aiConfidence: 82,
+        ruleCode: 'Rule 9.1 / Local Rule F-1',
+        ruleTitle: '未标记车辙常规照打 vs 赛事临时当地规则',
+        ruleExcerpt: '常规规则下未被委员会标记为修理地（GUR）的车辙通常须照打；但如赛事早间发布临时当地规则将严重机械压痕视同修理地，则优先适用当地规则。',
+        aiPrimary: 'AI 原建议（常规规则）：该处未见蓝色修理地标记线，依 Rule 9.1 须按现状照打，不予免罚补救。',
+        aiSecondary: null,
+        precedentRef: 'DB-029 · 机械车辙未划蓝线常规判定',
+        steps: [
+          { label: '视频抽帧 · 识别沙坑旁深车辙，未发现蓝色修理地线', ms: '220ms' },
+          { label: '检索 Rule 9.1 常规照打原则', ms: '130ms' },
+          { label: '注：早间临时当地规则 F-1 尚未写入 AI 上下文', ms: '78ms' }
+        ],
+        isSimple: false,
+        voiceSummary: '4号洞沙坑外修草机压痕，AI 建议按常规照打，已被裁判长否决并转入赛后蒸馏。'
+      }
+    };
+
+    const initialCases = [
+      {
+        id: 'CASE-092',
+        hole: 'Hole 14 · Par 5',
+        group: '领先组 第18组',
+        player: '周明轩',
+        caddie: '球童 · 小陈',
+        createdAt: '14:14',
+        waitSeconds: 138,
+        status: 'pending',
+        decision: null,
+        scenarioKey: 'water',
+        selectedOption: 'A',
+        videoDuration: '00:12',
+        delayReason: null,
+        overrideRuling: null,
+        overrideTag: null,
+        needsDistillation: false,
+        distilled: false,
+        caddieConfirmed: false,
+        messages: [
+          { id: 'm3', sender: 'caddie', time: '14:14', type: 'video', videoDuration: '00:12', scenarioKey: 'water', text: SCENARIO_PRESETS.water.defaultText }
+        ]
+      },
+      {
+        id: 'CASE-091',
+        hole: 'Hole 9 · Par 4',
+        group: '第12组',
+        player: '林致远',
+        caddie: '球童 · 阿明',
+        createdAt: '14:16',
+        waitSeconds: 42,
+        status: 'pending',
+        decision: null,
+        scenarioKey: 'cartpath',
+        selectedOption: 'A',
+        videoDuration: '00:08',
+        delayReason: null,
+        overrideRuling: null,
+        overrideTag: null,
+        needsDistillation: false,
+        distilled: false,
+        caddieConfirmed: false,
+        messages: [
+          { id: 'm1', sender: 'caddie', time: '14:16', type: 'video', videoDuration: '00:08', scenarioKey: 'cartpath', text: SCENARIO_PRESETS.cartpath.defaultText }
+        ]
+      },
+      {
+        id: 'CASE-088',
+        hole: 'Hole 11 · Par 3',
+        group: '第9组',
+        player: '宋嘉禾',
+        caddie: '球童 · 老周',
+        createdAt: '14:05',
+        waitSeconds: 295,
+        status: 'delay',
+        decision: 'delay',
+        scenarioKey: 'windSign',
+        selectedOption: 'B',
+        videoDuration: '00:10',
+        delayReason: '特殊/人情裁量（Rule 1.2 公平原则）',
+        overrideRuling: null,
+        overrideTag: null,
+        needsDistillation: true,
+        distilled: false,
+        caddieConfirmed: false,
+        messages: [
+          { id: 'm5', sender: 'caddie', time: '14:05', type: 'video', videoDuration: '00:10', scenarioKey: 'windSign', text: SCENARIO_PRESETS.windSign.defaultText },
+          { id: 'm6', sender: 'referee', time: '14:07', type: 'delay_card', title: '已划入 Delay · 特殊情况 / 公平裁量', body: '请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。' }
+        ]
+      },
+      {
+        id: 'CASE-081',
+        hole: 'Hole 4 · Par 4',
+        group: '第6组',
+        player: '陆景行',
+        caddie: '球童 · 阿凯',
+        createdAt: '13:42',
+        waitSeconds: 0,
+        status: 'resolved',
+        decision: 'rejected',
+        scenarioKey: 'tireTrack',
+        selectedOption: 'A',
+        videoDuration: '00:09',
+        delayReason: null,
+        overrideRuling: '否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。',
+        overrideTag: '当地规则优先',
+        needsDistillation: true,
+        distilled: false,
+        caddieConfirmed: true,
+        messages: [
+          { id: 'm7', sender: 'caddie', time: '13:42', type: 'video', videoDuration: '00:09', scenarioKey: 'tireTrack', text: SCENARIO_PRESETS.tireTrack.defaultText },
+          { id: 'm8', sender: 'referee', time: '13:44', type: 'ruling_card', source: 'override', ruleCode: '当地规则 F-1 + Rule 16.1b', title: '裁判长人工覆判（已否决 AI 建议）', body: '依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。' },
+          { id: 'm9', sender: 'caddie', time: '13:45', type: 'text', text: '收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。' }
+        ]
+      }
+    ];
+
+    const initialDistilledDb = [
+      {
+        id: 'DB-042',
+        distilledAt: '昨日 19:15',
+        sourceHole: 'Hole 16 · 第三轮',
+        tag: '当地规则优先',
+        ruleCode: 'Local Rule E-3 / Rule 16.1',
+        title: '暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级',
+        aiMistake: 'AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球',
+        refereeStandard: '赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。',
+        triggers: ['#冬季规则', '#暴雨泥球', '#当地规则覆盖'],
+        hitCount: 14,
+        isNew: false
+      },
+      {
+        id: 'DB-041',
+        distilledAt: '昨日 18:50',
+        sourceHole: 'Hole 8 · 第二轮',
+        tag: '人情/公平裁量',
+        ruleCode: 'Rule 1.2 / Rule 11.1b',
+        title: '果岭周边转播机位电缆临时拖移导致滚动球偏移',
+        aiMistake: 'AI 按普通静止妨碍物判定继续照打',
+        refereeStandard: '属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。',
+        triggers: ['#转播设施', '#赛事人员干预', '#公平裁量'],
+        hitCount: 6,
+        isNew: false
+      }
+    ];
+
+    const detectedDark = document.documentElement.classList.contains('dark') ||
+      (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && !document.documentElement.classList.contains('light'));
+
+    const state = {
+      theme: detectedDark ? 'dark' : 'light',
+      activeView: 'desktop', // 'desktop' | 'mobile' | 'distill'
+      mobileSubTab: 'referee',
+      cartMode: false,
+      cartIndex: 0,
+      desktopFilter: 'all',
+      selectedCaseId: 'CASE-092',
+      mobileSelectedCaseId: 'CASE-092',
+      mobileRefereeScreen: 'list',
+      desktopMobilePane: 'chat',
+      aiOverlay: true,
+      videoPlaying: true,
+      videoTick: 0,
+      actionDrawer: null, // null | 'delay' | 'reject'
+      delayCategory: '特殊/人情裁量（Rule 1.2）',
+      delayNote: '',
+      rejectTag: '当地规则优先',
+      rejectText: '',
+      chatDraft: '',
+      fieldDispatch: { active: false, caseId: null, hole: '', eta: 2 },
+      // Caddie Simulator
+      caddieActiveCaseId: 'CASE-092',
+      caddieComposerOpen: true,
+      caddieHole: 'Hole 7 · Par 4',
+      caddieScenario: 'bunker',
+      caddieText: SCENARIO_PRESETS.bunker.defaultText,
+      caddieRecording: false,
+      caddieVideoReady: true,
+      // Distillation
+      selectedDistillCaseId: 'CASE-081',
+      distillSummaryDraft: '',
+      distillTriggerDraft: '',
+      distillTagDraft: '当地规则优先',
+      cases: initialCases,
+      distilledDb: initialDistilledDb,
+      toast: null,
+      toastTimer: null
+    };
+
+    window.addEventListener('themechange', () => {
+      state.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      render();
+    });
+
+    // Helpers
+    function getCase(id) { return state.cases.find(c => c.id === id) || state.cases[0]; }
+    function getPreset(c) { return SCENARIO_PRESETS[c.scenarioKey] || SCENARIO_PRESETS.cartpath; }
+    function pendingCases() { return state.cases.filter(c => c.status === 'pending'); }
+    function distillQueue() { return state.cases.filter(c => c.needsDistillation && !c.distilled); }
+    function nowTime() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function formatWait(sec) {
+      if (!sec || sec <= 0) return '已结案';
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}m ${String(s).padStart(2, '0')}s` : `${s}s`;
+    }
+    function showToast(msg, dotClass = 'dot--success') {
+      state.toast = { msg, dotClass };
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => { state.toast = null; render(); }, 3800);
+      render();
+    }
+
+    // Core Workflow Actions (Live-synced across all views)
+    function approveCase(caseId) {
+      const c = getCase(caseId);
+      const p = getPreset(c);
+      const chosen = (c.selectedOption === 'B' && p.aiSecondary) ? p.aiSecondary : p.aiPrimary;
+      c.status = 'resolved';
+      c.decision = 'approved';
+      c.waitSeconds = 0;
+      c.messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'referee',
+        time: nowTime(),
+        type: 'ruling_card',
+        source: 'ai_approved',
+        ruleCode: p.ruleCode,
+        title: `正式判罚签发（已采纳 AI ${p.aiSecondary ? '选项 ' + c.selectedOption : '建议'}）`,
+        body: chosen
+      });
+      state.actionDrawer = null;
+      showToast(`已签发 ${c.hole} 判罚指令，实时同步至球童端与双端记录`, 'dot--success');
+    }
+
+    function applyDelayCase(caseId, category, note, goOnCourse = false) {
+      const c = getCase(caseId);
+      const p = getPreset(c);
+      c.status = 'delay';
+      c.decision = 'delay';
+      c.delayReason = category;
+      if (category.includes('人情') || category.includes('特殊')) c.needsDistillation = true;
+      const body = (note && note.trim())
+        ? note.trim()
+        : (goOnCourse
+          ? '主裁判长已离开办公室驱车前往现场核查，请保持球位原状勿动，预计 2 分钟抵达。'
+          : '本案涉及特殊/边界裁量，已划入 Delay 复核队列，请暂停击球等待最终裁定。');
+      c.messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'referee',
+        time: nowTime(),
+        type: 'delay_card',
+        title: `暂缓划分 · ${category}`,
+        body: body + (p.aiSecondary ? `（当前标记参考：选项 ${c.selectedOption}）` : '')
+      });
+      state.actionDrawer = null;
+      state.delayNote = '';
+      if (goOnCourse) {
+        state.fieldDispatch = { active: true, caseId: c.id, hole: c.hole, eta: 2 };
+        state.activeView = 'mobile';
+        state.mobileSubTab = 'referee';
+        state.mobileSelectedCaseId = c.id;
+        state.cartMode = true;
+        showToast(`已切至移动端「球车极简模式」，同步导航前往 ${c.hole}`, 'dot--brand');
+      } else {
+        showToast(`${c.hole} 已划入 Delay 队列，已同步告知球童原地等待`, 'dot--warning');
+      }
+    }
+
+    function rejectAndOverrideCase(caseId, tag, overrideText) {
+      const c = getCase(caseId);
+      const finalRuling = (overrideText && overrideText.trim())
+        ? overrideText.trim()
+        : `否决 AI 建议（归因：${tag}）：改判依据赛事临时当地规则与公平原则执行免罚补救，请标记球位并在 1 支球杆范围内抛球。`;
+      c.status = 'resolved';
+      c.decision = 'rejected';
+      c.waitSeconds = 0;
+      c.overrideTag = tag;
+      c.overrideRuling = finalRuling;
+      c.needsDistillation = true;
+      c.distilled = false;
+      c.messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'referee',
+        time: nowTime(),
+        type: 'ruling_card',
+        source: 'override',
+        ruleCode: `${tag} · 人工覆判`,
+        title: '正式判罚签发（已否决 AI 建议 · 裁判长覆判）',
+        body: finalRuling
+      });
+      state.actionDrawer = null;
+      state.rejectText = '';
+      state.selectedDistillCaseId = c.id;
+      showToast(`已否决 AI 并下发人工覆判，${c.hole} 自动进入赛后蒸馏队列`, 'dot--brand');
+    }
+
+    function sendRefereeChat(caseId, text) {
+      if (!text || !text.trim()) return;
+      getCase(caseId).messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'referee',
+        time: nowTime(),
+        type: 'text',
+        text: text.trim()
+      });
+      state.chatDraft = '';
+      render();
+    }
+
+    function caddieSubmitNewCase() {
+      if (!state.caddieText.trim()) {
+        showToast('请补充简短的现场文字说明', 'dot--warning');
+        return;
+      }
+      const newId = 'CASE-' + String(93 + state.cases.length);
+      const newCase = {
+        id: newId,
+        hole: state.caddieHole,
+        group: '第15组 · 实时上报',
+        player: '王启明',
+        caddie: '球童 · 小李',
+        createdAt: nowTime(),
+        waitSeconds: 2,
+        status: 'pending',
+        decision: null,
+        scenarioKey: state.caddieScenario,
+        selectedOption: 'A',
+        videoDuration: '00:07',
+        delayReason: null,
+        overrideRuling: null,
+        overrideTag: null,
+        needsDistillation: false,
+        distilled: false,
+        caddieConfirmed: false,
+        messages: [
+          { id: 'm-' + Date.now(), sender: 'caddie', time: nowTime(), type: 'video', videoDuration: '00:07', scenarioKey: state.caddieScenario, text: state.caddieText.trim() }
+        ]
+      };
+      state.cases.unshift(newCase);
+      state.selectedCaseId = newId;
+      state.mobileSelectedCaseId = newId;
+      state.caddieActiveCaseId = newId;
+      state.caddieComposerOpen = false;
+      showToast(`球童新视频已发送，${newCase.hole} 同步至裁判长桌面端与移动端`, 'dot--success');
+    }
+
+    function caddieConfirmExecution(caseId) {
+      const c = getCase(caseId);
+      if (c.caddieConfirmed) return;
+      c.caddieConfirmed = true;
+      c.messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'caddie',
+        time: nowTime(),
+        type: 'text',
+        text: '已确认收到裁判长正式指令，正按规则指引完成执行。'
+      });
+      showToast(`${c.hole} 球童已确认执行，执裁闭环归档`, 'dot--success');
+    }
+
+    function distillCaseToDb(caseId) {
+      const c = getCase(caseId);
+      const p = getPreset(c);
+      const summary = state.distillSummaryDraft.trim() || c.overrideRuling || c.delayReason || '裁判长结合现场实情完成人工覆判。';
+      const triggers = (state.distillTriggerDraft.trim() || `#${c.overrideTag || '特殊裁量'} #${p.aiTags[0]}`)
+        .split(/\s+/).filter(Boolean).map(t => t.startsWith('#') ? t : '#' + t);
+      c.distilled = true;
+      state.distilledDb.forEach(d => d.isNew = false);
+      state.distilledDb.unshift({
+        id: 'DB-0' + String(43 + state.distilledDb.length),
+        distilledAt: '刚刚 · ' + nowTime(),
+        sourceHole: `${c.hole} · ${c.player}`,
+        tag: state.distillTagDraft || c.overrideTag || '特殊裁量',
+        ruleCode: p.ruleCode,
+        title: `${p.label} — 裁判长纠偏蒸馏判例`,
+        aiMistake: `AI 原建议：${p.aiPrimary.slice(0, 44)}...`,
+        refereeStandard: summary,
+        triggers: triggers.slice(0, 4),
+        hitCount: 1,
+        isNew: true
+      });
+      const rem = distillQueue();
+      state.selectedDistillCaseId = rem.length ? rem[0].id : null;
+      state.distillSummaryDraft = '';
+      state.distillTriggerDraft = '';
+      showToast('已蒸馏写入高尔夫私有判例数据库，后续类似画面将优先召回', 'dot--brand');
+    }
+
+    // =========================================================================
+    // Canvas Tactical Golf Video Footage (Animated + AI Vector Annotation Layer)
+    // =========================================================================
+    function drawGolfCanvas(canvas, scenarioKey, tick, showOverlay) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Natural fairway turf strips
+      ctx.fillStyle = '#1b4332';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? '#23533d' : '#1d4734';
+        ctx.fillRect((w / 8) * i, 0, w / 8, h);
+      }
+
+      const pulse = 0.5 + 0.5 * Math.sin(tick * 0.14);
+      let ballX = w * 0.52;
+      let ballY = h * 0.56;
+
+      if (scenarioKey === 'cartpath') {
+        ctx.fillStyle = '#5c636a';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.54, 0); ctx.lineTo(w * 0.86, 0);
+        ctx.lineTo(w * 0.68, h); ctx.lineTo(w * 0.36, h);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1.5; ctx.stroke();
+        ballX = w * 0.49; ballY = h * 0.55;
+        if (showOverlay) {
+          ctx.save();
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.arc(ballX - 34, ballY - 4, 44, Math.PI * 0.65, Math.PI * 1.45); ctx.stroke();
+          ctx.fillStyle = 'rgba(253, 113, 6, 0.18)';
+          ctx.beginPath(); ctx.arc(ballX - 34, ballY - 4, 44, Math.PI * 0.65, Math.PI * 1.45);
+          ctx.lineTo(ballX - 34, ballY - 4); ctx.closePath(); ctx.fill();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('NPCR 1杆补救区', ballX - 116, ballY - 36);
+          ctx.fillStyle = '#fde68a'; ctx.fillText('路面站位受阻', ballX + 16, ballY + 24);
+          ctx.restore();
+        }
+      } else if (scenarioKey === 'water') {
+        ctx.fillStyle = '#1e4e79';
+        ctx.beginPath();
+        ctx.moveTo(w * 0.64, 0); ctx.quadraticCurveTo(w * 0.55, h * 0.5, w * 0.68, h);
+        ctx.lineTo(w, h); ctx.lineTo(w, 0); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(96, 165, 250, 0.44)';
+        ctx.beginPath(); ctx.ellipse(w * 0.52, h * 0.56, 46, 26, -0.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(239, 68, 68, 0.78)'; ctx.lineWidth = 2.5; ctx.setLineDash([8, 5]);
+        ctx.beginPath(); ctx.moveTo(w * 0.56, 10); ctx.quadraticCurveTo(w * 0.49, h * 0.52, w * 0.60, h - 10); ctx.stroke();
+        ctx.setLineDash([]);
+        [[w * 0.54, h * 0.24], [w * 0.54, h * 0.78]].forEach(([sx, sy]) => {
+          ctx.fillStyle = '#ef4444'; ctx.fillRect(sx - 3, sy - 14, 6, 18);
+        });
+        ballX = w * 0.525; ballY = h * 0.54;
+        if (showOverlay) {
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2;
+          ctx.strokeRect(ballX - 28, ballY - 24, 56, 48);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('红线压线冲突 68%', ballX - 88, ballY - 32);
+          ctx.fillStyle = '#bfdbfe'; ctx.fillText('临时积水区', ballX - 96, ballY + 34);
+        }
+      } else if (scenarioKey === 'bunker') {
+        ctx.fillStyle = '#e6d3a7';
+        ctx.beginPath(); ctx.ellipse(w * 0.52, h * 0.55, w * 0.34, h * 0.36, 0.1, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#b79e6a'; ctx.lineWidth = 2.5; ctx.stroke();
+        ctx.fillStyle = '#9a5b13';
+        ctx.beginPath(); ctx.ellipse(w * 0.46, h * 0.58, 9, 5, 0.6, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.48, h * 0.62, 8, 4, -0.4, 0, Math.PI * 2); ctx.fill();
+        ballX = w * 0.53; ballY = h * 0.54;
+        if (showOverlay) {
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2;
+          ctx.strokeRect(w * 0.41, h * 0.50, 44, 34);
+          ctx.fillStyle = 'rgba(18,18,17,0.78)'; ctx.fillRect(w * 0.12, h * 0.18, 152, 22);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('松散自然物 · 允许移除', w * 0.14, h * 0.18 + 15);
+        }
+      } else if (scenarioKey === 'embedded') {
+        ctx.fillStyle = '#3f2e21';
+        ctx.beginPath(); ctx.ellipse(w * 0.52, h * 0.56, 18, 12, 0.15, 0, Math.PI * 2); ctx.fill();
+        ballX = w * 0.52; ballY = h * 0.55;
+        if (showOverlay) {
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.arc(ballX, ballY, 34, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('自身打痕嵌入 35%', ballX - 54, ballY - 40);
+        }
+      } else if (scenarioKey === 'windSign') {
+        ctx.fillStyle = '#163828'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w * 0.54, h * 0.52); ctx.rotate(-0.28);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(-52, -22, 104, 44);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.strokeRect(-52, -22, 104, 44);
+        ctx.fillStyle = '#121211'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('HOLE 11', -28, 4);
+        ctx.restore();
+        ballX = w * 0.42; ballY = h * 0.62;
+        if (showOverlay) {
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(w * 0.48, h * 0.55); ctx.lineTo(ballX, ballY); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('外力位移 ~15cm (原位受损)', w * 0.16, h * 0.86);
+        }
+      } else {
+        ctx.fillStyle = '#e6d3a7';
+        ctx.beginPath(); ctx.ellipse(w * 0.82, h * 0.55, 68, 52, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#4a3728'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(w * 0.35, 0); ctx.quadraticCurveTo(w * 0.48, h * 0.5, w * 0.42, h); ctx.stroke();
+        ballX = w * 0.45; ballY = h * 0.54;
+        if (showOverlay) {
+          ctx.strokeStyle = '#fd7106'; ctx.lineWidth = 2;
+          ctx.strokeRect(ballX - 24, ballY - 22, 48, 44);
+          ctx.fillStyle = '#ffffff'; ctx.font = '600 12px sans-serif';
+          ctx.fillText('机械车辙 · 未见蓝线', ballX - 60, ballY - 30);
+        }
+      }
+
+      // Golf ball + pulse ring
+      ctx.fillStyle = 'rgba(0,0,0,0.36)';
+      ctx.beginPath(); ctx.ellipse(ballX + 2, ballY + 4, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ballX, ballY, 7.5, 0, Math.PI * 2); ctx.fill();
+      if (showOverlay) {
+        ctx.strokeStyle = `rgba(253, 113, 6, ${0.45 + pulse * 0.55})`; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(ballX, ballY, 12 + pulse * 6, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // Minimal HUD overlay (carbon ink semi-transparent)
+      ctx.fillStyle = 'rgba(18, 18, 17, 0.72)'; ctx.fillRect(10, 10, 146, 22);
+      ctx.fillStyle = '#fd7106'; ctx.beginPath(); ctx.arc(21, 21, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f5f2ed'; ctx.font = '600 11px monospace';
+      const secStr = String(Math.floor((tick / 12) % 10)).padStart(2, '0');
+      ctx.fillText(`CAM · 00:${secStr} · 1080P`, 31, 25);
+
+      if (showOverlay) {
+        ctx.fillStyle = '#fd7106'; ctx.fillRect(w - 94, 10, 84, 22);
+        ctx.fillStyle = '#17100a'; ctx.font = '700 11px sans-serif';
+        ctx.fillText('AI 帧标注', w - 81, 25);
+      }
+    }
+
+    function drawAllCanvases() {
+      document.querySelectorAll('canvas[data-scenario]').forEach(cv => {
+        drawGolfCanvas(cv, cv.dataset.scenario, state.videoTick, state.aiOverlay);
+      });
+    }
+    setInterval(() => {
+      if (state.videoPlaying) { state.videoTick += 1; drawAllCanvases(); }
+    }, 85);
+
+    // =========================================================================
+    // Status Helper (Turnsu v3.3 — 6px Semantic Dot + Restrained Text ONLY)
+    // =========================================================================
+    function statusInline(c) {
+      if (c.status === 'pending') {
+        return `<span class="status-inline"><span class="dot dot--error"></span><span>待裁决</span></span>`;
+      }
+      if (c.status === 'delay') {
+        return `<span class="status-inline"><span class="dot dot--warning"></span><span>Delay 暂缓</span></span>`;
+      }
+      if (c.decision === 'rejected') {
+        return `<span class="status-inline"><span class="dot dot--brand"></span><span>人工覆判${c.distilled ? ' · 已蒸馏' : ' · 待蒸馏'}</span></span>`;
+      }
+      return `<span class="status-inline"><span class="dot dot--success"></span><span>已采纳签发</span></span>`;
+    }
+
+    // =========================================================================
+    // Borderless Chat Stream (Linear / Apple Mail Grammar — Zero Nested Boxes)
+    // =========================================================================
+    function renderChatStream(c, compact = false) {
+      const p = getPreset(c);
+      const msgs = c.messages.map((m, idx) => {
+        if (m.sender === 'caddie') {
+          return `
+            <div class="py-4 ${idx > 0 ? 'hl-subtle-t' : ''} anim-in space-y-2.5">
+              <div class="flex items-center justify-between text-xs" style="color:var(--td-text-color-secondary)">
+                <span class="font-medium" style="color:var(--td-text-color-primary)">${escapeHtml(c.caddie)}</span>
+                <span class="mono">${m.time}</span>
+              </div>
+              ${m.type === 'video' ? `
+                <div class="hl-box rounded-lg overflow-hidden" style="background:#121211">
+                  <canvas data-scenario="${m.scenarioKey}" width="${compact ? 290 : 440}" height="${compact ? 156 : 225}" class="w-full h-auto block"></canvas>
+                  <div class="flex items-center justify-between px-3 py-2 text-xs hl-t" style="background:var(--td-bg-color-subtle)">
+                    <button data-action="toggle-play" class="inline-flex items-center gap-1.5 font-medium cursor-pointer bg-transparent border-0" style="color:var(--td-text-color-primary)">
+                      ${state.videoPlaying ? ICON.pause : ICON.play}
+                      <span>${state.videoPlaying ? '暂停' : '播放'}</span>
+                      <span class="mono" style="color:var(--td-text-color-secondary)">${m.videoDuration}</span>
+                    </button>
+                    <button data-action="toggle-overlay" class="status-inline cursor-pointer bg-transparent border-0">
+                      <span class="dot ${state.aiOverlay ? 'dot--brand' : ''}" style="${!state.aiOverlay ? 'background:var(--td-hairline-strong)' : ''}"></span>
+                      <span>AI 视觉标注 ${state.aiOverlay ? '开启' : '关闭'}</span>
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+              <p class="m-0 text-[14px] leading-relaxed" style="color:var(--td-text-color-primary)">${escapeHtml(m.text)}</p>
+            </div>
+          `;
+        }
+
+        // Referee signed rulings / delay notices — 2px left semantic rail, NO box border
+        if (m.type === 'ruling_card') {
+          const isOverride = m.source === 'override';
+          const railColor = isOverride ? 'var(--td-brand-color)' : 'var(--td-success-color)';
+          return `
+            <div class="py-4 hl-subtle-t anim-in">
+              <div class="pl-3.5 py-1 space-y-1.5" style="border-left:2px solid ${railColor};background:${isOverride ? 'var(--ts-agent-gate-bg)' : 'transparent'}">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold" style="color:var(--td-text-color-primary)">${escapeHtml(m.title)}</span>
+                  <span class="mono" style="color:var(--td-text-color-secondary)">${escapeHtml(m.ruleCode)} · ${m.time}</span>
+                </div>
+                <p class="m-0 text-[14px] leading-relaxed" style="color:var(--td-text-color-primary)">${escapeHtml(m.body)}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.type === 'delay_card') {
+          return `
+            <div class="py-4 hl-subtle-t anim-in">
+              <div class="pl-3.5 py-1 space-y-1.5" style="border-left:2px solid var(--td-warning-color)">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold" style="color:var(--td-warning-color)">${escapeHtml(m.title)}</span>
+                  <span class="mono" style="color:var(--td-text-color-secondary)">${m.time}</span>
+                </div>
+                <p class="m-0 text-[14px] leading-relaxed" style="color:var(--td-text-color-primary)">${escapeHtml(m.body)}</p>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="py-3.5 hl-subtle-t anim-in space-y-1">
+            <div class="flex items-center justify-between text-xs" style="color:var(--td-text-color-secondary)">
+              <span class="font-medium" style="color:var(--td-text-color-primary)">主裁判长 · 陈</span>
+              <span class="mono">${m.time}</span>
+            </div>
+            <p class="m-0 text-[14px] leading-relaxed" style="color:var(--td-text-color-primary)">${escapeHtml(m.text)}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Append transparent AI Agent tool trace (.ts-steps) right after the initial caddie video
+      const aiStepsTrace = !compact ? `
+        <div class="py-3.5 hl-subtle-t space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="ts-kicker">AI 规则引擎推理轨迹</span>
+            <span class="mono" style="color:var(--td-text-color-secondary)">置信度 ${p.aiConfidence}%</span>
+          </div>
+          <div class="space-y-1.5">
+            ${p.steps.map(st => `
+              <div class="flex items-center justify-between gap-3 text-xs">
+                <span class="status-inline min-w-0 truncate">
+                  <span class="dot dot--success"></span>
+                  <span class="truncate" style="color:var(--td-text-color-secondary)">${escapeHtml(st.label)}</span>
+                </span>
+                <span class="mono shrink-0" style="color:var(--td-text-color-placeholder)">${st.ms}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      return msgs + aiStepsTrace;
+    }
+
+    // =========================================================================
+    // TAB 1: DESKTOP HQ CONSOLE (全面去卡片化 · 3 栏 1px 细线平铺)
+    // =========================================================================
+    function renderDesktopView() {
+      const c = getCase(state.selectedCaseId);
+      const p = getPreset(c);
+      const filtered = state.cases.filter(x => state.desktopFilter === 'all' || x.status === state.desktopFilter);
+
+      return `
+        <div class="flex-1 flex flex-col min-h-0 lg:h-[calc(100vh-61px)] lg:overflow-hidden">
+          <!-- Mobile/Narrow Pane Switcher (<1024px) -->
+          <div class="flex lg:hidden hl-b px-4 gap-5 text-xs">
+            <button data-action="desktop-pane" data-val="list" class="ts-sub-tab ${state.desktopMobilePane === 'list' ? 'is-active' : ''}">判例队列 (${state.cases.length})</button>
+            <button data-action="desktop-pane" data-val="chat" class="ts-sub-tab ${state.desktopMobilePane === 'chat' ? 'is-active' : ''}">会话与视频</button>
+            <button data-action="desktop-pane" data-val="ai" class="ts-sub-tab ${state.desktopMobilePane === 'ai' ? 'is-active' : ''}">AI 规则与决策</button>
+          </div>
+
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+            <!-- COL 1: Borderless Case Queue -->
+            <aside class="${state.desktopMobilePane === 'list' ? 'flex' : 'hidden'} lg:flex lg:col-span-3 flex-col hl-r min-h-0">
+              <div class="px-5 pt-4 hl-b">
+                <div class="flex items-baseline justify-between mb-2">
+                  <span class="text-xs font-semibold tracking-wide" style="color:var(--td-text-color-secondary)">赛场实时判例队列</span>
+                  <span class="mono text-xs" style="color:var(--turnsu-orange-text)">${pendingCases().length} 待判</span>
+                </div>
+                <div class="flex items-center gap-4 overflow-x-auto overflow-y-hidden no-scrollbar">
+                  ${[['all', '全部'], ['pending', '待裁决'], ['delay', 'Delay'], ['resolved', '已结案']].map(([k, lbl]) => `
+                    <button data-action="desktop-filter" data-val="${k}" class="ts-sub-tab ${state.desktopFilter === k ? 'is-active' : ''}">${lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto custom-scroll">
+                ${filtered.map(item => {
+                  const ip = getPreset(item);
+                  const active = item.id === c.id;
+                  return `
+                    <button data-action="select-case" data-id="${item.id}" class="ts-row px-5 py-3.5 ${active ? 'is-active' : ''}">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-[14px] font-semibold" style="color:var(--td-text-color-primary)">${escapeHtml(item.hole)}</span>
+                        ${statusInline(item)}
+                      </div>
+                      <div class="text-xs truncate mb-1.5" style="color:var(--td-text-color-secondary)">${escapeHtml(ip.label)}</div>
+                      <div class="flex items-center justify-between text-xs" style="color:var(--td-text-color-placeholder)">
+                        <span>${escapeHtml(item.player)} · ${escapeHtml(item.caddie)}</span>
+                        <span class="mono" style="color:${ip.aiConfidence >= 90 ? 'var(--td-success-color)' : 'var(--turnsu-orange-text)'}">AI ${ip.aiConfidence}%</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="px-5 py-3.5 hl-t flex items-center justify-between text-xs">
+                <span class="status-inline"><span class="dot dot--success"></span><span>双端账号同步在线</span></span>
+                <button data-action="switch-view" data-val="mobile" class="t-btn t-btn--link">切至手机端 ${ICON.arrowRight}</button>
+              </div>
+            </aside>
+
+            <!-- COL 2: Borderless Chat & Video Inspection -->
+            <section class="${state.desktopMobilePane === 'chat' ? 'flex' : 'hidden'} lg:flex lg:col-span-5 flex-col hl-r min-h-0">
+              <div class="px-6 py-4 hl-b flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-3">
+                    <h2 class="text-[16px] font-semibold m-0" style="letter-spacing:-0.01em">${escapeHtml(c.hole)} · ${escapeHtml(c.player)}</h2>
+                    ${statusInline(c)}
+                  </div>
+                  <div class="text-xs mt-1 mono" style="color:var(--td-text-color-secondary)">${escapeHtml(c.group)} · ${escapeHtml(c.caddie)} · ${c.id} · ${formatWait(c.waitSeconds)}</div>
+                </div>
+                <button data-action="dispatch-course" data-id="${c.id}" class="t-btn t-btn--sm t-btn--ghost">
+                  ${ICON.car}
+                  <span>离开工位 · 赴场执裁</span>
+                </button>
+              </div>
+
+              <div class="flex-1 overflow-y-auto custom-scroll px-6">
+                ${renderChatStream(c, false)}
+              </div>
+
+              <div class="px-6 py-3.5 hl-t flex items-center gap-2.5">
+                <input id="desktop-chat-input" type="text" value="${escapeHtml(state.chatDraft)}" placeholder="向球童补充沟通（如：请换侧角补拍红桩标线）..." class="ts-input flex-1" />
+                <button data-action="send-chat" data-id="${c.id}" class="t-btn t-btn--primary">
+                  ${ICON.send}
+                  <span>发送</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- COL 3: AI Rules Ledger & Human Decision Gate -->
+            <aside class="${state.desktopMobilePane === 'ai' ? 'flex' : 'hidden'} lg:flex lg:col-span-4 flex-col min-h-0 overflow-y-auto custom-scroll">
+              <!-- Rule Header -->
+              <div class="px-6 py-4 hl-b flex items-start justify-between gap-3">
+                <div>
+                  <div class="ts-kicker mb-1">AI 规则与判例辅助</div>
+                  <h3 class="text-[15px] font-semibold m-0 leading-snug">${escapeHtml(p.ruleTitle)}</h3>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs" style="color:var(--td-text-color-secondary)">置信度</div>
+                  <div class="mono text-[20px] font-semibold leading-tight" style="color:${p.aiConfidence >= 90 ? 'var(--td-success-color)' : 'var(--turnsu-orange-text)'}">${p.aiConfidence}%</div>
+                </div>
+              </div>
+
+              <!-- Borderless Key-Value Metadata Ledger (Apple / Linear Style) -->
+              <div class="px-6 py-2 hl-b text-xs">
+                <div class="py-2.5 hl-subtle-b flex items-baseline justify-between gap-4">
+                  <span style="color:var(--td-text-color-secondary)" class="shrink-0">核心条文</span>
+                  <span class="mono font-medium text-right">${escapeHtml(p.ruleCode)}</span>
+                </div>
+                <div class="py-2.5 hl-subtle-b flex items-baseline justify-between gap-4">
+                  <span style="color:var(--td-text-color-secondary)" class="shrink-0">识别要素</span>
+                  <span class="text-right">${p.aiTags.map(t => escapeHtml(t)).join(' · ')}</span>
+                </div>
+                <div class="py-2.5 flex items-baseline justify-between gap-4">
+                  <span style="color:var(--td-text-color-secondary)" class="shrink-0">私有库命中</span>
+                  <span class="text-right" style="color:var(--td-info-color)">${escapeHtml(p.precedentRef)}</span>
+                </div>
+              </div>
+
+              <!-- Rule Excerpt -->
+              <div class="px-6 py-4 hl-b space-y-1.5">
+                <div class="text-xs font-semibold" style="color:var(--td-text-color-secondary)">R&A / USGA 条文摘要</div>
+                <p class="m-0 text-xs leading-relaxed" style="color:var(--td-text-color-secondary)">${escapeHtml(p.ruleExcerpt)}</p>
+              </div>
+
+              <!-- Turnsu Agent Approval Gate (2px #FD7106 Left Rail) -->
+              <div class="px-6 py-4 hl-b space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="ts-kicker">${p.aiSecondary ? '人机协同 · 二选一候选方案' : '人机协同 · AI 推荐判罚'}</span>
+                  <span class="text-xs" style="color:var(--td-text-color-secondary)">裁判长最终拍板</span>
+                </div>
+
+                <div class="ts-agent-gate space-y-3">
+                  <div data-action="pick-option" data-id="${c.id}" data-val="A" class="cursor-pointer ${p.aiSecondary ? 'pb-3 hl-subtle-b' : ''}">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                      <span class="font-semibold" style="color:var(--td-text-color-primary)">${p.aiSecondary ? '选项 A · AI 严格规则主推荐' : 'AI 建议执行指令'}</span>
+                      <span class="status-inline">
+                        <span class="dot ${c.selectedOption === 'A' ? 'dot--brand' : ''}" style="${c.selectedOption !== 'A' ? 'background:var(--td-hairline-strong)' : ''}"></span>
+                        <span>${c.selectedOption === 'A' ? '已选定' : '切换选中'}</span>
+                      </span>
+                    </div>
+                    <p class="m-0 text-[13px] leading-relaxed" style="color:var(--td-text-color-primary)">${escapeHtml(p.aiPrimary)}</p>
+                  </div>
+
+                  ${p.aiSecondary ? `
+                    <div data-action="pick-option" data-id="${c.id}" data-val="B" class="cursor-pointer">
+                      <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-semibold" style="color:var(--td-text-color-primary)">选项 B · 特殊/人情裁量（建议 Delay）</span>
+                        <span class="status-inline">
+                          <span class="dot ${c.selectedOption === 'B' ? 'dot--warning' : ''}" style="${c.selectedOption !== 'B' ? 'background:var(--td-hairline-strong)' : ''}"></span>
+                          <span>${c.selectedOption === 'B' ? '已选定' : '切换选中'}</span>
+                        </span>
+                      </div>
+                      <p class="m-0 text-[13px] leading-relaxed" style="color:var(--td-text-color-secondary)">${escapeHtml(p.aiSecondary)}</p>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Primary Human Decision Controls (✓ / Delay / ✗) -->
+                <div class="pt-1 space-y-2">
+                  <button data-action="approve-case" data-id="${c.id}" class="t-btn t-btn--primary w-full">
+                    ${ICON.check}
+                    <span>采纳 AI ${p.aiSecondary ? '选项 ' + c.selectedOption : '建议'}并签发</span>
+                  </button>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button data-action="open-drawer" data-val="delay" class="t-btn t-btn--ghost w-full" style="${state.actionDrawer === 'delay' ? 'border-color:var(--td-warning-color)' : ''}">
+                      <span class="dot dot--warning"></span>
+                      <span>Delay 划分</span>
+                    </button>
+                    <button data-action="open-drawer" data-val="reject" class="t-btn t-btn--danger-ghost w-full" style="${state.actionDrawer === 'reject' ? 'border-color:var(--td-error-color)' : ''}">
+                      ${ICON.cross}
+                      <span>否决 AI 覆判</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Flat Hairline Inline Delay Panel (Zero Nested Box) -->
+                ${state.actionDrawer === 'delay' ? `
+                  <div class="pt-3.5 mt-2 hl-t space-y-3 anim-in">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold" style="color:var(--td-warning-color)">划入 Delay 队列 · 选择分类</span>
+                      <span style="color:var(--td-text-color-secondary)">特殊/人情/赴场</span>
+                    </div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                      ${['特殊/人情裁量（Rule 1.2）', '二选一边缘复核', '要求球童补拍', '需亲赴现场执裁'].map(cat => `
+                        <button data-action="set-delay-cat" data-val="${cat}" class="status-inline cursor-pointer bg-transparent border-0 p-0">
+                          <span class="dot" style="background:${state.delayCategory === cat ? 'var(--td-brand-color)' : 'var(--td-hairline-strong)'}"></span>
+                          <span style="color:${state.delayCategory === cat ? 'var(--td-text-color-primary)' : 'var(--td-text-color-secondary)'};font-weight:${state.delayCategory === cat ? '600' : '400'}">${cat}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                    <textarea id="delay-note-input" rows="2" placeholder="给球童或备忘的暂缓说明（可选）..." class="ts-input">${escapeHtml(state.delayNote)}</textarea>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button data-action="confirm-delay" data-id="${c.id}" data-course="0" class="t-btn t-btn--sm t-btn--ghost w-full">确认 Delay 暂缓</button>
+                      <button data-action="confirm-delay" data-id="${c.id}" data-course="1" class="t-btn t-btn--sm t-btn--brand w-full">${ICON.car}<span>Delay 并出车</span></button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Flat Hairline Inline Reject / Override Panel (Triggers Distillation) -->
+                ${state.actionDrawer === 'reject' ? `
+                  <div class="pt-3.5 mt-2 hl-t space-y-3 anim-in">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-semibold" style="color:var(--td-error-color)">否决 AI · 裁判长人工覆判</span>
+                      <span style="color:var(--turnsu-orange-text)">自动触发赛后蒸馏</span>
+                    </div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                      ${['当地规则优先', '人情/公平裁量', '视频边界误识别', '规则适用冲突'].map(tg => `
+                        <button data-action="set-reject-tag" data-val="${tg}" class="status-inline cursor-pointer bg-transparent border-0 p-0">
+                          <span class="dot" style="background:${state.rejectTag === tg ? 'var(--td-error-color)' : 'var(--td-hairline-strong)'}"></span>
+                          <span style="color:${state.rejectTag === tg ? 'var(--td-text-color-primary)' : 'var(--td-text-color-secondary)'};font-weight:${state.rejectTag === tg ? '600' : '400'}">${tg}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                    <textarea id="reject-text-input" rows="3" placeholder="输入最终人工判罚指令（直达球童端，并在赛后自动进入判例蒸馏库）..." class="ts-input">${escapeHtml(state.rejectText)}</textarea>
+                    <button data-action="confirm-reject" data-id="${c.id}" class="t-btn t-btn--brand w-full">确认否决 AI · 签发覆判并标记蒸馏</button>
+                  </div>
+                ` : ''}
+
+                ${c.needsDistillation ? `
+                  <div class="pt-3 mt-1 hl-subtle-t flex items-center justify-between text-xs">
+                    <span class="status-inline">
+                      <span class="dot ${c.distilled ? 'dot--success' : 'dot--brand'}"></span>
+                      <span>${c.distilled ? '已完成赛后判例蒸馏入库' : '已自动加入赛后判例蒸馏清单'}</span>
+                    </span>
+                    <button data-action="goto-distill" data-id="${c.id}" class="t-btn t-btn--link" style="color:var(--turnsu-orange-text)">去复盘 ${ICON.arrowRight}</button>
+                  </div>
+                ` : ''}
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: MOBILE DUAL-END SYNC (裁判长手机/球车模式 + 球童视频上传端)
+    // =========================================================================
+    function renderMobileRefereeDevice() {
+      const activeList = pendingCases();
+      const cartCase = activeList[state.cartIndex % Math.max(activeList.length, 1)] || getCase(state.mobileSelectedCaseId);
+      const detailCase = getCase(state.mobileSelectedCaseId);
+      const cp = getPreset(cartCase);
+      const dp = getPreset(detailCase);
+
+      return `
+        <div class="ts-device-surface">
+          <!-- Phone Top Bar -->
+          <div class="px-5 pt-4 pb-3 hl-b space-y-3">
+            <div class="flex items-center justify-between text-xs mono" style="color:var(--td-text-color-secondary)">
+              <span class="font-semibold" style="color:var(--td-text-color-primary)">14:19</span>
+              <span class="status-inline"><span class="dot dot--success"></span><span>同账号实时同步</span></span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${turnsuSymbolSvg(20)}
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold leading-tight truncate">裁判长移动端</div>
+                  <div class="text-xs truncate" style="color:var(--td-text-color-secondary)">主裁判长 · 陈（场下）</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-xs shrink-0">
+                <button data-action="set-cart-mode" data-val="0" class="ts-sub-tab py-1 ${!state.cartMode ? 'is-active' : ''}">标准</button>
+                <button data-action="set-cart-mode" data-val="1" class="ts-sub-tab py-1 ${state.cartMode ? 'is-active' : ''}">球车模式</button>
+              </div>
+            </div>
+
+            ${state.fieldDispatch.active ? `
+              <div class="pl-3 py-1.5 flex items-center justify-between gap-2 text-xs" style="border-left:2px solid var(--td-brand-color);background:var(--ts-agent-gate-bg)">
+                <div class="min-w-0">
+                  <div class="font-semibold truncate">正赴 ${escapeHtml(state.fieldDispatch.hole)} 现场执裁</div>
+                  <div style="color:var(--td-text-color-secondary)">约 ${state.fieldDispatch.eta} 分钟到达 · 途中可顺手处理简易判例</div>
+                </div>
+                <button data-action="arrive-course" class="t-btn t-btn--sm t-btn--ghost shrink-0">已到达</button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${state.cartMode ? `
+            <!-- CART-SAFE QUICK MODE (单手/球车大按钮极简执裁) -->
+            <div class="flex-1 overflow-y-auto custom-scroll px-5 py-4 flex flex-col justify-between gap-4">
+              ${activeList.length === 0 ? `
+                <div class="flex-1 flex flex-col items-center justify-center text-center px-4 space-y-2">
+                  <div class="ts-kicker">队列已清空</div>
+                  <div class="text-sm font-semibold">当前暂无待裁决判例</div>
+                  <div class="text-xs" style="color:var(--td-text-color-secondary)">可在右侧「球童端」模拟拍摄并发送新视频，此处将即时语音播报并弹出大按钮裁决。</div>
+                </div>
+              ` : `
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="ts-kicker">球车单手极简模式 · 待判 ${activeList.length} 条</span>
+                    <button data-action="cart-next" class="t-btn t-btn--link">下一条 ${ICON.arrowRight}</button>
+                  </div>
+
+                  <!-- Voice Broadcast Strip (Zero Box, Hairline + Left Bar) -->
+                  <div class="ts-agent-gate space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="inline-flex items-center gap-1.5 font-medium" style="color:var(--turnsu-orange-text)">
+                        ${ICON.audio}<span>语音摘要播报中</span>
+                      </span>
+                      <span class="flex items-end gap-0.5 h-3.5">
+                        <span class="wave-bar w-0.5 h-full rounded-full" style="background:var(--td-brand-color)"></span>
+                        <span class="wave-bar w-0.5 h-2/3 rounded-full" style="background:var(--td-brand-color);animation-delay:.18s"></span>
+                        <span class="wave-bar w-0.5 h-full rounded-full" style="background:var(--td-brand-color);animation-delay:.35s"></span>
+                        <span class="wave-bar w-0.5 h-1/2 rounded-full" style="background:var(--td-brand-color);animation-delay:.5s"></span>
+                      </span>
+                    </div>
+                    <div class="text-[18px] font-semibold leading-tight" style="letter-spacing:-0.015em">${escapeHtml(cartCase.hole)} · ${escapeHtml(cartCase.player)}</div>
+                    <p class="m-0 text-[14px] leading-snug">${escapeHtml(cp.voiceSummary)}</p>
+                  </div>
+
+                  <!-- Focal Video Snapshot -->
+                  <div class="hl-box rounded-lg overflow-hidden" style="background:#121211">
+                    <canvas data-scenario="${cartCase.scenarioKey}" width="330" height="148" class="w-full h-auto block"></canvas>
+                  </div>
+
+                  <div class="py-2 hl-subtle-t hl-subtle-b flex items-center justify-between text-xs">
+                    <span class="mono font-medium">${escapeHtml(cp.ruleCode)}</span>
+                    <span class="mono font-semibold" style="color:${cp.aiConfidence >= 90 ? 'var(--td-success-color)' : 'var(--turnsu-orange-text)'}">AI ${cp.aiConfidence}% · ${cp.isSimple ? '适合快判' : '建议 Delay'}</span>
+                  </div>
+                </div>
+
+                <!-- Oversized Accessible Dual Primary Actions (AA+ Brand Orange #FD7106 + #17100A) -->
+                <div class="space-y-2.5 pt-1">
+                  <button data-action="approve-case" data-id="${cartCase.id}" class="t-btn t-btn--lg t-btn--brand w-full">
+                    ${ICON.check}
+                    <span>一键采纳 AI 并签发</span>
+                  </button>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button data-action="quick-delay-mobile" data-id="${cartCase.id}" class="t-btn t-btn--ghost w-full h-[44px] font-medium">
+                      <span class="dot dot--warning"></span><span>划入 Delay</span>
+                    </button>
+                    <button data-action="quick-reject-mobile" data-id="${cartCase.id}" class="t-btn t-btn--danger-ghost w-full h-[44px] font-medium">
+                      ${ICON.cross}<span>否决 AI</span>
+                    </button>
+                  </div>
+                </div>
+              `}
+            </div>
+          ` : `
+            <!-- STANDARD MOBILE REFEREE MODE (Apple Mail Flat Inbox) -->
+            ${state.mobileRefereeScreen === 'list' ? `
+              <div class="flex-1 overflow-y-auto custom-scroll">
+                ${state.cases.map(item => {
+                  const ip = getPreset(item);
+                  return `
+                    <button data-action="mobile-open-case" data-id="${item.id}" class="ts-row px-5 py-3.5">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-sm font-semibold">${escapeHtml(item.hole)} · ${escapeHtml(item.player)}</span>
+                        ${statusInline(item)}
+                      </div>
+                      <div class="text-xs truncate mb-1" style="color:var(--td-text-color-secondary)">${escapeHtml(ip.label)}</div>
+                      <div class="flex items-center justify-between text-xs mono" style="color:var(--td-text-color-placeholder)">
+                        <span>${escapeHtml(item.caddie)} · ${item.createdAt}</span>
+                        <span style="color:${ip.aiConfidence >= 90 ? 'var(--td-success-color)' : 'var(--turnsu-orange-text)'}">AI ${ip.aiConfidence}%</span>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : `
+              <div class="px-4 py-2.5 hl-b flex items-center justify-between text-xs">
+                <button data-action="mobile-back-list" class="t-btn t-btn--link font-medium" style="color:var(--td-text-color-primary)">${ICON.arrowLeft}<span>队列</span></button>
+                <span class="font-semibold">${escapeHtml(detailCase.hole)}</span>
+                ${statusInline(detailCase)}
+              </div>
+              <div class="flex-1 overflow-y-auto custom-scroll px-4">
+                ${renderChatStream(detailCase, true)}
+                <div class="my-3 ts-agent-gate space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="ts-kicker">AI 建议 · ${escapeHtml(dp.ruleCode)}</span>
+                    <span class="mono font-semibold" style="color:${dp.aiConfidence >= 90 ? 'var(--td-success-color)' : 'var(--turnsu-orange-text)'}">${dp.aiConfidence}%</span>
+                  </div>
+                  <p class="m-0 text-[13px] leading-relaxed">${escapeHtml(dp.aiPrimary)}</p>
+                  ${dp.aiSecondary ? `<p class="m-0 pt-1.5 hl-subtle-t text-xs" style="color:var(--td-text-color-secondary)">${escapeHtml(dp.aiSecondary)}</p>` : ''}
+                </div>
+              </div>
+              <div class="p-3.5 hl-t grid grid-cols-3 gap-2">
+                <button data-action="approve-case" data-id="${detailCase.id}" class="t-btn t-btn--sm t-btn--primary w-full">${ICON.check}<span>采纳</span></button>
+                <button data-action="quick-delay-mobile" data-id="${detailCase.id}" class="t-btn t-btn--sm t-btn--ghost w-full"><span class="dot dot--warning"></span><span>Delay</span></button>
+                <button data-action="quick-reject-mobile" data-id="${detailCase.id}" class="t-btn t-btn--sm t-btn--danger-ghost w-full">${ICON.cross}<span>否决</span></button>
+              </div>
+            `}
+          `}
+        </div>
+      `;
+    }
+
+    function renderMobileCaddieDevice() {
+      const c = getCase(state.caddieActiveCaseId);
+      const hasRuling = c.status === 'resolved';
+
+      return `
+        <div class="ts-device-surface">
+          <!-- Caddie Top Bar -->
+          <div class="px-5 pt-4 pb-3 hl-b space-y-3">
+            <div class="flex items-center justify-between text-xs mono" style="color:var(--td-text-color-secondary)">
+              <span class="font-semibold" style="color:var(--td-text-color-primary)">14:19</span>
+              <span>5G · 球场专线</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold leading-tight">球童现场上报端</div>
+                <div class="text-xs" style="color:var(--td-text-color-secondary)">拍视频 + 文字直连裁判长办公室</div>
+              </div>
+              <button data-action="toggle-caddie-composer" class="t-btn t-btn--sm ${state.caddieComposerOpen ? 't-btn--ghost' : 't-btn--primary'}">
+                ${state.caddieComposerOpen ? '查看对话' : '+ 新拍上报'}
+              </button>
+            </div>
+          </div>
+
+          ${state.caddieComposerOpen ? `
+            <!-- Clean 3-Step Borderless Upload Flow -->
+            <div class="flex-1 overflow-y-auto custom-scroll px-5">
+              <div class="py-3.5 hl-subtle-b space-y-2">
+                <div class="ts-kicker">01 · 选择洞号与情景示意</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <select id="caddie-hole-select" class="ts-input">
+                    ${['Hole 7 · Par 4', 'Hole 12 · Par 3', 'Hole 15 · Par 5', 'Hole 18 · Par 4'].map(h => `<option value="${h}" ${state.caddieHole === h ? 'selected' : ''}>${h}</option>`).join('')}
+                  </select>
+                  <select id="caddie-scenario-select" class="ts-input">
+                    ${Object.entries(SCENARIO_PRESETS).slice(0, 4).map(([k, v]) => `<option value="${k}" ${state.caddieScenario === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+
+              <div class="py-3.5 hl-subtle-b space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="ts-kicker">02 · 拍摄现场短视频</span>
+                  <span class="status-inline">
+                    <span class="dot ${state.caddieRecording ? 'dot--error' : 'dot--success'}"></span>
+                    <span class="mono">${state.caddieRecording ? '录制中...' : '已就绪 00:07'}</span>
+                  </span>
+                </div>
+                <div class="relative hl-box rounded-lg overflow-hidden" style="background:#121211">
+                  <canvas data-scenario="${state.caddieScenario}" width="330" height="156" class="w-full h-auto block"></canvas>
+                  ${state.caddieRecording ? `
+                    <div class="absolute inset-0 flex items-center justify-center text-xs font-semibold" style="background:rgba(18,18,17,0.68);color:#f5f2ed">正在模拟拍摄现场球位视频...</div>
+                  ` : ''}
+                </div>
+                <button data-action="caddie-record" class="t-btn t-btn--sm t-btn--ghost w-full">
+                  ${ICON.video}<span>重新拍摄 7 秒现场视频</span>
+                </button>
+              </div>
+
+              <div class="py-3.5 space-y-2">
+                <div class="ts-kicker">03 · 文字补充说明</div>
+                <textarea id="caddie-text-input" rows="3" placeholder="简述球位、桩线或障碍物情况..." class="ts-input">${escapeHtml(state.caddieText)}</textarea>
+              </div>
+            </div>
+
+            <div class="p-4 hl-t">
+              <button data-action="caddie-submit" class="t-btn t-btn--primary w-full h-[44px] font-medium">
+                ${ICON.send}<span>发送给裁判长（双端同步）</span>
+              </button>
+            </div>
+          ` : `
+            <!-- Caddie Thread Receiving Live Rulings -->
+            <div class="px-4 py-2.5 hl-b flex items-center gap-2 text-xs">
+              <span style="color:var(--td-text-color-secondary)" class="shrink-0">会话：</span>
+              <select id="caddie-thread-select" class="ts-input py-1 text-xs">
+                ${state.cases.map(item => `<option value="${item.id}" ${item.id === c.id ? 'selected' : ''}>${item.hole} · ${item.player} (${item.status === 'resolved' ? '已判' : item.status === 'delay' ? 'Delay' : '待判'})</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex-1 overflow-y-auto custom-scroll px-4">
+              ${renderChatStream(c, true)}
+            </div>
+            <div class="p-4 hl-t">
+              ${hasRuling && !c.caddieConfirmed ? `
+                <button data-action="caddie-confirm" data-id="${c.id}" class="t-btn t-btn--brand w-full h-[42px]">
+                  ${ICON.check}<span>确认收到裁判长指令并执行</span>
+                </button>
+              ` : `
+                <div class="flex items-center justify-between text-xs">
+                  <span class="status-inline">
+                    <span class="dot ${c.caddieConfirmed ? 'dot--success' : 'dot--warning'}"></span>
+                    <span>${c.caddieConfirmed ? '已确认执行本洞裁决' : '等待裁判长签发最终指令'}</span>
+                  </span>
+                  <button data-action="toggle-caddie-composer" class="t-btn t-btn--link" style="color:var(--turnsu-orange-text)">+ 新上报</button>
+                </div>
+              `}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderMobileView() {
+      return `
+        <div class="flex-1 overflow-y-auto custom-scroll">
+          <!-- Flat Editorial Strip (No Outer Card Box) -->
+          <div class="hl-b px-5 md:px-8 py-5">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="ts-kicker mb-1">Mobile Dual-End Live Sync · 实时双端联调</div>
+                <h2 class="text-[18px] font-semibold m-0" style="letter-spacing:-0.015em">裁判长移动端（含球车极简模式）与球童现场上传端</h2>
+                <p class="m-0 mt-1 text-xs" style="color:var(--td-text-color-secondary)">在右侧「球童端」点击发送视频，左侧「裁判长移动端」与「桌面端控制台」即刻同步入列并可一键裁决。</p>
+              </div>
+              <div class="flex lg:hidden items-center gap-4 text-xs">
+                <button data-action="mobile-subtab" data-val="referee" class="ts-sub-tab ${state.mobileSubTab === 'referee' ? 'is-active' : ''}">裁判长移动端</button>
+                <button data-action="mobile-subtab" data-val="caddie" class="ts-sub-tab ${state.mobileSubTab === 'caddie' ? 'is-active' : ''}">球童上传端</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 md:px-8 py-8">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+              <div class="${state.mobileSubTab === 'referee' ? 'block' : 'hidden'} lg:block space-y-3">
+                <div class="max-w-[392px] mx-auto flex items-center justify-between text-xs" style="color:var(--td-text-color-secondary)">
+                  <span class="font-semibold" style="color:var(--td-text-color-primary)">01 · 裁判长手机 / 球车执裁端</span>
+                  <span>与桌面端同账号同步</span>
+                </div>
+                ${renderMobileRefereeDevice()}
+              </div>
+              <div class="${state.mobileSubTab === 'caddie' ? 'block' : 'hidden'} lg:block space-y-3">
+                <div class="max-w-[392px] mx-auto flex items-center justify-between text-xs" style="color:var(--td-text-color-secondary)">
+                  <span class="font-semibold" style="color:var(--td-text-color-primary)">02 · 球童极简拍视频上传端</span>
+                  <span>拍摄视频 + 文字发送</span>
+                </div>
+                ${renderMobileCaddieDevice()}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: POST-MATCH PRECEDENT SUMMARY & DISTILLATION DB (无框台账式蒸馏库)
+    // =========================================================================
+    function renderDistillView() {
+      const queue = distillQueue();
+      const sel = queue.find(x => x.id === state.selectedDistillCaseId) || queue[0] || null;
+      const totalResolved = state.cases.filter(x => x.status === 'resolved').length;
+      const approvedCount = state.cases.filter(x => x.decision === 'approved').length;
+      const acceptRate = totalResolved ? Math.round((approvedCount / totalResolved) * 100) : 100;
+
+      if (sel && !state.distillSummaryDraft) {
+        state.distillSummaryDraft = sel.overrideRuling || `【特殊裁量复盘】${sel.delayReason || ''}：结合现场条件予以人工判定。`;
+        state.distillTagDraft = sel.overrideTag || '人情/公平裁量';
+        state.distillTriggerDraft = `#${state.distillTagDraft} #${getPreset(sel).aiTags[0]} #高尔夫判例`;
+      }
+
+      return `
+        <div class="flex-1 overflow-y-auto custom-scroll">
+          <!-- Full-Width Borderless KPI Strip (Turnsu v3.3 — Zero KPI Card Boxes!) -->
+          <div class="hl-b">
+            <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4">
+              <div class="px-6 py-5 hl-r hl-subtle-b md:border-b-0">
+                <div class="text-xs" style="color:var(--td-text-color-secondary)">待赛后复盘（点 ✗ / 特殊）</div>
+                <div class="mono text-[28px] font-semibold mt-1 leading-none" style="color:var(--turnsu-orange-text)">${queue.length}</div>
+              </div>
+              <div class="px-6 py-5 md:border-r hl-subtle-b md:border-b-0" style="border-color:var(--td-hairline)">
+                <div class="text-xs" style="color:var(--td-text-color-secondary)">已蒸馏私有判例库</div>
+                <div class="mono text-[28px] font-semibold mt-1 leading-none">${state.distilledDb.length}</div>
+              </div>
+              <div class="px-6 py-5 hl-r">
+                <div class="text-xs" style="color:var(--td-text-color-secondary)">本场 AI 一次采纳率</div>
+                <div class="mono text-[28px] font-semibold mt-1 leading-none" style="color:var(--td-success-color)">${acceptRate}%</div>
+              </div>
+              <div class="px-6 py-5">
+                <div class="text-xs" style="color:var(--td-text-color-secondary)">知识蒸馏引擎</div>
+                <div class="mt-2.5 status-inline"><span class="dot dot--success"></span><span class="mono">RAG v2.4 · 增量索引在线</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Two-Column Borderless Split -->
+          <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+            <!-- LEFT: Pending Review & Distillation Form -->
+            <div class="lg:col-span-6 lg:border-r" style="border-color:var(--td-hairline)">
+              <div class="px-6 py-4 hl-b flex items-center justify-between">
+                <div>
+                  <div class="ts-kicker">01 · Post-Match Review</div>
+                  <h3 class="text-[15px] font-semibold m-0 mt-0.5">待赛后总结清单（否决 AI / 特殊裁量）</h3>
+                </div>
+                <span class="mono text-xs" style="color:var(--td-text-color-secondary)">${queue.length} 项待处理</span>
+              </div>
+
+              ${queue.length === 0 ? `
+                <div class="px-6 py-12 text-center space-y-1.5 hl-b">
+                  <div class="text-sm font-semibold">全部纠偏案例均已蒸馏入库</div>
+                  <div class="text-xs" style="color:var(--td-text-color-secondary)">在桌面端或移动端点击「否决 AI 覆判」后，该案例会自动流入此处等待赛后总结。</div>
+                </div>
+              ` : `
+                <div class="hl-b">
+                  ${queue.map(item => `
+                    <button data-action="select-distill" data-id="${item.id}" class="ts-row px-6 py-3.5 ${sel && sel.id === item.id ? 'is-active' : ''}">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="text-sm font-semibold">${escapeHtml(item.hole)} · ${escapeHtml(item.player)}</span>
+                        <span class="status-inline">
+                          <span class="dot ${item.decision === 'rejected' ? 'dot--error' : 'dot--warning'}"></span>
+                          <span>${item.decision === 'rejected' ? '已否决 AI' : 'Delay 特殊裁量'}</span>
+                        </span>
+                      </div>
+                      <div class="text-xs" style="color:var(--td-text-color-secondary)">${escapeHtml(getPreset(item).label)} · <span class="mono">${item.id}</span></div>
+                    </button>
+                  `).join('')}
+                </div>
+              `}
+
+              ${sel ? `
+                <div class="px-6 py-5 space-y-4 anim-in">
+                  <div class="flex items-center justify-between">
+                    <div class="text-sm font-semibold">判例对比与蒸馏总结</div>
+                    <span class="mono text-xs" style="color:var(--td-text-color-secondary)">${sel.id}</span>
+                  </div>
+
+                  <!-- Borderless Side-by-Side Diff -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-3 hl-subtle-t hl-subtle-b text-xs">
+                    <div class="pl-3 space-y-1" style="border-left:2px solid var(--td-error-color)">
+                      <div class="font-semibold" style="color:var(--td-error-color)">AI 原建议（已否决）</div>
+                      <p class="m-0 leading-relaxed" style="color:var(--td-text-color-secondary)">${escapeHtml(getPreset(sel).aiPrimary)}</p>
+                    </div>
+                    <div class="pl-3 space-y-1" style="border-left:2px solid var(--td-success-color)">
+                      <div class="font-semibold" style="color:var(--td-success-color)">裁判长最终覆判</div>
+                      <p class="m-0 leading-relaxed">${escapeHtml(sel.overrideRuling || sel.delayReason || '人工特殊裁量')}</p>
+                    </div>
+                  </div>
+
+                  <div class="space-y-2 text-xs">
+                    <div class="font-semibold" style="color:var(--td-text-color-secondary)">纠偏归因分类</div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-2">
+                      ${['当地规则优先', '人情/公平裁量', '视频边界误识别', '多规则优先级冲突'].map(tg => `
+                        <button data-action="set-distill-tag" data-val="${tg}" class="status-inline cursor-pointer bg-transparent border-0 p-0">
+                          <span class="dot" style="background:${state.distillTagDraft === tg ? 'var(--td-brand-color)' : 'var(--td-hairline-strong)'}"></span>
+                          <span style="color:${state.distillTagDraft === tg ? 'var(--td-text-color-primary)' : 'var(--td-text-color-secondary)'};font-weight:${state.distillTagDraft === tg ? '600' : '400'}">${tg}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5 text-xs">
+                    <label class="font-semibold block" style="color:var(--td-text-color-secondary)">赛后标准判例总结（蒸馏至后台数据库）</label>
+                    <textarea id="distill-summary-input" rows="3" class="ts-input">${escapeHtml(state.distillSummaryDraft)}</textarea>
+                  </div>
+
+                  <div class="space-y-1.5 text-xs">
+                    <label class="font-semibold block" style="color:var(--td-text-color-secondary)">视觉与场景检索特征标签</label>
+                    <input id="distill-trigger-input" type="text" value="${escapeHtml(state.distillTriggerDraft)}" class="ts-input mono" />
+                  </div>
+
+                  <button data-action="confirm-distill" data-id="${sel.id}" class="t-btn t-btn--brand w-full h-[42px]">
+                    ${ICON.db}<span>确认总结并蒸馏写入判例数据库</span>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- RIGHT: Distilled Knowledge Ledger -->
+            <div class="lg:col-span-6">
+              <div class="px-6 py-4 hl-b flex items-center justify-between">
+                <div>
+                  <div class="ts-kicker">02 · Distilled Knowledge Base</div>
+                  <h3 class="text-[15px] font-semibold m-0 mt-0.5">已蒸馏高尔夫私有判例库（AI 召回源）</h3>
+                </div>
+                <span class="mono text-xs" style="color:var(--td-text-color-secondary)">共 ${state.distilledDb.length} 条</span>
+              </div>
+
+              <div>
+                ${state.distilledDb.map(entry => `
+                  <article class="px-6 py-5 hl-subtle-b space-y-2.5 anim-in" style="${entry.isNew ? 'background:var(--ts-agent-gate-bg);border-left:2px solid var(--td-brand-color)' : ''}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div class="flex items-center gap-3">
+                        <span class="mono font-semibold">${entry.id}</span>
+                        <span class="status-inline"><span class="dot dot--brand"></span><span>${escapeHtml(entry.tag)}</span></span>
+                        ${entry.isNew ? `<span class="ts-kicker">NEW · 刚蒸馏</span>` : ''}
+                      </div>
+                      <span class="mono" style="color:var(--td-text-color-placeholder)">${escapeHtml(entry.distilledAt)}</span>
+                    </div>
+
+                    <div class="text-[14px] font-semibold leading-snug">${escapeHtml(entry.title)}</div>
+                    <div class="text-xs mono" style="color:var(--td-text-color-secondary)">${escapeHtml(entry.sourceHole)} · ${escapeHtml(entry.ruleCode)}</div>
+
+                    <div class="pl-3 space-y-1 text-xs" style="border-left:2px solid var(--td-hairline-strong)">
+                      <div style="color:var(--td-error-color)">原 AI 偏差：${escapeHtml(entry.aiMistake)}</div>
+                      <div style="color:var(--td-text-color-primary)">标准蒸馏判法：${escapeHtml(entry.refereeStandard)}</div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs" style="color:var(--td-text-color-placeholder)">
+                      <span class="mono">${entry.triggers.map(t => escapeHtml(t)).join('  ')}</span>
+                      <span class="mono">已辅助命中 ${entry.hitCount} 次</span>
+                    </div>
+                  </article>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN SHELL (Flat 60px Turnsu Header + Borderless Main Canvas)
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app');
+      root.setAttribute('data-theme', state.theme);
+      const isDark = state.theme === 'dark';
+      const pCount = pendingCases().length;
+      const dCount = distillQueue().length;
+
+      root.innerHTML = `
+        <header class="sticky top-0 z-30 hl-b px-4 md:px-6 flex flex-wrap items-center justify-between gap-4" style="min-height:var(--td-header-height);background:var(--td-bg-color-page)">
+          <!-- Brand Lockup (Untouched Turnsu Cat + t Original SVG) -->
+          <div class="flex items-center gap-3 py-2">
+            ${turnsuLockupSvg(isDark)}
+            <span class="inline-block w-[1px] h-[14px]" style="background:var(--td-hairline-strong)"></span>
+            <span class="text-[13px] font-medium" style="color:var(--td-text-color-secondary)">GolfRef AI · 高尔夫执裁原型</span>
+            <span class="hidden xl:inline text-xs" style="color:var(--td-text-color-placeholder)">功能示意数据</span>
+          </div>
+
+          <!-- Navigation Tabs (2px Turnsu Orange Active Underline) -->
+          <nav class="flex items-center gap-6 overflow-x-auto max-w-full">
+            <button data-action="switch-view" data-val="desktop" class="ts-nav-tab ${state.activeView === 'desktop' ? 'is-active' : ''}">
+              <span>桌面端 · 裁判长控制台</span>
+              ${pCount > 0 ? `<span class="mono text-xs" style="color:var(--turnsu-orange-text)">${pCount}</span>` : ''}
+            </button>
+            <button data-action="switch-view" data-val="mobile" class="ts-nav-tab ${state.activeView === 'mobile' ? 'is-active' : ''}">
+              <span>移动端 · 执裁端与球童端</span>
+            </button>
+            <button data-action="switch-view" data-val="distill" class="ts-nav-tab ${state.activeView === 'distill' ? 'is-active' : ''}">
+              <span>赛后判例蒸馏库</span>
+              ${dCount > 0 ? `<span class="status-inline"><span class="dot dot--brand"></span><span class="mono">${dCount}</span></span>` : ''}
+            </button>
+          </nav>
+
+          <!-- Right Status & Light/Dark Toggle -->
+          <div class="flex items-center gap-3 md:gap-4">
+            <span class="status-inline hidden md:inline-flex">
+              <span class="dot dot--success"></span>
+              <span>双端实时同步</span>
+            </span>
+            <button data-action="toggle-theme" class="t-btn t-btn--sm t-btn--ghost" title="切换 Turnsu 日间/夜间画布">
+              ${isDark ? ICON.sun : ICON.moon}
+              <span class="hidden sm:inline">${isDark ? '日间画布' : '深碳画布'}</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="flex-1 flex flex-col min-h-0">
+          ${state.activeView === 'desktop' ? renderDesktopView() : ''}
+          ${state.activeView === 'mobile' ? renderMobileView() : ''}
+          ${state.activeView === 'distill' ? renderDistillView() : ''}
+        </main>
+
+        ${state.toast ? `
+          <div class="fixed bottom-5 right-5 z-50 max-w-sm px-4 py-3 rounded-lg hl-box anim-in flex items-center gap-2.5 text-xs" style="background:var(--td-bg-color-page);box-shadow:var(--td-shadow-canvas)">
+            <span class="dot ${state.toast.dotClass}"></span>
+            <span style="color:var(--td-text-color-primary)">${escapeHtml(state.toast.msg)}</span>
+          </div>
+        ` : ''}
+      `;
+
+      drawAllCanvases();
+      bindInputs();
+    }
+
+    function bindInputs() {
+      const chatInput = document.getElementById('desktop-chat-input');
+      if (chatInput) {
+        chatInput.addEventListener('input', e => { state.chatDraft = e.target.value; });
+        chatInput.addEventListener('keydown', e => {
+          if (e.key === 'Enter') sendRefereeChat(state.selectedCaseId, state.chatDraft);
+        });
+      }
+      const dn = document.getElementById('delay-note-input');
+      if (dn) dn.addEventListener('input', e => { state.delayNote = e.target.value; });
+      const rt = document.getElementById('reject-text-input');
+      if (rt) rt.addEventListener('input', e => { state.rejectText = e.target.value; });
+      const ch = document.getElementById('caddie-hole-select');
+      if (ch) ch.addEventListener('change', e => { state.caddieHole = e.target.value; });
+      const cs = document.getElementById('caddie-scenario-select');
+      if (cs) cs.addEventListener('change', e => {
+        state.caddieScenario = e.target.value;
+        state.caddieText = SCENARIO_PRESETS[state.caddieScenario].defaultText;
+        render();
+      });
+      const ct = document.getElementById('caddie-text-input');
+      if (ct) ct.addEventListener('input', e => { state.caddieText = e.target.value; });
+      const cth = document.getElementById('caddie-thread-select');
+      if (cth) cth.addEventListener('change', e => { state.caddieActiveCaseId = e.target.value; render(); });
+      const ds = document.getElementById('distill-summary-input');
+      if (ds) ds.addEventListener('input', e => { state.distillSummaryDraft = e.target.value; });
+      const dt = document.getElementById('distill-trigger-input');
+      if (dt) dt.addEventListener('input', e => { state.distillTriggerDraft = e.target.value; });
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const act = btn.dataset.action;
+      const id = btn.dataset.id;
+      const val = btn.dataset.val;
+
+      if (act === 'toggle-theme') {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        render();
+      } else if (act === 'switch-view') {
+        state.activeView = val;
+        render();
+      } else if (act === 'desktop-filter') {
+        state.desktopFilter = val;
+        render();
+      } else if (act === 'desktop-pane') {
+        state.desktopMobilePane = val;
+        render();
+      } else if (act === 'select-case') {
+        state.selectedCaseId = id;
+        state.actionDrawer = null;
+        state.desktopMobilePane = 'chat';
+        render();
+      } else if (act === 'toggle-play') {
+        state.videoPlaying = !state.videoPlaying;
+        render();
+      } else if (act === 'toggle-overlay') {
+        state.aiOverlay = !state.aiOverlay;
+        render();
+      } else if (act === 'pick-option') {
+        getCase(id).selectedOption = val;
+        render();
+      } else if (act === 'approve-case') {
+        approveCase(id);
+      } else if (act === 'open-drawer') {
+        state.actionDrawer = state.actionDrawer === val ? null : val;
+        render();
+      } else if (act === 'set-delay-cat') {
+        state.delayCategory = val;
+        render();
+      } else if (act === 'confirm-delay') {
+        applyDelayCase(id, state.delayCategory, state.delayNote, btn.dataset.course === '1');
+      } else if (act === 'dispatch-course') {
+        const c = getCase(id);
+        applyDelayCase(id, '需亲赴现场执裁', `主裁判长已离开办公室前往 ${c.hole} 现场执裁，请保持球位原状。`, true);
+      } else if (act === 'set-reject-tag') {
+        state.rejectTag = val;
+        render();
+      } else if (act === 'confirm-reject') {
+        rejectAndOverrideCase(id, state.rejectTag, state.rejectText);
+      } else if (act === 'send-chat') {
+        sendRefereeChat(id, state.chatDraft);
+      } else if (act === 'goto-distill') {
+        state.selectedDistillCaseId = id;
+        state.distillSummaryDraft = '';
+        state.activeView = 'distill';
+        render();
+      } else if (act === 'mobile-subtab') {
+        state.mobileSubTab = val;
+        render();
+      } else if (act === 'set-cart-mode') {
+        state.cartMode = val === '1';
+        render();
+      } else if (act === 'cart-next') {
+        state.cartIndex += 1;
+        render();
+      } else if (act === 'arrive-course') {
+        state.fieldDispatch.active = false;
+        showToast('已确认抵达球洞现场，完成现场执裁后可随时归档', 'dot--success');
+      } else if (act === 'mobile-open-case') {
+        state.mobileSelectedCaseId = id;
+        state.mobileRefereeScreen = 'detail';
+        render();
+      } else if (act === 'mobile-back-list') {
+        state.mobileRefereeScreen = 'list';
+        render();
+      } else if (act === 'quick-delay-mobile') {
+        applyDelayCase(id, '特殊/人情裁量（移动端暂缓）', '裁判长正在场下处理中，已将该案划入 Delay 队列待复核。', false);
+      } else if (act === 'quick-reject-mobile') {
+        rejectAndOverrideCase(id, '场下人工覆判', '裁判长在移动端否决 AI 建议并人工裁定：按现场公平原则/当地规则补救，赛后补充判例蒸馏详情。');
+      } else if (act === 'toggle-caddie-composer') {
+        state.caddieComposerOpen = !state.caddieComposerOpen;
+        render();
+      } else if (act === 'caddie-record') {
+        state.caddieRecording = true;
+        render();
+        setTimeout(() => {
+          state.caddieRecording = false;
+          state.caddieVideoReady = true;
+          showToast('现场 7 秒短视频已模拟录制完成', 'dot--brand');
+        }, 800);
+      } else if (act === 'caddie-submit') {
+        caddieSubmitNewCase();
+      } else if (act === 'caddie-confirm') {
+        caddieConfirmExecution(id);
+      } else if (act === 'select-distill') {
+        state.selectedDistillCaseId = id;
+        state.distillSummaryDraft = '';
+        render();
+      } else if (act === 'set-distill-tag') {
+        state.distillTagDraft = val;
+        render();
+      } else if (act === 'confirm-distill') {
+        distillCaseToDb(id);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

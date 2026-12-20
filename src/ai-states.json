@@ -1,0 +1,1904 @@
+{
+  "queue": {
+    "theme": "light",
+    "activeView": "mobile",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "list",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 34,
+    "actionDrawer": null,
+    "delayCategory": "特殊/人情裁量（Rule 1.2）",
+    "delayNote": "",
+    "rejectTag": "当地规则优先",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-081",
+    "distillSummaryDraft": "",
+    "distillTriggerDraft": "",
+    "distillTagDraft": "当地规则优先",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 2,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663689256",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "desk": {
+    "theme": "light",
+    "activeView": "desktop",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "detail",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 46,
+    "actionDrawer": null,
+    "delayCategory": "特殊/人情裁量（Rule 1.2）",
+    "delayNote": "",
+    "rejectTag": "当地规则优先",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-081",
+    "distillSummaryDraft": "",
+    "distillTriggerDraft": "",
+    "distillTagDraft": "当地规则优先",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 2,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663689256",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "delay": {
+    "theme": "light",
+    "activeView": "mobile",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "detail",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 73,
+    "actionDrawer": null,
+    "delayCategory": "要求球童补拍",
+    "delayNote": "",
+    "rejectTag": "当地规则优先",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-081",
+    "distillSummaryDraft": "",
+    "distillTriggerDraft": "",
+    "distillTagDraft": "当地规则优先",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 2,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": "要求球童补拍",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663689256",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          },
+          {
+            "id": "m-1797663692223",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "delay_card",
+            "title": "暂缓划分 · 要求球童补拍",
+            "body": "先别捡球。请在球车旁近侧草肩试站，拍清双脚、杆头和路沿。请比较该点、原球与洞口的距离，并核实当地规则。"
+          },
+          {
+            "id": "m-1797663692404",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "text",
+            "text": "先核左侧草肩。若仍踩路沿，或该点更靠近洞口，就排除它，并比较其他方向的合规球位。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "signed": {
+    "theme": "light",
+    "activeView": "desktop",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "detail",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 82,
+    "actionDrawer": null,
+    "delayCategory": "要求球童补拍",
+    "delayNote": "",
+    "rejectTag": "当地规则优先",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-081",
+    "distillSummaryDraft": "",
+    "distillTriggerDraft": "",
+    "distillTagDraft": "当地规则优先",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "approved",
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": "要求球童补拍",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663689256",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          },
+          {
+            "id": "m-1797663692223",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "delay_card",
+            "title": "暂缓划分 · 要求球童补拍",
+            "body": "先别捡球。请在球车旁近侧草肩试站，拍清双脚、杆头和路沿。请比较该点、原球与洞口的距离，并核实当地规则。"
+          },
+          {
+            "id": "m-1797663692404",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "text",
+            "text": "先核左侧草肩。若仍踩路沿，或该点更靠近洞口，就排除它，并比较其他方向的合规球位。"
+          },
+          {
+            "id": "m-1797663693386",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "ruling_card",
+            "source": "ai_approved",
+            "ruleCode": "Rule 16.1b",
+            "title": "模拟签发 · 裁判长采纳 AI 初判",
+            "body": "若球在一般区域且砖面可补救，建议按 16.1b 免罚补救（0 杆）。面向旗杆，先往左侧球车旁、靠原球的草肩横找。选择不更近洞、球位与正常站位及挥杆完全脱离砖面和路沿、距原球最近的合规点。球员本人从膝高直落，球须落在并停在该点一支球杆范围内的一般区域，不得更近洞且须完全脱离妨碍。点位未核准前先别捡球。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "received": {
+    "theme": "light",
+    "activeView": "mobile",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "detail",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 91,
+    "actionDrawer": null,
+    "delayCategory": "要求球童补拍",
+    "delayNote": "",
+    "rejectTag": "当地规则优先",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-081",
+    "distillSummaryDraft": "",
+    "distillTriggerDraft": "",
+    "distillTagDraft": "当地规则优先",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "approved",
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": "要求球童补拍",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m-1797663689256",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          },
+          {
+            "id": "m-1797663692223",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "delay_card",
+            "title": "暂缓划分 · 要求球童补拍",
+            "body": "先别捡球。请在球车旁近侧草肩试站，拍清双脚、杆头和路沿。请比较该点、原球与洞口的距离，并核实当地规则。"
+          },
+          {
+            "id": "m-1797663692404",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "text",
+            "text": "先核左侧草肩。若仍踩路沿，或该点更靠近洞口，就排除它，并比较其他方向的合规球位。"
+          },
+          {
+            "id": "m-1797663693386",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "ruling_card",
+            "source": "ai_approved",
+            "ruleCode": "Rule 16.1b",
+            "title": "模拟签发 · 裁判长采纳 AI 初判",
+            "body": "若球在一般区域且砖面可补救，建议按 16.1b 免罚补救（0 杆）。面向旗杆，先往左侧球车旁、靠原球的草肩横找。选择不更近洞、球位与正常站位及挥杆完全脱离砖面和路沿、距原球最近的合规点。球员本人从膝高直落，球须落在并停在该点一支球杆范围内的一般区域，不得更近洞且须完全脱离妨碍。点位未核准前先别捡球。"
+          },
+          {
+            "id": "m-1797663694186",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "text",
+            "text": "收到。请球员按核准位置操作，若站位仍踩路沿，先停下重新核实。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "summary": {
+    "theme": "light",
+    "activeView": "distill",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "list",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 18,
+    "actionDrawer": null,
+    "delayCategory": "特殊/人情裁量（Rule 1.2）",
+    "delayNote": "",
+    "rejectTag": "视频边界误识别",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-97",
+    "distillSummaryDraft": "同为路面补救，建议核查的方向不等于最终落点。若试站后仍踩路沿，或候选点比原球更近洞，应排除该点。先比较所有合规球位，再从最近完全补救点量取一支球杆范围。此处的复测为分支假设。",
+    "distillTriggerDraft": "#人工铺面 #近洞限制 #最近完全补救点 #站位",
+    "distillTagDraft": "视频边界误识别",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": "【覆判分支假设】现场复测发现 A 点比原球更近洞，排除 A 点。按原拟打法从其他方向核实最近完全补救点，确定后再按 16.1b 免罚补救。请暂勿抛球。",
+        "overrideTag": "视频边界误识别",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663694851",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          },
+          {
+            "id": "m-1797663695738",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "视频边界误识别 · 人工覆判",
+            "title": "裁判长覆判 · 规则指引（模拟签发）",
+            "body": "【覆判分支假设】现场复测发现 A 点比原球更近洞，排除 A 点。按原拟打法从其他方向核实最近完全补救点，确定后再按 16.1b 免罚补救。请暂勿抛球。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  },
+  "done": {
+    "theme": "light",
+    "activeView": "distill",
+    "mobileSubTab": "caddie",
+    "cartMode": false,
+    "cartIndex": 0,
+    "desktopFilter": "all",
+    "selectedCaseId": "CASE-97",
+    "mobileSelectedCaseId": "CASE-97",
+    "mobileRefereeScreen": "list",
+    "desktopMobilePane": "chat",
+    "aiOverlay": true,
+    "videoPlaying": true,
+    "videoTick": 26,
+    "actionDrawer": null,
+    "delayCategory": "特殊/人情裁量（Rule 1.2）",
+    "delayNote": "",
+    "rejectTag": "视频边界误识别",
+    "rejectText": "",
+    "chatDraft": "",
+    "fieldDispatch": {
+      "active": false,
+      "caseId": null,
+      "hole": "",
+      "eta": 2
+    },
+    "caddieActiveCaseId": "CASE-97",
+    "caddieComposerOpen": false,
+    "caddieHole": "5 号洞",
+    "caddieScenario": "hole5",
+    "caddieText": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？",
+    "caddieRecording": false,
+    "caddieVideoReady": true,
+    "selectedDistillCaseId": "CASE-088",
+    "distillSummaryDraft": "【特殊裁量复盘】特殊/人情裁量（Rule 1.2 公平原则）：结合现场条件予以人工判定。",
+    "distillTriggerDraft": "#人情/公平裁量 #外力影响 #高尔夫判例",
+    "distillTagDraft": "人情/公平裁量",
+    "cases": [
+      {
+        "id": "CASE-97",
+        "hole": "5 号洞",
+        "group": "实拍模拟",
+        "player": "球员未具名",
+        "caddie": "现场球童",
+        "createdAt": "15:01",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "hole5",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": "【覆判分支假设】现场复测发现 A 点比原球更近洞，排除 A 点。按原拟打法从其他方向核实最近完全补救点，确定后再按 16.1b 免罚补救。请暂勿抛球。",
+        "overrideTag": "视频边界误识别",
+        "needsDistillation": true,
+        "distilled": true,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m-1797663694851",
+            "sender": "caddie",
+            "time": "15:01",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "hole5",
+            "text": "裁判，5 号洞。球在这个位置，最近补救点是往那个地方抛，还是怎么样？"
+          },
+          {
+            "id": "m-1797663695738",
+            "sender": "referee",
+            "time": "15:01",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "视频边界误识别 · 人工覆判",
+            "title": "裁判长覆判 · 规则指引（模拟签发）",
+            "body": "【覆判分支假设】现场复测发现 A 点比原球更近洞，排除 A 点。按原拟打法从其他方向核实最近完全补救点，确定后再按 16.1b 免罚补救。请暂勿抛球。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-092",
+        "hole": "Hole 14 · Par 5",
+        "group": "领先组 第18组",
+        "player": "周明轩",
+        "caddie": "球童 · 小陈",
+        "createdAt": "14:14",
+        "waitSeconds": 138,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "water",
+        "selectedOption": "A",
+        "videoDuration": "00:12",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m3",
+            "sender": "caddie",
+            "time": "14:14",
+            "type": "video",
+            "videoDuration": "00:12",
+            "scenarioKey": "water",
+            "text": "14号洞暴雨后球落在洼地临时积水中，但非常靠近红桩喷漆界线，球体有约一半压在模糊红线上，球员申请按临时积水免罚补救。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-091",
+        "hole": "Hole 9 · Par 4",
+        "group": "第12组",
+        "player": "林致远",
+        "caddie": "球童 · 阿明",
+        "createdAt": "14:16",
+        "waitSeconds": 42,
+        "status": "pending",
+        "decision": null,
+        "scenarioKey": "cartpath",
+        "selectedOption": "A",
+        "videoDuration": "00:08",
+        "delayReason": null,
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": false,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m1",
+            "sender": "caddie",
+            "time": "14:16",
+            "type": "video",
+            "videoDuration": "00:08",
+            "scenarioKey": "cartpath",
+            "text": "9号洞第二杆偏右停在球车道沥青路边缘，球员正常站位右脚踩在路面上，申请免罚杆补救，请裁判长确认补救基准点。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-088",
+        "hole": "Hole 11 · Par 3",
+        "group": "第9组",
+        "player": "宋嘉禾",
+        "caddie": "球童 · 老周",
+        "createdAt": "14:05",
+        "waitSeconds": 295,
+        "status": "delay",
+        "decision": "delay",
+        "scenarioKey": "windSign",
+        "selectedOption": "B",
+        "videoDuration": "00:10",
+        "delayReason": "特殊/人情裁量（Rule 1.2 公平原则）",
+        "overrideRuling": null,
+        "overrideTag": null,
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": false,
+        "messages": [
+          {
+            "id": "m5",
+            "sender": "caddie",
+            "time": "14:05",
+            "type": "video",
+            "videoDuration": "00:10",
+            "scenarioKey": "windSign",
+            "text": "11号洞阵风把观众导流牌吹倒压住长草里的球，扶起牌子后发现长草被压塌且球滚了约 15 厘米，原球位难以准确还原。"
+          },
+          {
+            "id": "m6",
+            "sender": "referee",
+            "time": "14:07",
+            "type": "delay_card",
+            "title": "已划入 Delay · 特殊情况 / 公平裁量",
+            "body": "请先暂停击球并标记当前位置。因属赛事导流牌倒塌造成球位破坏，正在复核选项 B 特殊裁量方案，预计 2 分钟内给出最终指令或到场处理。"
+          }
+        ]
+      },
+      {
+        "id": "CASE-081",
+        "hole": "Hole 4 · Par 4",
+        "group": "第6组",
+        "player": "陆景行",
+        "caddie": "球童 · 阿凯",
+        "createdAt": "13:42",
+        "waitSeconds": 0,
+        "status": "resolved",
+        "decision": "rejected",
+        "scenarioKey": "tireTrack",
+        "selectedOption": "A",
+        "videoDuration": "00:09",
+        "delayReason": null,
+        "overrideRuling": "否决 AI 照打建议：依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同未划线修理地 GUR），准予按 Rule 16.1b 免罚杆一杆范围抛球补救。",
+        "overrideTag": "当地规则优先",
+        "needsDistillation": true,
+        "distilled": false,
+        "caddieConfirmed": true,
+        "messages": [
+          {
+            "id": "m7",
+            "sender": "caddie",
+            "time": "13:42",
+            "type": "video",
+            "videoDuration": "00:09",
+            "scenarioKey": "tireTrack",
+            "text": "4号洞果岭环外靠近沙坑边缘有一道很深的早间修草机压痕，球正好掉进压痕缝里，请问能按修理地免罚补救吗？"
+          },
+          {
+            "id": "m8",
+            "sender": "referee",
+            "time": "13:44",
+            "type": "ruling_card",
+            "source": "override",
+            "ruleCode": "当地规则 F-1 + Rule 16.1b",
+            "title": "裁判长人工覆判（已否决 AI 建议）",
+            "body": "依据今日 06:30 赛事委员会临时当地规则补充条款（4号洞早间机械压痕视同修理地 GUR），准予按 Rule 16.1b 免罚杆于最近完全补救点 1 支球杆范围内抛球。"
+          },
+          {
+            "id": "m9",
+            "sender": "caddie",
+            "time": "13:45",
+            "type": "text",
+            "text": "收到裁判长指令，已完成标记并按一杆范围抛球执行完毕。"
+          }
+        ]
+      }
+    ],
+    "distilledDb": [
+      {
+        "id": "DB-045",
+        "distilledAt": "刚刚 · 15:01",
+        "sourceHole": "5 号洞 · 球员未具名",
+        "tag": "视频边界误识别",
+        "ruleCode": "Rule 16.1b",
+        "title": "砖铺面补救 · 建议先核车旁近侧草肩 — 裁判长复盘",
+        "aiMistake": "AI 原建议：若球在一般区域且砖面可补救，建议按 16.1b 免罚补救（0 杆）。面向旗杆，先往左侧球...",
+        "refereeStandard": "同为路面补救，建议核查的方向不等于最终落点。若试站后仍踩路沿，或候选点比原球更近洞，应排除该点。先比较所有合规球位，再从最近完全补救点量取一支球杆范围。此处的复测为分支假设。",
+        "triggers": [
+          "#人工铺面",
+          "#近洞限制",
+          "#最近完全补救点",
+          "#站位"
+        ],
+        "hitCount": 1,
+        "isNew": true
+      },
+      {
+        "id": "DB-042",
+        "distilledAt": "昨日 19:15",
+        "sourceHole": "Hole 16 · 第三轮",
+        "tag": "当地规则优先",
+        "ruleCode": "Local Rule E-3 / Rule 16.1",
+        "title": "暴雨后球道选移球位（Preferred Lies）生效期间的泥球补救优先级",
+        "aiMistake": "AI 仅依据标准 Rule 16.3 判定未陷入自身打痕不可擦球",
+        "refereeStandard": "赛前已启用 6 英寸冬季规则（Preferred Lies），球道短草区泥球可直接标记擦拭并放置于一记分卡长度内。",
+        "triggers": [
+          "#冬季规则",
+          "#暴雨泥球",
+          "#当地规则覆盖"
+        ],
+        "hitCount": 14,
+        "isNew": false
+      },
+      {
+        "id": "DB-041",
+        "distilledAt": "昨日 18:50",
+        "sourceHole": "Hole 8 · 第二轮",
+        "tag": "人情/公平裁量",
+        "ruleCode": "Rule 1.2 / Rule 11.1b",
+        "title": "果岭周边转播机位电缆临时拖移导致滚动球偏移",
+        "aiMistake": "AI 按普通静止妨碍物判定继续照打",
+        "refereeStandard": "属于赛事工作人员移动中之人工障碍物干预，依公平原则与 Rule 11.1b 例外，取消该杆并原位重打不罚杆。",
+        "triggers": [
+          "#转播设施",
+          "#赛事人员干预",
+          "#公平裁量"
+        ],
+        "hitCount": 6,
+        "isNew": false
+      }
+    ]
+  }
+}

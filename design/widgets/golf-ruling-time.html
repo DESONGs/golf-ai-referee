@@ -1,0 +1,75 @@
+<div id="golf-time-budget">
+  <style>
+    #golf-time-budget .ghead{padding-inline-end:84px;margin-bottom:12px}
+    #golf-time-budget .gbar{display:flex;height:13px;background:var(--muted);border-radius:3px;overflow:hidden;margin:5px 0}
+    #golf-time-budget .gkey{display:inline-block;width:9px;height:9px;margin-inline-end:5px;border-radius:2px}
+    #golf-time-budget .glegend{display:flex;gap:5px 15px;flex-wrap:wrap;margin:13px 0 3px}
+    #golf-time-budget .gline{display:flex;align-items:baseline;justify-content:space-between;gap:2px 15px;flex-wrap:wrap;margin-top:12px}
+    #golf-time-budget .gline strong{font-size:1.18em}
+    #golf-time-budget .ginputs{margin-top:9px}
+    #golf-time-budget .gvalue{white-space:nowrap}
+    #golf-time-budget .gcalc{margin-top:10px}
+  </style>
+  <div class="ghead"><h3>第 5 洞 · 发送到初判的时间估算</h3></div>
+  <div class="text-small">假设手机处理 10 秒，排队、查规则和返回共 4 秒，按串行处理估算</div>
+  <div class="viz-controls ginputs">
+    <label class="form-label">有效上行 <output id="gt-r" class="tabular-nums">1 Mbps</output>
+      <input aria-label="有效上行速度" id="gt-rate" class="form-range" type="range" min="0" max="10" step="1" value="5">
+    </label>
+    <label class="form-label">大模型完整回答 <output id="gt-l" class="tabular-nums">10 秒</output>
+      <input aria-label="大模型完整回答秒数" id="gt-llm" class="form-range" type="range" min="2" max="45" step="1" value="10">
+    </label>
+  </div>
+  <label class="form-check"><input class="form-check-input" id="gt-start" type="checkbox"><span class="form-check-label">计入拍摄的 12.1 秒</span></label>
+  <div aria-live="polite" class="tabular-nums">
+    <div class="gline"><span>先传证据 · 0.51 MB</span><strong class="gvalue" id="gt-a"></strong></div>
+    <div class="gbar" aria-hidden="true" id="gt-bara"></div>
+    <div class="text-small" id="gt-resulta"></div>
+    <div class="gline"><span>等原片传完 · 2.00 MB</span><strong class="gvalue" id="gt-b"></strong></div>
+    <div class="gbar" aria-hidden="true" id="gt-barb"></div>
+    <div class="text-small" id="gt-resultb"></div>
+  </div>
+  <div class="glegend text-small"><span id="gt-film" hidden><i class="gkey" style="background:var(--muted-foreground)"></i>拍摄</span><span><i class="gkey" style="background:var(--viz-series-1)"></i>手机处理</span><span><i class="gkey" style="background:var(--viz-series-2)"></i>上传</span><span><i class="gkey" style="background:var(--viz-series-3)"></i>模型回答</span><span><i class="gkey" style="background:var(--viz-series-4)"></i>其余</span></div>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('golf-time-budget');
+const el=k=>root.querySelector('#gt-'+k);
+const rates=[.05,.1,.2,.3,.5,1,1.5,2,3,5,10];
+const rate=el('rate'),llm=el('llm'),start=el('start');
+function paint(){
+  const r=rates[+rate.value],t=+llm.value,f=start.checked?12.097596:0;
+  el('r').textContent=r+' Mbps';
+  el('l').textContent=t+' 秒';
+  rate.setAttribute('aria-valuetext',r+' Mbps');
+  llm.setAttribute('aria-valuetext',t+' 秒');
+  el('film').hidden=!start.checked;
+  const max=Math.max(60,f+14+t+16.035664/r);
+  for(const [key,bytes] of [['a',506783],['b',2004458]]){
+    const u=8*bytes/1000000/r,tot=f+14+t+u;
+    el(key).textContent=tot.toFixed(1)+' 秒';
+    el('bar'+key).replaceChildren(...[f,10,u,t,4].map((n,i)=>{
+      const bar=document.createElement('i');bar.style.width=(n*100/max)+'%';
+      bar.style.background=i?'var(--viz-series-'+i+')':'var(--muted-foreground)';return bar;
+    }));
+    el('result'+key).textContent='上传 '+u.toFixed(1)+' 秒 · '+(tot>60?'超出一分钟 '+(tot-60).toFixed(1)+' 秒':tot>30?'一分钟内，超过 30 秒':'30 秒内');
+  }
+}
+function restore(state){
+  const m=state?.modelContent??state??{};
+  rate.value=rates.includes(m.mbps)?rates.indexOf(m.mbps):5;
+  llm.value=Number.isInteger(m.modelSeconds)&&m.modelSeconds>=2&&m.modelSeconds<=45?m.modelSeconds:10;
+  start.checked=m.includeCapture===true;
+  paint();
+}
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState!==undefined)restore(e.detail.globals.widgetState)});
+for (const control of [rate,llm,start]){
+  control.addEventListener('input',paint);
+  control.addEventListener('change',()=>{
+    paint();
+    window.openai?.setWidgetState?.({modelContent:{mbps:rates[+rate.value],modelSeconds:+llm.value,includeCapture:start.checked},privateContent:null})?.catch(()=>{});
+  });
+}
+})();
+</script>

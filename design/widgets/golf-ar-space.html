@@ -1,0 +1,60 @@
+<div id="golf-ar-interval">
+  <style>
+    #golf-ar-interval .ag-head{padding-inline-end:82px;margin-bottom:7px}
+    #golf-ar-interval .ag-choose{margin:11px 0 13px}
+    #golf-ar-interval .ag-limit{position:relative;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:13px 0 4px}
+    #golf-ar-interval .ag-scale{height:14px;position:relative;margin:12px 0 9px;background:var(--muted);border-radius:3px}
+    #golf-ar-interval .ag-scale:after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--foreground)}
+    #golf-ar-interval .ag-interval{position:absolute;height:14px;border-radius:3px;background:var(--viz-series-1)}
+    #golf-ar-interval .ag-axis{display:flex;justify-content:space-between;position:relative;margin-bottom:12px}
+    #golf-ar-interval .ag-middle{position:absolute;left:50%;transform:translateX(-50%)}
+    #golf-ar-interval .ag-limit strong{font-size:1.13em}
+  </style>
+  <h3 class="ag-head">候选点会更近洞吗？</h3>
+  <div class="text-small">平地示例 · 洞距 30 米 · 横向 2 米 · 相对位置误差 10 厘米</div>
+  <div class="viz-row ag-choose" role="group" aria-label="候选点在洞向上的偏移">
+    <button type="button" class="btn" data-advance="-40" aria-pressed="false">偏后 40 厘米</button>
+    <button type="button" class="btn" data-advance="0" aria-pressed="true">正横切</button>
+    <button type="button" class="btn" data-advance="40" aria-pressed="false">偏前 40 厘米</button>
+  </div>
+  <label class="form-label">洞向误差上限 <output class="tabular-nums" id="golf-ar-deg">±5°</output>
+    <input class="form-range" id="golf-ar-angle" min="0" max="10" type="range" value="5" step="1" aria-label="洞向误差上限，单位为度">
+  </label>
+  <div aria-live="polite" class="ag-limit tabular-nums"><strong id="golf-ar-conclusion">需复核</strong><span id="golf-ar-text">距洞变化 −20.8 至 +34.0 厘米</span></div>
+  <div class="ag-scale" aria-hidden="true"><div id="golf-ar-range" class="ag-interval" style="left:39.6%;width:27.4%"></div></div>
+  <div class="ag-axis text-small tabular-nums"><span>近 1 米</span><span class="ag-middle">等距</span><span>远 1 米</span></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById("golf-ar-interval");
+ const elem=s=>root.querySelector("#golf-ar-"+s);
+ const dial=elem("angle"),btns=[...root.querySelectorAll("[data-advance]")];
+ const fmt=x=>(x>0?"+":"")+(x*100).toFixed(1).replace("-","−");
+ let advance=0;
+ function draw(){
+  const angle=Number(dial.value)*Math.PI/180;
+  const f=t=>Math.hypot(30*Math.sin(t)-2,30*Math.cos(t)-advance/100)-30;
+  const lo=f(angle)-.10,hi=f(-angle)+.10;
+  const r=elem("range");
+  r.style.left=(lo+1)*50+"%";r.style.width=(hi-lo)*50+"%";
+  r.style.background=lo>=0?"var(--green)":hi<0?"var(--red)":"var(--viz-series-1)";
+  elem("deg").textContent="±"+dial.value+"°";
+  elem("text").textContent="距洞变化 "+fmt(lo)+" 至 "+fmt(hi)+" 厘米";
+  elem("conclusion").textContent=lo>=0?"支持不更近洞":hi<0?"更近洞，应排除":"有可能更近洞，需复核";
+  btns.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.advance)===advance)));
+ }
+ function restore(s){
+  const m=s?.modelContent??s??{};
+  advance=[-40,0,40].includes(m.advanceCm)?m.advanceCm:0;
+  dial.value=Number.isInteger(m.errorDeg)&&m.errorDeg>=0&&m.errorDeg<=10?m.errorDeg:5;
+  draw();
+ }
+ function save(){
+  window.openai?.setWidgetState?.({modelContent:{advanceCm:advance,errorDeg:Number(dial.value)},privateContent:null})?.catch(()=>{});
+ }
+ restore(window.openai?.widgetState);
+ window.addEventListener("openai:set_globals",e=>{if(e.detail?.globals?.widgetState!==undefined)restore(e.detail.globals.widgetState)});
+ dial.addEventListener("input",draw);dial.addEventListener("change",()=>{draw();save()});
+ btns.forEach(b=>b.addEventListener("click",()=>{advance=Number(b.dataset.advance);draw();save()}));
+})();
+</script>
