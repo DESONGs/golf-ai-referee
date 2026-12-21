@@ -6,12 +6,16 @@ import sys
 from pathlib import Path
 
 from .export import export, inside, load_project, validate
-from .prepare import prepare
+from .prepare import dump, prepare
 
 
-def page(folder, portable=False, guide=None):
+def page(folder, portable=False, guide=None, audit=None):
     data = load_project(folder)
     frames = {f["id"]: f for c in data["clips"] for f in c["frames"]}
+    if audit:
+        if guide or audit["project"]!=data["id"]:
+            raise ValueError("模型复核必须与讲解示例隔离")
+        data["audit"] = audit
     if guide:
         notes = json.loads(guide.read_text(encoding="utf8"))
         if data["id"] != notes["project"] or not set(notes["frames"]) <= set(frames):
@@ -37,7 +41,8 @@ def page(folder, portable=False, guide=None):
         html = html.replace("{{" + name + "}}", (here / name).read_text(encoding="utf8"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = html.replace("{{payload}}", payload)
-    dst = folder / ("portable.html" if portable else "review.html")
+    prefix = "audit-" if audit else ""
+    dst = folder / (prefix + ("portable.html" if portable else "review.html"))
     dst.write_text(html, encoding="utf8")
     print("复核页", dst)
 
@@ -59,6 +64,15 @@ def main():
     p.add_argument("folder", type=Path)
     p.add_argument("--guide", type=Path, help="可选的独立讲解与修正示例")
     p.add_argument("--portable", action="store_true")
+    p = sub.add_parser("audit", help="生成北京区百炼请求清单，显式发送后生成疑点复核页")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--budget-cny", help="同一项目总预算，单位元")
+    p.add_argument("--send", action="store_true", help="明确授权发送入选静帧、标注轮廓与局部图")
+    p.add_argument("--portable", action="store_true")
+    p = sub.add_parser("export-auto", help="单独导出模型通过的训练帧，排除评测样本")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--exclude-review", type=Path, help="跳过人工已编辑、已确认或已跳过的帧")
+    p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("export", help="核验复核文件并导出 YOLO 分割与 COCO")
     p.add_argument("folder", type=Path)
     p.add_argument("review", type=Path)
@@ -75,6 +89,25 @@ def main():
                 sys.exit(f"部分失败，共 {len(data['failed'])} 个视频，详见 project.json")
         elif args.cmd == "page":
             page(args.folder, args.portable, args.guide)
+        elif args.cmd == "audit":
+            from .bailian import run
+            from .audit import report
+            data = load_project(args.folder)
+            try:
+                run(args.folder, data, args.budget_cny, args.send)
+            finally:
+                if (args.folder/"bailian"/"plan.json").is_file():
+                    review = report(args.folder,data)
+                    dump(args.folder/"audit.json",review)
+                    page(args.folder, False, audit=review)
+                    if args.portable:
+                        page(args.folder, True, audit=review)
+                    print("复核统计", review["stats"])
+            if args.send and review["stats"].get("completed",0)!=len(review["frames"]):
+                sys.exit("部分答复异常，已转交人工。详见 audit.json")
+        elif args.cmd == "export-auto":
+            result = export(args.folder, args.exclude_review, args.out, machine=True)
+            print(args.out, "仅模型审训练集", result["splits"], result["labels"])
         else:
             result = export(args.folder, args.review, args.out, args.example)
             print(args.out, result["splits"], result["labels"])

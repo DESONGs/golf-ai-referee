@@ -22,6 +22,7 @@
       <select id="clips" aria-label="切换视频"></select>
       <div id="info"></div>
       <button id="movie" class="light" data-icon="play">回看原片与口述</button>
+      <select id="scope" aria-label="筛选复核队列" hidden></select>
     </div>
     <div class="queueTitle"><h2>候选帧</h2><span id="total"></span></div>
     <nav id="frames" aria-label="候选帧"></nav>
@@ -56,6 +57,13 @@
       </div>
     </div>
     <section class="details">
+      <div class="block" id="modelReview" hidden>
+        <div class="row"><h2 id="route"></h2><span class="spacer"></span><small id="split"></small></div>
+        <p id="opinion"></p>
+        <ul id="issues"></ul>
+        <details id="explanations"><summary>逐项意见</summary><div id="suggestions"></div></details>
+        <details id="bill"><summary>用量与费用</summary><p id="usage"></p><p id="batchUsage"></p></details>
+      </div>
       <div class="block focus">
         <div class="row"><h2 id="focusTitle">局部对照</h2>
           <span class="spacer"></span><button id="locate" data-icon="zoom">定位</button>

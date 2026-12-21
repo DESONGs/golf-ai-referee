@@ -8,7 +8,7 @@
       本地转写，可关闭                              离线复核 → 导出 YOLO / COCO
 ```
 
-预标使用一个 [YOLOE-26s-seg](https://docs.ultralytics.com/models/yoloe/) 视觉模型。MobileCLIP 在启动时编码英文类别词。口述用 [SenseVoice](https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html) 提示选帧，听错也不能直接生成标签。推理和页面都在本地进行，没有接入在线 LLM。运行时不需要手机端打包这些辅助组件。
+预标使用一个 [YOLOE-26s-seg](https://docs.ultralytics.com/models/yoloe/) 视觉模型。MobileCLIP 在启动时编码英文类别词。口述用 [SenseVoice](https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html) 提示选帧，听错也不能直接生成标签。抽帧、预标、转写和复核页面均在本地运行。只有显式选择 `audit --send` 才调用云端视觉模型。这些备数工具无需在手机上运行。
 
 ## 运行
 
@@ -42,6 +42,37 @@ B/case.mov,incident-B,val
 C/case.mp4,incident-C,test
 ```
 
+## 模型审分支
+
+`data/human-review` 保留逐帧人审。`data/model-review` 使用同一份原片和预标结果，另加一次多模态复核。以下命令都在仓库根目录执行。第一次可以只生成请求清单，不配密钥、不上传。
+
+```sh
+python -m dataset audit work/single --portable
+```
+
+检查 `bailian/plan.json` 的帧数、用途、图片数量和费用预留。每帧一次请求，包含重新编码的静帧、带编号的预标图和可选局部拼图。小白点由局部亮度和地表筛选，只用于放大。请求不含语音、整段视频、个人路径或以前的修正结果。仍可能含人像，发送前确认该批素材的授权。
+
+实际调用从环境或仓库根目录 `.env.local` 读取 `DASHSCOPE_API_KEY`，可选填 `DASHSCOPE_WORKSPACE_ID`。只使用北京区密钥。不需要把密钥放进命令或页面。下面以项目总预算 1 元为例，预算只针对这一个项目目录。不同目录不共享账本。
+
+```sh
+python -m dataset audit work/single --send --budget-cny 1 --portable
+```
+
+按[百炼北京价格](https://help.aliyun.com/zh/model-studio/model-pricing)的 qwen3-vl-plus 首档，输入每百万 token 1 元，输出 10 元。假设每帧最多 32768 输入、2304 输出，按每帧 0.055808 元预留，9 帧共 0.502272 元。实际请求对文字和图片大小做了限制。程序按回执 usage 计算标价费用，优惠、额度和实际扣款看服务商账单。价格有变化时先更新 `dataset/bailian.py` 并重算预算。
+
+每次发送前独占写入 `.started`，成功后保留响应标识、返回内容、耗时和用量。重复执行复用原回执。若状态未知、服务异常或账单不明则停止，请核对服务商记录，避免复制项目或删除账本后重复调用。运行目录只供本地使用。
+
+打开 `audit-review.html` 或单文件 `audit-portable.html`。默认先看人工队列，点「逐项意见」「模型建议」对照，必要时复制到草稿再编辑。模型补球使用紧框拟合椭圆，地表按模型多边形绘制，属于近似轮廓。表述中的“确定”是模型自报，尚未经独立数据校准。
+
+- 自动通过要求训练帧、有效回执、模型明确认可整帧、逐个预标都有确定意见、没有剩余疑点、识别类别与输出轮廓集合一致且轮廓合法。自动通过帧可从队列下拉框抽查。
+- 评测集、全空帧、无法解析、模型不确定和未返回的画面都交给人。模型建议和旧讲解示例分离。只改审核页或 `audit.json` 不能取得自动通过资格。
+- `export-auto` 从回执重建结果，只生成有标签的训练集和 `AUTO_TRAIN.txt`。已有人工复核文件时传入 `--exclude-review`，排除人工已编辑、确认或跳过的帧。没有通过样本就不创建目录。
+
+```sh
+python -m dataset export-auto work/single --out work/machine-only
+python -m dataset export-auto work/single --exclude-review /path/to/review.json --out work/machine-remaining
+```
+
 ## 复核与导出
 
 用 Chrome 打开输出目录中的 `review.html`，旁边的 `clip-*` 目录须保留。`--portable` 额外生成内嵌图片和带声音预览的 `portable.html`，适合单片。带声音的预览经过压缩，训练图从原片独立解码。原视频、复核页、截图和转写都应留在授权环境内。
@@ -72,8 +103,9 @@ python -m dataset.smoke work/labels01 --imgsz 960
 ## 验证
 
 ```sh
-python -m unittest discover -s tests -p 'test_dataset.py'
+python -m unittest discover -s tests -p 'test_*.py'
 node tests/dataset.cjs work/single/review.html
+node tests/model-review.cjs work/single/audit-portable.html
 python -m dataset.smoke work/labels01 --weights /path/to/yolo26s-seg.pt --imgsz 960
 ```
 

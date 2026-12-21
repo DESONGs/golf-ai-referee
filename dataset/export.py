@@ -1,4 +1,4 @@
-"""Only reviewed frames cross the training boundary. No implicit negatives."""
+"""Separate human-approved samples and machine-only training samples. No implicit negatives."""
 import hashlib
 import json
 import math
@@ -63,10 +63,10 @@ def validate(shape, w, h):
     return abs(area) / 2
 
 
-def collect(folder, data, review, example=False):
+def collect(folder, data, review, example=False, *, machine=False):
     if review.get("project") != data["id"] or review.get("version") != 1:
         raise ValueError("复核文件与本项目不匹配")
-    if review.get("purpose") != ("example" if example else "review"):
+    if review.get("purpose") != ("auto-train" if machine else "example" if example else "review"):
         raise ValueError("示例记录与人工复核不能混用")
     records = review["frames"]
     wanted, groups, hashes, approved = set(), {}, {}, []
@@ -87,6 +87,8 @@ def collect(folder, data, review, example=False):
             states[status] += 1
             if status not in ("approved", "negative"):
                 continue
+            if machine and (split != "train" or status != "approved"):
+                raise ValueError("模型审只能输出有轮廓的训练帧")
             shapes = rec["shapes"]
             if not isinstance(shapes, list) or bool(shapes) != (status == "approved"):
                 raise ValueError(f"{sid} 空图必须明确确认为负样本，正样本必须有轮廓")
@@ -113,10 +115,17 @@ def collect(folder, data, review, example=False):
     return approved, dict(states)
 
 
-def export(folder, review_path, out, example=False):
+def export(folder, review_path, out, example=False, *, machine=False):
     data = load_project(folder)
-    review = json.loads(review_path.read_text(encoding="utf8"))
-    rows, states = collect(folder, data, review, example)
+    review = json.loads(review_path.read_text(encoding="utf8")) if review_path else None
+    if machine:
+        from .audit import auto_records
+        if example:
+            raise ValueError("示例不能进入模型审导出")
+        review = auto_records(folder, data, review)
+    if not review:
+        raise ValueError("缺少复核文件")
+    rows, states = collect(folder, data, review, example, machine=machine)
     if out.exists():
         raise ValueError("导出目录已存在，请改用新目录")
     out.parent.mkdir(exist_ok=True, parents=True)
@@ -161,6 +170,11 @@ def export(folder, review_path, out, example=False):
         summary = dict(project=data["id"], purpose=review["purpose"], statuses=states,
                        independentValidation=has_val, labels=dict(counts),
                        splits={s: len(d["images"]) for s, d in coco.items()}, files=lineage)
+        if machine:
+            from .vision import MODEL
+            summary.update(model=MODEL, humanVerified=False)
+            summary["statuses"]["machineAccepted"] = summary["statuses"].pop("approved")
+            (dst / "AUTO_TRAIN.txt").write_text("模型审通过的训练样本，未经人工确认，不用于验证或测试。\n", encoding="utf8")
         dump(dst / "manifest.json", summary)
         if example:
             (dst / "EXAMPLE.txt").write_text("仅验证数据格式与训练读取，未经人工审核。请勿混入训练集。\n", encoding="utf8")

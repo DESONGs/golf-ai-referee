@@ -25,7 +25,18 @@ const checks = {ball:"对照球边缘，避开白鞋、反光和球下的阴影�
 const statuses = {pending:"待复核",edited:"待确认",approved:"已确认",negative:"已确认无目标",skip:"已跳过"};
 const frames = project.clips.flatMap(c => c.frames);
 const clipOf = new Map(project.clips.flatMap(c => c.frames.map(f => [f, c])));
-const key = "golfref:review:" + project.id;
+const audit=project.audit;
+const key = "golfref:review:" + project.id + (audit?":audit":"");
+const resultFor=f=>audit?.frames[f.id];
+const inScope=f=>!audit || $("scope").value==="all" || resultFor(f).route===$("scope").value;
+const available=()=>frames.filter(inScope);
+const routeName=f=>{
+  const r=resultFor(f);
+  if(!r)return "";
+  if(r.status!=="ok")return r.status==="unsent"?"待请求":"回执异常";
+  return r.split!=="train"?"评测集人审":r.route==="auto"?"模型已通过":"待人工核对";
+};
+const exampleName=audit?"模型建议":"助手修正示例";
 const copy = x => JSON.parse(JSON.stringify(x));
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const stamp = t => {
@@ -87,11 +98,30 @@ for (const [n,c] of project.clips.entries()) {
   $("clips").add(new Option("视频 " + c.index + " · " + c.duration.toFixed(2)+" 秒", n));
 }
 $("clips").hidden = project.clips.length === 1;
+if(audit){
+  $("scope").hidden=false;
+  const n=frames.filter(f=>resultFor(f).route==="auto").length;
+  $("scope").add(new Option("人工队列 · "+(frames.length-n),"human"));
+  $("scope").add(new Option("模型通过 · "+n,"auto"));
+  $("scope").add(new Option("全部画面 · "+frames.length,"all"));
+  $("scope").options[0].disabled=n===frames.length;
+  $("scope").options[1].disabled=!n;
+  $("scope").value=n===frames.length?"auto":"human";
+  $("scope").onchange=()=>load(available()[0]);
+  document.querySelector('[data-mode="example"]').textContent=exampleName;
+  $("adopt").textContent="复制模型建议到草稿";
+  $("modelReview").hidden=false;
+}
 function queue() {
   const total = frames.filter(confirmed).length;
   $("progress").textContent="已确认 " + total + " / " + frames.length;
   $("status").textContent=statuses[current.status] + " · " + clip.frames.filter(confirmed).length + "/" + clip.frames.length + " 帧";
-  $("total").textContent=clip.frames.length + " 帧";
+  $("total").textContent=clip.frames.filter(inScope).length+" 帧";
+  if(audit){
+    $("progress").textContent="模型通过 "+(audit.stats.auto||0)+" · 人工已确认 "+total;
+    $("status").textContent=current.status==="pending"?routeName(frame):statuses[current.status];
+    for(const [i,c] of project.clips.entries())$("clips").options[i].disabled=!c.frames.some(inScope);
+  }
   $("info").textContent=clip.duration.toFixed(2)+" 秒 · 已扫描 " + clip.scanned + (clip.scanned===clip.decoded ? "" : "/"+clip.decoded) + " 帧";
   $("clips").value=project.clips.indexOf(clip);
   $("movie").disabled=!clip.preview && !clip.asr.text;
@@ -109,18 +139,49 @@ function queue() {
   }
   for(const f of clip.frames) {
     const b=$("q"+f.id), status=getStatus(f);
+    b.hidden=!inScope(f);
     b.setAttribute("aria-current", f===frame);
     b.title="第 " + f.index + " 帧 · " + f.reason + " · " + statuses[status];
     b.querySelector("small").textContent=status==="pending" ?
-      (project.guide?.frames[f.id]?.tag || f.reason) : statuses[status];
-    b.querySelector("i").className="dot " + status;
+      (routeName(f) || project.guide?.frames[f.id]?.tag || f.reason) : statuses[status];
+    b.querySelector("i").className="dot " + (status==="pending" && resultFor(f)?.route==="auto"?"machine":status);
   }
+}
+function auditGuide(f){
+  const r=resultFor(f);
+  $("modelReview").dataset.route=r.route;
+  $("route").textContent=routeName(f);
+  $("split").textContent={train:"训练集",val:"验证集",test:"测试集"}[r.split];
+  const stat=audit.stats;
+  $("usage").textContent=r.usage ?
+    "本帧输入 "+r.usage.prompt_tokens+"、输出 "+r.usage.completion_tokens+" token，耗时 "+r.seconds+" 秒，按标价 ¥"+(r.costMicroCNY/1e6).toFixed(6) :
+    (r.status==="unsent"?"本帧未发送。":"本帧实际用量未知，请核对账单。");
+  $("batchUsage").textContent=audit.model+" · 北京区 · "+
+    (stat.requests?"已取得 "+(stat.metered||0)+"/"+stat.requests+" 次用量，按标价合计 ¥"+stat.cnyAtListPrice.toFixed(6)+"，实际扣费以账单为准。":
+      "尚无云端费用。全批保守预留 ¥"+audit.reserveCNY.toFixed(6)+"。");
+  $("opinion").textContent=r.status==="ok"?r.summary:r.status==="unsent"?
+    "只有视觉预标，尚无多模态模型结论。":"本帧不能自动通过，请核实原图与预标。";
+  $("issues").replaceChildren(...(r.status==="ok"?r.issues:[]).map(x=>make("li",x)));
+  $("explanations").open=false;
+  $("explanations").hidden=!r.items.length;
+  const acts={keep:"保留",delete:"删除",relabel:"换类",replace:"重画",add:"补标",uncertain:"待查"};
+  $("suggestions").replaceChildren(...r.items.map(i=>make("p",
+    (i.id?"#"+i.id+" ":"")+acts[i.action]+" "+names[i.label]+" · "+i.reason)));
+  if(r.status!=="ok")return {};
+  const item=r.items.find(i=>i.action!=="keep" && i.id) || r.items[0];
+  const small=r.shapes.find(s=>s.label==="ball" && s.score==null);
+  let focus;
+  if(small){
+    const rect=box(small);
+    focus={x:rect.x,y:rect.y,size:Math.max(72,Math.max(rect.w,rect.h)*6)};
+  }
+  return {example:r.shapes,index:item?.id?item.id-1:0,focus,note:r.summary,tag:routeName(f)};
 }
 function load(f, force=false) {
   if(draw && !force) {notify("先完成或取消当前轮廓");return;}
   const previous = clip;
   frame=f; clip=clipOf.get(frame);
-  guide=project.guide?.frames[frame.id] || {};
+  guide=audit?auditGuide(f):project.guide?.frames[frame.id] || {};
   current=review.frames[f.id] || {status:"pending",shapes:copy(f.auto),comment:""};
   historyStack=[]; draw=null; drag=null;
   mode=current.status==="pending" ? "auto" : "edit";
@@ -256,7 +317,7 @@ function render() {
   $("drawTools").hidden=!draw;
   $("modeHint").hidden=!draw && !["example","edit"].includes(mode) && !(mode==="auto" && !same);
   $("modeHint").textContent=draw ? (draw.circle ? "点球心，再点边缘" : "依次点选边界，完成后闭合") :
-    mode==="example" ? "助手修正示例 · 未经人工确认" : mode==="auto" ? "已修改，请切换到我的标注继续" : "拖动白点调轮廓，双击边线可加点";
+    mode==="example" ? exampleName+" · 未经人工确认" : mode==="auto" ? "已修改，请切换到我的标注继续" : "拖动白点调轮廓，双击边线可加点";
   if (draw) {
     $("finish").disabled=draw.points.length<3;
     $("circle").setAttribute("aria-pressed",draw.circle);
@@ -265,22 +326,22 @@ function render() {
   const where=focus();
   crop($("rawCrop"),[],where);
   crop($("outCrop"),list,where);
-  $("outLabel").textContent=mode==="example"?"修正示例":mode==="edit"?"我的标注":"机器预标";
+  $("outLabel").textContent=mode==="example"?exampleName:mode==="edit"?"我的标注":"机器预标";
   const dims=selected && !focusOverride ? box(selected) : null;
   $("focusTitle").textContent=dims ? names[selected.label]+" · "+Math.round(dims.w)+" × "+Math.round(dims.h)+" px" : "局部对照";
-  const showNote=guide.note && mode!=="edit" && (focusOverride || chosen===(guide.index??0) || mode==="example");
+  const showNote=!audit && guide.note && mode!=="edit" && (focusOverride || chosen===(guide.index??0) || mode==="example");
   $("sourceHint").hidden=!showNote;
   $("guidance").textContent=showNote ? guide.note :
     selected ? checks[selected.label] : "未找到轮廓。请检查整帧，画面不清可跳过。";
   $("adopt").hidden=mode!=="example";
-  $("labelTitle").textContent=mode==="example"?"示例轮廓":mode==="edit"?"我的轮廓":"预标轮廓";
+  $("labelTitle").textContent=mode==="example"?exampleName:mode==="edit"?"我的轮廓":"预标轮廓";
   $("num").textContent=list.length+" 个";
   $("objects").replaceChildren();
   list.forEach((s,i)=>{
     const b=make("button"),swatch=make("i");
     swatch.style.backgroundColor=colors[s.label];
     b.append(swatch,make("span",names[s.label]),make("small",
-      s.score!=null ? "模型分 "+s.score.toFixed(2) : mode==="example"?"示例":"已编辑"));
+      s.score!=null ? "模型分 "+s.score.toFixed(2) : mode==="example"?exampleName:"已编辑"));
     b.setAttribute("aria-pressed",i===chosen && !focusOverride);
     b.disabled=!!draw;
     b.onclick=()=>{
@@ -304,6 +365,7 @@ function render() {
   $("compare").disabled=!!draw;
   $("locate").disabled=!!draw;
   $("clips").disabled=!!draw;
+  $("scope").disabled=!!draw;
   $("save").disabled=$("import").disabled=!!draw;
   geometry();
 }
@@ -319,7 +381,7 @@ all("[data-mode]").forEach(b=>b.onclick=()=>compareMode(b.dataset.mode));
 function comparison() {
   const area=guide.focus || (guide.index!=null && frame.auto[guide.index] ?
     (()=>{const a=box(frame.auto[guide.index]);return {...a,size:Math.max(50,Math.max(a.w,a.h)*2.4)};})() : focus());
-  const third=guide.example ? ["助手修正示例",guide.example] : ["我的标注",current.shapes];
+  const third=guide.example ? [exampleName,guide.example] : ["我的标注",current.shapes];
   $("compareTitle").textContent=stamp(frame.time)+" · "+(guide.tag || "局部对照");
   $("triptych").replaceChildren();
   for(const [title,values] of [["原图",[]],["机器预标",frame.auto],third]) {
@@ -328,11 +390,11 @@ function comparison() {
     fig.append(canvas,make("figcaption",title));$("triptych").append(fig);
   }
   $("compareNote").textContent=guide.note || $("guidance").textContent;
-  $("prev").disabled=frame===frames[0];$("next").disabled=frame===frames.at(-1);
+  $("prev").disabled=frame===available()[0];$("next").disabled=frame===available().at(-1);
 }
 $("compare").onclick=()=>{comparison();$("compareView").showModal();};
-$("prev").onclick=()=>load(frames[frames.indexOf(frame)-1]);
-$("next").onclick=()=>load(frames[frames.indexOf(frame)+1]);
+$("prev").onclick=()=>load(available()[available().indexOf(frame)-1]);
+$("next").onclick=()=>load(available()[available().indexOf(frame)+1]);
 $("movie").onclick=()=>{
   $("preview").showModal();
   v.hidden=!clip.preview;
@@ -344,7 +406,7 @@ $("preview").onclose=()=>v.pause();
 $("corrected").oninput=e=>{review.speech[clip.sha256]=e.target.value;persist();};
 $("comment").oninput=e=>{current.comment=e.target.value;persist();};
 all(".close").forEach(b=>b.onclick=()=>b.closest("dialog").close());
-$("clips").onchange=e=>load(project.clips[+e.target.value].frames[0]);
+$("clips").onchange=e=>load(project.clips[+e.target.value].frames.find(inScope));
 $("plus").onclick=()=>zoom(1.65);
 $("minus").onclick=()=>zoom(1/1.65);
 $("fit").onclick=$("reset").onclick=fit;
@@ -461,15 +523,15 @@ $("relabel").onchange=e=>modify(()=>{
 $("remove").onclick=()=>modify(()=>current.shapes.splice(chosen,1));
 $("undo").onclick=()=>{if(historyStack.length){current.shapes=historyStack.pop();edited();}};
 $("revert").onclick=()=>modify(()=>{current.shapes=copy(frame.auto);});
-$("adopt").onclick=()=>ask("将示例复制到草稿？","会替换本帧当前草稿。示例由助手根据画面描绘，仍需你逐项复核。","复制到草稿",
+$("adopt").onclick=()=>ask("将"+exampleName+"复制到草稿？","会替换本帧当前草稿，请检查轮廓后再确认。","复制到草稿",
   ()=>modify(()=>{current.shapes=copy(guide.example);chosen=0;}));
 function complete(status) {
   current.status=status;persist();queue();
   const index=frames.indexOf(frame);
   const other=frames.slice(index+1).concat(frames.slice(0,index))
-    .find(f=>["pending","edited"].includes(getStatus(f)));
+    .find(f=>inScope(f) && ["pending","edited"].includes(getStatus(f)));
   if(other)load(other);
-  else notify("本批已处理完，请保存复核文件");
+  else notify("当前队列已处理完，请保存复核文件");
 }
 $("skip").onclick=()=>{
   if(confirmed(frame))ask("撤回本帧确认？","已绘制的轮廓仍会保留，导出时排除此帧。","跳过",()=>complete("skip"));
@@ -525,7 +587,7 @@ document.addEventListener("keydown",e=>{
     e.preventDefault();if(draw){draw.points.pop();render();}else $("undo").click();
   }
   if(!draw && (e.key==="ArrowLeft" || e.key==="ArrowRight")) {
-    e.preventDefault();const next=frames[frames.indexOf(frame)+(e.key==="ArrowLeft"?-1:1)];
+    e.preventDefault();const next=available()[available().indexOf(frame)+(e.key==="ArrowLeft"?-1:1)];
     if(next)load(next);
   }
 });
@@ -534,6 +596,6 @@ try {
   if(raw)review=restore(JSON.parse(raw));
 } catch {notify("无法读取本机进度，可导入复核文件");}
 const initial=frames.find(f=>f.id===project.guide?.start) ||
-  frames.reduce((best,f)=>(f.hits.ball||0)>(best.hits.ball||0)?f:best);
+  available().reduce((best,f)=>(f.hits.ball||0)>(best.hits.ball||0)?f:best);
 load(initial);
 new ResizeObserver(()=>fit()).observe(stage);
