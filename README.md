@@ -18,6 +18,10 @@
 | 多场景界面与视觉规范 | [原版前端](frontend/index.html) | 切换桌面、移动和球车视图。原版通过网络加载 Tailwind |
 | 实验依据 | [证据样例](research/hole-05.json) · [单案数据说明](research/GolfRef-05/README.md) | 结合逐帧记录查看哪些字段仍未知 |
 
+### 手机视频预标与微调数据
+
+[数据处理工具](dataset/README.md)可以在本机处理单条手机视频或整个目录。打开生成的离线页面，对照原图、修改轮廓并确认后，导出 YOLO 分割与 COCO 数据。预标与裁判长工作台分开运行。
+
 ### 本地开发
 
 在仓库根目录运行 `python3 src/build.py`。脚本以 [原版 HTML](frontend/index.html) 为模板，将 [回放逻辑](src/replay.js)、[初判界面](src/opinion.js)、样式、视频与步骤记录打包到单文件原型。模板有校验，若修改原版，需要同步检查替换位置、更新校验值并重新验证。AR 和报告的 HTML 各自内含可直接编辑的样式和脚本。
