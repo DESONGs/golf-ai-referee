@@ -8,6 +8,7 @@ import cv2
 import numpy as np
 
 LABELS = ["ball", "grass", "paving", "curb", "flagstick", "stake"]
+SAM_WEIGHT = "sam2.1_t.pt"
 PROMPTS = {
     "golf ball": "ball", "grass patch": "grass", "brick pavement": "paving",
     "concrete curb": "curb", "flagstick": "flagstick", "marker post": "stake",
@@ -15,6 +16,7 @@ PROMPTS = {
     "golf flag": "flagstick", "stake": "stake",
 }
 HASHES = {
+    SAM_WEIGHT: "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
     "yoloe-26s-seg.pt": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
     "mobileclip2_b.ts": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f",
     "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
@@ -30,7 +32,8 @@ def digest(path):
 def checked(folder, name):
     path = folder / name
     if not path.is_file() or digest(path) != HASHES[name]:
-        raise ValueError(f"缺少权重或校验失败 {path}，请先运行 python -m dataset.fetch")
+        option = " --sam" if name == SAM_WEIGHT else ""
+        raise ValueError(f"缺少权重或校验失败 {path}，请先运行 python -m dataset.fetch{option}")
     return str(path)
 
 

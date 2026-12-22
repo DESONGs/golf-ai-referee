@@ -14,6 +14,7 @@ from dataset.audit import direct, report
 from dataset.export import export
 from dataset.models import LABELS, digest
 from dataset.prepare import dump
+from dataset.refine import prompts
 from dataset.vision import MODEL, request_for
 
 
@@ -155,6 +156,31 @@ class AuditTests(unittest.TestCase):
         (self.p/self.frame["image"]).write_bytes(b"bad")
         with self.assertRaisesRegex(ValueError,"图像摘要"):
             self.run_stub(AssertionError("unexpected"))
+
+    def test_sam_only_uses_localized_review_targets(self):
+        image = np.full((250,180,3), 80, np.uint8)
+        cv2.circle(image, (50,50), 3, (255,255,255), -1)
+        # No automatic supplement based on a white spot or free-form text alone.
+        ground = dict(label="paving", points=[[0,0],[179,0],[179,249],[0,249]])
+        frame = dict(self.frame, auto=[ground])
+        answer = vote()
+        answer.update(ready=False, present=["paving"], issues=["可能漏球"])
+        answer["items"][0]["label"] = "paving"
+        def boxes():
+            return list(prompts(image, frame, direct(frame, "train", answer)))
+        self.assertEqual(boxes(), [])
+        answer["present"].append("ball")
+        self.assertEqual(boxes(), [(0,"ball",[47,47,54,54])])
+        answer["items"].append(dict(id=0, action="add", label="ball", certain=True,
+                                    box=[250,180,305,220], reason="有框"))
+        self.assertEqual(boxes(), [(0,"ball",[45.,45.,54.9,55.])])
+        answer["items"].pop()
+        answer["present"].remove("ball")
+        # A malformed redraw can still use the prelabel. A deletion never asks SAM to restore it.
+        answer["items"][0]["action"] = "replace"
+        self.assertEqual(boxes(), [(1,"paving",[0,0,179,249])])
+        answer["items"][0]["action"] = "delete"
+        self.assertEqual(boxes(), [])
 
 
 if __name__=="__main__":

@@ -26,7 +26,7 @@ const statuses = {pending:"待复核",edited:"待确认",approved:"已确认",ne
 const frames = project.clips.flatMap(c => c.frames);
 const clipOf = new Map(project.clips.flatMap(c => c.frames.map(f => [f, c])));
 const audit=project.audit;
-const key = "golfref:review:" + project.id + (audit?":audit":"");
+const key = "golfref:review:" + project.id + (audit?.sam?":sam":audit?":audit":"");
 const resultFor=f=>audit?.frames[f.id];
 const inScope=f=>!audit || $("scope").value==="all" || resultFor(f).route===$("scope").value;
 const available=()=>frames.filter(inScope);
@@ -47,7 +47,7 @@ let review = {version:1, project:project.id, purpose:"review", frames:{}, speech
 let frame, clip, current, guide, mode, chosen, focusOverride, view, draw, drag, toastTimer;
 let historyStack = [];
 const stage = $("stage"), photo = $("photo"), svg = $("geometry"), v = $("video");
-const shapes = () => mode === "example" ? guide.example : mode === "edit" ? current.shapes : frame.auto;
+const shapes = () => mode === "sam" ? guide.sam : mode === "example" ? guide.example : mode === "edit" ? current.shapes : frame.auto;
 const getStatus = f => review.frames[f.id]?.status || "pending";
 const confirmed = f => ["approved","negative"].includes(getStatus(f));
 function notify(msg) {
@@ -143,7 +143,7 @@ function queue() {
     b.setAttribute("aria-current", f===frame);
     b.title="第 " + f.index + " 帧 · " + f.reason + " · " + statuses[status];
     b.querySelector("small").textContent=status==="pending" ?
-      (routeName(f) || project.guide?.frames[f.id]?.tag || f.reason) : statuses[status];
+      (resultFor(f)?.sam?.length ? "可选描边 · "+resultFor(f).sam.length : routeName(f) || project.guide?.frames[f.id]?.tag || f.reason) : statuses[status];
     b.querySelector("i").className="dot " + (status==="pending" && resultFor(f)?.route==="auto"?"machine":status);
   }
 }
@@ -161,9 +161,14 @@ function auditGuide(f){
       "尚无云端费用。全批保守预留 ¥"+audit.reserveCNY.toFixed(6)+"。");
   $("opinion").textContent=r.status==="ok"?r.summary:r.status==="unsent"?
     "只有视觉预标，尚无多模态模型结论。":"本帧不能自动通过，请核实原图与预标。";
-  $("issues").replaceChildren(...(r.status==="ok"?r.issues:[]).map(x=>make("li",x)));
+  const issues=r.status==="ok"?[...r.issues]:[];
+  if(r.samFailed)issues.push(r.samFailed.map(k=>names[k]).join("、")+"未生成有效的 SAM 轮廓，需手动核对。");
+  $("issues").replaceChildren(...issues.map(x=>make("li",x)));
+  if(r.sam) $("suggestions").before($("issues"));
+  else $("explanations").before($("issues"));
   $("explanations").open=false;
-  $("explanations").hidden=!r.items.length;
+  $("explanations").hidden=!r.items.length && !(r.sam && issues.length);
+  $("explanations").querySelector("summary").textContent=r.sam?"百炼疑点与逐项意见":"逐项意见";
   const acts={keep:"保留",delete:"删除",relabel:"换类",replace:"重画",add:"补标",uncertain:"待查"};
   $("suggestions").replaceChildren(...r.items.map(i=>make("p",
     (i.id?"#"+i.id+" ":"")+acts[i.action]+" "+names[i.label]+" · "+i.reason)));
@@ -175,7 +180,7 @@ function auditGuide(f){
     const rect=box(small);
     focus={x:rect.x,y:rect.y,size:Math.max(72,Math.max(rect.w,rect.h)*6)};
   }
-  return {example:r.shapes,index:item?.id?item.id-1:0,focus,note:r.summary,tag:routeName(f)};
+  return {example:r.shapes,sam:r.sam,index:item?.id?item.id-1:0,focus,note:r.summary,tag:routeName(f)};
 }
 function load(f, force=false) {
   if(draw && !force) {notify("先完成或取消当前轮廓");return;}
@@ -184,7 +189,7 @@ function load(f, force=false) {
   guide=audit?auditGuide(f):project.guide?.frames[frame.id] || {};
   current=review.frames[f.id] || {status:"pending",shapes:copy(f.auto),comment:""};
   historyStack=[]; draw=null; drag=null;
-  mode=current.status==="pending" ? "auto" : "edit";
+  mode=current.status==="pending" ? (guide.sam ? "sam" : "auto") : "edit";
   chosen=mode==="auto" ? guide.index ?? 0 : 0;
   focusOverride=mode==="auto" ? guide.focus : null;
   $("clock").textContent=stamp(frame.time);
@@ -310,7 +315,7 @@ function render() {
   const list=shapes(), selected=list[chosen], editable=(mode==="edit" || (mode==="auto" && same)) && !draw;
   all("[data-mode]").forEach(b=>{
     b.setAttribute("aria-pressed",b.dataset.mode===mode);
-    b.hidden=b.dataset.mode==="example" && !guide.example;
+    b.hidden=(b.dataset.mode==="example" && !guide.example) || (b.dataset.mode==="sam" && !guide.sam);
     b.disabled=!!draw;
   });
   $("tools").hidden=!!draw;
@@ -325,8 +330,9 @@ function render() {
   }
   const where=focus();
   crop($("rawCrop"),[],where);
-  crop($("outCrop"),list,where);
-  $("outLabel").textContent=mode==="example"?exampleName:mode==="edit"?"我的标注":"机器预标";
+  crop($("outCrop"),mode==="sam" ? [selected] : list,where);
+  const layer = mode==="sam"?"SAM 描边":mode==="example"?exampleName:mode==="edit"?"我的标注":"机器预标";
+  $("outLabel").textContent=layer;
   const dims=selected && !focusOverride ? box(selected) : null;
   $("focusTitle").textContent=dims ? names[selected.label]+" · "+Math.round(dims.w)+" × "+Math.round(dims.h)+" px" : "局部对照";
   const showNote=!audit && guide.note && mode!=="edit" && (focusOverride || chosen===(guide.index??0) || mode==="example");
@@ -334,14 +340,21 @@ function render() {
   $("guidance").textContent=showNote ? guide.note :
     selected ? checks[selected.label] : "未找到轮廓。请检查整帧，画面不清可跳过。";
   $("adopt").hidden=mode!=="example";
-  $("labelTitle").textContent=mode==="example"?exampleName:mode==="edit"?"我的轮廓":"预标轮廓";
+  $("useSam").hidden=mode!=="sam";
+  if(mode==="sam"){
+    const target=samTarget(selected);
+    $("useSam").disabled=target<0;
+    $("useSam").textContent=target<0?"已在草稿中或目标已改动":(selected.sourceId?"替换":"补入")+names[selected.label]+"轮廓";
+    $("guidance").textContent="只显示候选轮廓。"+checks[selected.label];
+  }
+  $("labelTitle").textContent=mode==="sam"?"可选轮廓":mode==="example"?exampleName:mode==="edit"?"我的轮廓":"预标轮廓";
   $("num").textContent=list.length+" 个";
   $("objects").replaceChildren();
   list.forEach((s,i)=>{
     const b=make("button"),swatch=make("i");
     swatch.style.backgroundColor=colors[s.label];
     b.append(swatch,make("span",names[s.label]),make("small",
-      s.score!=null ? "模型分 "+s.score.toFixed(2) : mode==="example"?exampleName:"已编辑"));
+      mode==="sam" ? (s.sourceId?"重画 #"+s.sourceId:"补漏") : s.score!=null ? "模型分 "+s.score.toFixed(2) : mode==="example"?exampleName:"已编辑"));
     b.setAttribute("aria-pressed",i===chosen && !focusOverride);
     b.disabled=!!draw;
     b.onclick=()=>{
@@ -373,18 +386,20 @@ function compareMode(m) {
   if (draw) return;
   if (m==="example" && !guide.example) return;
   mode=m;
-  chosen=mode==="edit"?0:guide.index??0;
-  focusOverride=mode==="edit"?null:guide.focus;
+  chosen=mode==="edit" || mode==="sam"?0:guide.index??0;
+  focusOverride=mode==="edit" || mode==="sam"?null:guide.focus;
   render();
 }
 all("[data-mode]").forEach(b=>b.onclick=()=>compareMode(b.dataset.mode));
 function comparison() {
-  const area=guide.focus || (guide.index!=null && frame.auto[guide.index] ?
+  const area=mode==="sam"?focus():guide.focus || (guide.index!=null && frame.auto[guide.index] ?
     (()=>{const a=box(frame.auto[guide.index]);return {...a,size:Math.max(50,Math.max(a.w,a.h)*2.4)};})() : focus());
   const third=guide.example ? [exampleName,guide.example] : ["我的标注",current.shapes];
   $("compareTitle").textContent=stamp(frame.time)+" · "+(guide.tag || "局部对照");
   $("triptych").replaceChildren();
-  for(const [title,values] of [["原图",[]],["机器预标",frame.auto],third]) {
+  const layers=mode==="sam"?[["原图",[]],["百炼建议",guide.example],["SAM 描边",[guide.sam[chosen]]]]:
+    [["原图",[]],["机器预标",frame.auto],third];
+  for(const [title,values] of layers) {
     const fig=make("figure"),canvas=make("canvas");
     canvas.width=650;canvas.height=560;crop(canvas,values,area);
     fig.append(canvas,make("figcaption",title));$("triptych").append(fig);
@@ -523,6 +538,24 @@ $("relabel").onchange=e=>modify(()=>{
 $("remove").onclick=()=>modify(()=>current.shapes.splice(chosen,1));
 $("undo").onclick=()=>{if(historyStack.length){current.shapes=historyStack.pop();edited();}};
 $("revert").onclick=()=>modify(()=>{current.shapes=copy(frame.auto);});
+// Apply only this object to the draft. Never overwrite another edit or a removed target.
+function samTarget(s){
+  if(s.sourceId){
+    const original=frame.auto[s.sourceId-1];
+    return current.shapes.findIndex(o=>o.label===original.label && JSON.stringify(o.points)===JSON.stringify(original.points));
+  }
+  const b=box(s);
+  const exists=current.shapes.some(o=>{
+    const a=box(o);
+    return o.label===s.label && Math.abs(a.x-b.x)<=a.w/2 && Math.abs(a.y-b.y)<=a.h/2;
+  });
+  return exists?-1:current.shapes.length;
+}
+$("useSam").onclick=()=>{
+  const s=guide.sam[chosen], target=samTarget(s);
+  if(target<0)return;
+  modify(()=>{current.shapes[target]={label:s.label,points:copy(s.points)};chosen=target;});
+};
 $("adopt").onclick=()=>ask("将"+exampleName+"复制到草稿？","会替换本帧当前草稿，请检查轮廓后再确认。","复制到草稿",
   ()=>modify(()=>{current.shapes=copy(guide.example);chosen=0;}));
 function complete(status) {
@@ -596,6 +629,7 @@ try {
   if(raw)review=restore(JSON.parse(raw));
 } catch {notify("无法读取本机进度，可导入复核文件");}
 const initial=frames.find(f=>f.id===project.guide?.start) ||
+  available().find(f=>resultFor(f)?.sam?.some(s=>!s.sourceId) && getStatus(f)==="pending") ||
   available().reduce((best,f)=>(f.hits.ball||0)>(best.hits.ball||0)?f:best);
 load(initial);
 new ResizeObserver(()=>fit()).observe(stage);

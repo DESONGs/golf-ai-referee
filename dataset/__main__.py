@@ -41,10 +41,19 @@ def page(folder, portable=False, guide=None, audit=None):
         html = html.replace("{{" + name + "}}", (here / name).read_text(encoding="utf8"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     html = html.replace("{{payload}}", payload)
-    prefix = "audit-" if audit else ""
+    prefix = ("sam-" if "sam" in audit else "audit-") if audit else ""
     dst = folder / (prefix + ("portable.html" if portable else "review.html"))
     dst.write_text(html, encoding="utf8")
     print("复核页", dst)
+
+
+def save_audit(folder, review, portable):
+    name = "sam.json" if "sam" in review else "audit.json"
+    dump(folder / name, review)
+    page(folder, False, audit=review)
+    if portable:
+        page(folder, True, audit=review)
+    print("复核统计", review["stats"])
 
 
 def main():
@@ -68,6 +77,8 @@ def main():
     p.add_argument("folder", type=Path)
     p.add_argument("--budget-cny", help="同一项目总预算，单位元")
     p.add_argument("--send", action="store_true", help="明确授权发送入选静帧、标注轮廓与局部图")
+    p.add_argument("--sam", action="store_true", help="根据模型审回执在本地生成可单独采纳的轮廓")
+    p.add_argument("--models", type=Path, default=Path("work/prepare/models"))
     p.add_argument("--portable", action="store_true")
     p = sub.add_parser("export-auto", help="单独导出模型通过的训练帧，排除评测样本")
     p.add_argument("folder", type=Path)
@@ -93,16 +104,22 @@ def main():
             from .bailian import run
             from .audit import report
             data = load_project(args.folder)
-            try:
-                run(args.folder, data, args.budget_cny, args.send)
-            finally:
-                if (args.folder/"bailian"/"plan.json").is_file():
-                    review = report(args.folder,data)
-                    dump(args.folder/"audit.json",review)
-                    page(args.folder, False, audit=review)
-                    if args.portable:
-                        page(args.folder, True, audit=review)
-                    print("复核统计", review["stats"])
+            if args.sam and not args.send:
+                review = report(args.folder, data)
+            else:
+                try:
+                    run(args.folder, data, args.budget_cny, args.send)
+                finally:
+                    if (args.folder/"bailian"/"plan.json").is_file():
+                        review = report(args.folder, data)
+                        save_audit(args.folder, review, args.portable)
+            if args.sam:
+                from .refine import refine
+                if not review["stats"]["completed"]:
+                    raise ValueError("没有可用的百炼回执，请先完成模型复核")
+                refine(args.folder, data, review, args.models)
+                print("本地 SAM", review["sam"])
+                save_audit(args.folder, review, args.portable)
             if args.send and review["stats"].get("completed",0)!=len(review["frames"]):
                 sys.exit("部分答复异常，已转交人工。详见 audit.json")
         elif args.cmd == "export-auto":

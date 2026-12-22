@@ -73,6 +73,21 @@ python -m dataset export-auto work/single --out work/machine-only
 python -m dataset export-auto work/single --exclude-review /path/to/review.json --out work/machine-remaining
 ```
 
+### 可选的本地 SAM 描边
+
+例如，百炼提示鞋旁可能漏了球，原预标只有砖路。若模型把球列入可见类别，工具会从地面白点中取排名最高的一个作提示框，让 [SAM 2.1 Tiny](https://huggingface.co/facebook/sam2.1-hiera-tiny) 在局部描边。白点也可能是反光，采纳前要看原图。
+
+```sh
+python -m dataset.fetch --sam
+python -m dataset audit work/single --sam --portable
+```
+
+第一条只需执行一次，下载约 156 MB 权重。第二条读取已有百炼回执，本地运行，不再请求云端。新项目也可在已授权的 `audit --send` 命令上加 `--sam`。不加 `--sam` 时无需该权重。
+
+打开 `sam-portable.html`。有候选时，「对照查看」并排展示原图、百炼建议和当前 SAM 轮廓。按「补入」或「替换」只改选中的一个目标，可以撤销。其他修改保留，整帧仍由人确认。原 `audit.json` 与 `audit-portable.html` 可单独对照。两组页面在浏览器中分别暂存，已有人工进度可用「导入」载入。
+
+SAM 使用要求重画的原目标框或新增目标的有效位置。对预标已有的球，匹配框内白点以减少阴影。没有定位依据的文字疑点留给人看。路沿框若含大块草地，SAM 也可能沿草地区域描边。候选数量不代表节省的工作量。`sam.json` 中的 `sam.seconds` 是本地耗时，`stats` 沿用云端用量和原人审分流。SAM 草稿不进入 `export-auto`。
+
 ## 复核与导出
 
 用 Chrome 打开输出目录中的 `review.html`，旁边的 `clip-*` 目录须保留。`--portable` 额外生成内嵌图片和带声音预览的 `portable.html`，适合单片。带声音的预览经过压缩，训练图从原片独立解码。原视频、复核页、截图和转写都应留在授权环境内。

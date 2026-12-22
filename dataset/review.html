@@ -32,7 +32,7 @@
       <div class="current"><strong id="clock"></strong><span id="frameNo"></span></div>
       <div class="tabs" aria-label="切换标注图层">
         <button data-mode="raw">原图</button><button data-mode="auto">机器预标</button>
-        <button data-mode="example">修正示例</button><button data-mode="edit">我的标注</button>
+        <button data-mode="example">修正示例</button><button data-mode="sam" hidden>SAM 描边</button><button data-mode="edit">我的标注</button>
       </div>
       <button class="light" id="compare" data-icon="columns">对照查看</button>
     </div>
@@ -73,6 +73,7 @@
           <figure><canvas width="448" height="340" id="outCrop"></canvas><figcaption id="outLabel"></figcaption></figure>
         </div>
         <p id="guidance"></p>
+        <button id="useSam" class="primary" hidden></button>
         <span id="sourceHint" hidden>助手看图备注 · 不参与机器预标</span>
         <button class="light" id="adopt" hidden>将示例复制到我的草稿</button>
       </div>

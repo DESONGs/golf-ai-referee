@@ -18,7 +18,7 @@ if(!files.length) throw Error("Supply at least one audit-portable.html");
       await page.goto(pathToFileURL(path.resolve(file)).href);
       const info=await page.evaluate(()=>{
         const p=JSON.parse(document.getElementById("project").textContent);
-        return {title:p.title,hasGuide:!!p.guide,stats:p.audit.stats,
+        return {title:p.title,hasGuide:!!p.guide,stats:p.audit.stats,sam:p.audit.sam,
           ids:p.clips.map(c=>c.frames.map(f=>f.id)),results:p.audit.frames};
       });
       const selector=page.locator("#scope");
@@ -28,7 +28,8 @@ if(!files.length) throw Error("Supply at least one audit-portable.html");
       assert((await page.textContent("#batchUsage")).includes("qwen3-vl-plus"));
       await page.locator("#bill summary").click();
       const dir=path.dirname(file);
-      await page.screenshot({path:path.join(dir,"audit-desktop.png")});
+      const prefix=info.sam?"sam":"audit";
+      await page.screenshot({path:path.join(dir,prefix+"-desktop.png")});
       for(const filter of ["human","auto","all"]){
         if(filter!=="all" && !info.stats[filter])continue;
         await selector.selectOption(filter);
@@ -40,6 +41,31 @@ if(!files.length) throw Error("Supply at least one audit-portable.html");
           for(const id of expected){
             const r=info.results[id];
             await page.locator("#q"+id).click();
+            const samTab=page.locator('[data-mode="sam"]');
+            assert.equal(await samTab.isVisible(),!!r.sam?.length);
+            if(r.sam?.length && filter==="human"){
+              await samTab.click();
+              assert(await page.isDisabled("#approve"));
+              assert.equal(await page.locator("#geometry polygon").count(),r.sam.length);
+              await page.click("#compare");
+              assert((await page.textContent("#triptych")).includes("SAM 描边"));
+              await page.locator("#compareView .close").first().click();
+              const candidate=r.sam[0];
+              const pre=await page.evaluate(id=>JSON.parse(document.getElementById("project").textContent)
+                .clips.flatMap(c=>c.frames).find(f=>f.id===id).auto,id);
+              const expected=pre.map(s=>s.points);
+              expected[candidate.sourceId?candidate.sourceId-1:expected.length]=candidate.points;
+              await page.click("#useSam");
+              const points=()=>page.locator("#geometry polygon").evaluateAll(nodes=>nodes
+                .map(s=>s.getAttribute("points").split(" ").map(p=>p.split(",").map(Number))).sort());
+              assert.deepEqual(await points(),expected.sort());
+              assert((await page.textContent("#status")).includes("待确认"));
+              await samTab.click();
+              assert(await page.isDisabled("#useSam"));
+              await page.click('[data-mode="edit"]');
+              await page.click("#undo");
+              assert.deepEqual(await points(),pre.map(s=>s.points).sort());
+            }
             const proposed=page.locator('[data-mode="example"]');
             assert.equal(await proposed.isVisible(),r.status==="ok");
             if(r.status!=="ok"){
@@ -64,7 +90,7 @@ if(!files.length) throw Error("Supply at least one audit-portable.html");
         await page.setViewportSize({width,height:850});
         assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth+1));
       }
-      await page.screenshot({path:path.join(dir,"audit-mobile.png"),fullPage:true});
+      await page.screenshot({path:path.join(dir,prefix+"-mobile.png"),fullPage:true});
       assert.deepEqual(errors,[]);
       console.log("OK",info.title,JSON.stringify(info.stats));
       await page.close();

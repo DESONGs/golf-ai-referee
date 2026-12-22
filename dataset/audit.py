@@ -6,6 +6,7 @@ from collections import Counter
 from .bailian import MODEL, UNIT, plan, usage_cost
 from .export import validate
 from .models import LABELS
+from .vision import corners
 
 
 def normalized(v, size):
@@ -79,6 +80,7 @@ def direct(frame, split, result):
             if idx:
                 changed[idx-1] = shape
             else:
+                detail["bounds"] = corners(shape["points"])
                 changed.append(shape)
         elif action=="delete":
             if certain:
@@ -100,7 +102,7 @@ def direct(frame, split, result):
         unresolved.append("模型未确认整帧可训练")
     if split != "train":
         unresolved.append("评测样本必须由人确认")
-    return dict(route="human" if unresolved else "auto", shapes=shapes, items=details,
+    return dict(route="human" if unresolved else "auto", shapes=shapes, items=details, present=present,
                 summary=summary[:240], modelReady=ready, issues=list(dict.fromkeys(unresolved)))
 
 
