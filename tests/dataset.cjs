@@ -2,7 +2,7 @@
 const { chromium } = require("playwright");
 const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
 const {pathToFileURL} = require("node:url");
-const out = "work/review-test";
+const out = process.env.REVIEW_TEST_OUTPUT || "work/review-test";
 fs.mkdirSync(out, {recursive:true});
 const file = process.argv[2] || "work/hole05/portable.html";
 (async()=>{
@@ -16,7 +16,6 @@ const file = process.argv[2] || "work/hole05/portable.html";
     page.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url());});
     await page.goto(pathToFileURL(path.resolve(file)).href);
     const click=id=>page.locator("#"+id).click();
-    const mode=m=>page.locator('[data-mode="'+m+'"]').click();
     const capture=async name=>{
       await page.waitForFunction(()=>document.getElementById("photo").naturalWidth>0);
       await page.screenshot({path:out+"/"+name+".png"});
@@ -42,8 +41,8 @@ const file = process.argv[2] || "work/hole05/portable.html";
       await page.fill("#corrected","语音校正测试");
       await page.locator("#preview .close").click();
     }
-    await mode("raw");assert.equal(await page.locator("#geometry polygon").count(),0);
-    await mode("auto");
+    await page.keyboard.down("Space");assert.equal(await page.locator("#geometry polygon").count(),0);
+    await page.keyboard.up("Space");
     const guides=data.guide?.frames;
     const missed=data.frames.find(f=>!f.auto.some(s=>s.label==="ball") &&
       guides?.[f.id]?.example?.some(s=>s.label==="ball") && guides[f.id].focus);
@@ -65,16 +64,15 @@ const file = process.argv[2] || "work/hole05/portable.html";
       assert.equal(await page.locator("#objects button").count(),missed.auto.length+1);
       await page.selectOption("#relabel","stake");
       await click("undo");
-      const vertex=page.locator("#geometry .vertex").first();
+      const vertex=page.locator("#geometry .radius").first();
       const rect=await vertex.boundingBox();
       await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
       await page.mouse.down();await page.mouse.move(rect.x+9,rect.y+11,{steps:5});await page.mouse.up();
       await click("remove");assert.equal(await page.locator("#objects button").count(),missed.auto.length);
       await click("undo");assert.equal(await page.locator("#objects button").count(),missed.auto.length+1);
-      await mode("auto");assert(await page.isDisabled("#approve"));
-      assert.equal(await page.locator("#geometry polygon").count(),missed.auto.length);
-      await mode("edit");await click("reset");
-      await page.fill("#comment","测试草稿，不入训练");
+      await click("reset");
+      await click("note");await page.fill("#comment","测试草稿，不入训练");
+      await page.locator("#notes .close").last().click();
       const draft=await save();assert.equal(draft.frames[missed.id].status,"edited");
       assert.equal(draft.frames[missed.id].shapes.at(-1).label,"ball");
       assert.notDeepEqual(draft.frames[missed.id].shapes.at(-1).points[0],goal.points[0]);
@@ -82,14 +80,13 @@ const file = process.argv[2] || "work/hole05/portable.html";
       await page.setInputFiles("#file",{name:"draft.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(draft))});
       await click("accept");await open(missed.id);
       assert.equal(await page.inputValue("#comment"),"测试草稿，不入训练");
-      await mode("example");assert(await page.isDisabled("#approve"));
       await click("adopt");await click("accept");
       assert.equal(await page.locator("#objects button").count(),guides[missed.id].example.length);
-      await click("approve");await click("accept");
+      await click("approve");assert.equal(await page.locator("#decision").isVisible(),false);
       const start=data.guide.start;
       if(start!==missed.id){
-        await open(start);await mode("example");await click("adopt");await click("accept");
-        await click("approve");await click("accept");
+        await open(start);await click("adopt");await click("accept");
+        await click("approve");assert.equal(await page.locator("#decision").isVisible(),false);
       }
       const saved=await save();
       assert.equal(saved.frames[missed.id].status,"approved");
@@ -100,13 +97,13 @@ const file = process.argv[2] || "work/hole05/portable.html";
       console.log("Example only",Object.keys(saved.frames),saved.purpose);
       await page.reload();await open(missed.id);
       assert.equal(await page.inputValue("#comment"),"测试草稿，不入训练");
-      await click("remove");
+      await page.locator("#objects button").first().click();await click("remove");
       assert.equal((await save()).frames[missed.id].status,"edited");
     }
     if(await page.locator("#clips option").count()>1){
       await page.selectOption("#clips","1");
       assert.equal(await page.locator("#clips").inputValue(),"1");
-      await click("add");await page.selectOption("#category","grass");
+      await click("reset");await click("add");await page.selectOption("#category","grass");
       const bounds=await page.locator("#photo").boundingBox();
       for(const [u,v] of [[.3,.2],[.6,.3],[.6,.5],[.35,.6]]) {
         await page.mouse.click(bounds.x+bounds.width*u,bounds.y+bounds.height*v);
