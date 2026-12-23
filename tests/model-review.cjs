@@ -105,6 +105,17 @@ async function check(browser,file){
     await drag(await center(".ball"),10,-6);
     assert.equal((await points()).length,original.length+1);
     await click("undo");assert.deepEqual(await points(),original);
+    // Verify single-key annotator hotkeys (A accept, undo, X ignore, undo, 0 fit, F locate).
+    await page.keyboard.press("a");
+    assert.deepEqual(await points(),original.concat([ball.points]));
+    await click("undo");assert.deepEqual(await points(),original);
+    await page.keyboard.press("x");
+    assert.deepEqual(await points(),original);
+    await click("undo");
+    await page.keyboard.press("0");
+    assert.equal(await page.isVisible("#window"),false);
+    await page.keyboard.press("f");
+    assert.equal(await page.isVisible("#window"),true);
     await click("ignore");
     assert.deepEqual(await points(),original);
     await click("undo");

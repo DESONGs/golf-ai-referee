@@ -158,6 +158,9 @@ function queue() {
     b.title="第 "+f.index+" 帧 · "+f.reason+" · "+statuses[state];
     b.setAttribute("aria-label",b.title);
     b.dataset.status=state;
+    const fRec=review.frames[f.id];
+    const hasProp=proposals(f).some(p=>!fRec?.handled?.includes(p.key));
+    b.dataset.hasProposal=String(hasProp);
     b.querySelector("b").textContent=confirmed(f)?"✓":state==="skip"?"–":state==="edited"?"✎":"";
   }
   const tile=$("q"+frame.id);
@@ -311,7 +314,7 @@ function vector(tag,attrs) {
 
 
 function drawMap(w,h,s) {
-  const map=$("map"),area=$("overview");
+  const map=$("map"),area=$("overview"),marks=$("mapMarks");
   const maxHeight=matchMedia("(max-width:960px)").matches ? 170 :
     Math.max(50,area.parentNode.clientHeight-198);
   const width=Math.min(area.clientWidth,maxHeight*frame.w/frame.h);
@@ -322,6 +325,28 @@ function drawMap(w,h,s) {
     left:100*(view.cx-bw/2)/frame.w+"%",top:100*(view.cy-bh/2)/frame.h+"%",
     width:100*bw/frame.w+"%",height:100*bh/frame.h+"%"
   });
+  if(marks){
+    marks.setAttribute("viewBox","0 0 "+frame.w+" "+frame.h);
+    marks.replaceChildren();
+    if(!raw){
+      const r=Math.max(frame.w,frame.h)*0.018;
+      for(const item of current.shapes){
+        const b=box(item);
+        const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+        c.setAttribute("cx",b.x);c.setAttribute("cy",b.y);c.setAttribute("r",r);
+        c.setAttribute("fill",colors[item.label]);c.setAttribute("fill-opacity",".75");
+        c.setAttribute("stroke","#121210");c.setAttribute("stroke-width",r*0.35);
+        marks.append(c);
+      }
+      if(active){
+        const b=box(active.shape);
+        const ring=document.createElementNS("http://www.w3.org/2000/svg","circle");
+        ring.setAttribute("cx",b.x);ring.setAttribute("cy",b.y);ring.setAttribute("r",r*1.85);
+        ring.setAttribute("fill","none");ring.setAttribute("stroke","#fd7106");ring.setAttribute("stroke-width",r*0.55);
+        marks.append(ring);
+      }
+    }
+  }
 }
 function geometry(preview=null){
   const w=stage.clientWidth,h=stage.clientHeight;
@@ -344,15 +369,18 @@ function geometry(preview=null){
   const order=current.shapes.map((item,i)=>({item,i})).sort((a,b)=>
     Number(a.i===chosen)-Number(b.i===chosen) || Number(a.item.label==="ball")-Number(b.item.label==="ball") || b.i-a.i);
   if(active && !draw)order.push({item:active.shape,i:-1});
+  const hasFocus=(active || chosen>=0) && !draw;
   for(const {item:original,i} of order){
     if(draw?.replace===i)continue;
     const proposed=i===-1;
     const selected=(proposed || chosen===i) && !draw;
     const item=(selected && preview) || original;
     const deletion=proposed && active.action==="delete";
-    const color=deletion?"#ff876f":colors[item.label];
+    const color=deletion?"#ff6b78":colors[item.label];
     const attrs={points:item.points.join(" "),stroke:color,fill:color,
-      "fill-opacity":selected ? .085 : .035,"stroke-width":(selected?2.1:1.5)/s,"data-shape":i};
+      "stroke-opacity":selected?1:hasFocus?.46:.88,
+      "fill-opacity":selected ? .1 : hasFocus ? .02 : .04,
+      "stroke-width":(selected?2.2:1.5)/s,"data-shape":i};
     if(proposed)attrs["stroke-dasharray"]=6/s+" "+3/s;
     vector("polygon",attrs);
     if(!selected)continue;
@@ -410,6 +438,7 @@ function renderProposals(){
   $("position").textContent=(index+1)+" / "+list.length;
   $("before").onclick=()=>showProposal(list[(index+list.length-1)%list.length]);
   $("after").onclick=()=>showProposal(list[(index+1)%list.length]);
+  $("proposalSource").textContent=active?c.source:"";
   $("action").textContent=({add:"补标",delete:"删除",replace:"修正",relabel:"改为"})[c.action]+names[c.shape.label];
   $("resume").textContent="查看建议 · "+$("action").textContent+"  →";
   $("resume").onclick=()=>showProposal(c);
@@ -831,6 +860,36 @@ document.addEventListener("keydown",e=>{
     render();return;
   }
   if(draw && e.key==="Enter"){e.preventDefault();finish();return;}
+  if(!e.ctrlKey && !e.metaKey && !e.altKey){
+    const k=e.key.toLowerCase();
+    if(k>="1" && k<="6"){
+      const lbl=project.labels[Number(k)-1];
+      if(lbl){
+        e.preventDefault();
+        if(draw){$("category").value=lbl;begin(lbl==="ball");}
+        else {
+          const idx=current.shapes.findIndex(s=>s.label===lbl);
+          if(idx>=0)select(idx);
+          else add(lbl);
+        }
+        return;
+      }
+    }
+    if(!draw){
+      if(k==="a" && active && !$("proposals").hidden && !$("proposal").hidden){e.preventDefault();$("apply").click();return;}
+      if(k==="x" && active && !$("proposals").hidden && !$("proposal").hidden){e.preventDefault();$("ignore").click();return;}
+      if(e.key==="[" && !$("switch").hidden){e.preventDefault();$("before").click();return;}
+      if(e.key==="]" && !$("switch").hidden){e.preventDefault();$("after").click();return;}
+      if(k==="v"){e.preventDefault();$("pointer").click();return;}
+      if(k==="h"){e.preventDefault();$("pan").click();return;}
+      if(k==="d"){e.preventDefault();$("add").click();return;}
+      if(k==="f"){e.preventDefault();$("locate").click();return;}
+      if(k==="0"){e.preventDefault();$("fit").click();return;}
+      if(k==="c"){e.preventDefault();$("compare").click();return;}
+      if(k==="s"){e.preventDefault();$("skip").click();return;}
+      if((e.key==="Delete" || e.key==="Backspace") && chosen>=0){e.preventDefault();$("remove").click();return;}
+    }
+  }
   if(draw)return;
   if(e.key==="ArrowLeft" || e.key==="ArrowRight"){
     e.preventDefault();step(e.key==="ArrowLeft"?-1:1);

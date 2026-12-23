@@ -9,7 +9,18 @@
 </head>
 <body>
 <header>
-  <div class="brand"><svg viewBox="0 0 30 30" width="29" height="29" aria-hidden="true"><path d="M10 2v21h2V14l15-6Z" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M7 19c-8 2-7 8 4 8s14-6 8-8"/><circle fill="currentColor" cx="22" cy="16" r="2"/></svg>GolfRef</div>
+  <div class="brand">
+    <svg class="brand-mark" viewBox="160 350 384 320" fill="none" aria-hidden="true">
+      <g stroke="#FD7106" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke-width="8.5" d="M360 464 C365 457 365 449 361 443 C353 435 343 428 330 427 L313 407 L305 434 L285 427 C289 447 294 465 300 477 C307 491 296 505 285 518 C268 537 259 552 259 568 C259 593 279 611 314 611 H239 C219 611 208 604 208 590 C208 579 215 571 224 571"/>
+        <path stroke-width="8.5" d="M344 489 C366 483 381 466 393 447 C399 436 407 429 416 426"/>
+        <path stroke-width="8.5" d="M414 446 C406 459 405 476 394 491 C384 506 372 516 362 528 C350 542 344 558 345 575 C345 584 343 590 341 595 C350 596 357 601 356 611 H334"/>
+        <path stroke-width="14" d="M462 382 V556 C462 589 473 605 501 605 H512"/>
+        <path stroke-width="14" d="M416 425 H512"/>
+      </g>
+    </svg>
+    <span>GolfRef</span>
+  </div>
   <i></i><span class="crumb">标注复核</span><span class="crumb slash">/</span><h1 id="title"></h1>
   <select id="clips" aria-label="切换视频"></select>
   <span class="spacer"></span>
@@ -25,11 +36,11 @@
   <aside class="context">
     <div class="row frameTitle"><strong id="frameNo"></strong><span class="spacer"></span><span id="clock"></span></div>
     <div id="overview">
-      <button id="map" aria-label="整帧定位，点击切换位置" title="点击或拖动，移动取景框"><img id="whole" alt="整帧定位图" draggable="false"><span id="window"></span></button>
+      <button id="map" aria-label="整帧定位，点击切换位置" title="点击或拖动，移动取景框"><img id="whole" alt="整帧定位图" draggable="false"><svg id="mapMarks" aria-hidden="true"></svg><span id="window"></span></button>
     </div>
     <div class="row mapActions">
-      <button id="reset" data-icon="fit" title="显示完整画面">整帧</button>
-      <button id="locate" data-icon="target" title="对准当前建议或选中目标">定位</button>
+      <button id="reset" data-icon="fit" title="显示完整画面 (0)">整帧</button>
+      <button id="locate" data-icon="target" title="对准当前建议或选中目标 (F)">定位</button>
     </div>
     <div class="row source">
       <button id="movie" data-icon="play" title="回看原片与口述">回看原片</button>
@@ -39,26 +50,26 @@
   <main>
     <div class="bar">
       <div class="row" id="tools">
-        <button id="pointer" data-icon="pointer" aria-label="选择并编辑" title="选择并编辑"></button>
-        <button id="pan" data-icon="pan" aria-label="拖动画面" title="拖动画面"></button>
-        <button id="add" data-icon="edit" title="补画轮廓" aria-label="补画"><span>补画</span></button>
+        <button id="pointer" data-icon="pointer" aria-label="选择并编辑" title="选择并编辑 (V)"></button>
+        <button id="pan" data-icon="pan" aria-label="拖动画面" title="拖动画面 (H)"></button>
+        <button id="add" data-icon="edit" title="补画轮廓 (D)" aria-label="补画"><span>补画</span></button>
         <i></i>
-        <button id="undo" data-icon="undo" aria-label="撤销" title="撤销 ⌘ Z"></button>
-        <button id="redo" data-icon="redo" aria-label="重做" title="重做 ⇧ ⌘ Z"></button>
+        <button id="undo" data-icon="undo" aria-label="撤销" title="撤销 ⌘Z"></button>
+        <button id="redo" data-icon="redo" aria-label="重做" title="重做 ⇧⌘Z"></button>
       </div>
       <div class="row" id="drawTools" hidden>
         <select id="category" aria-label="绘制类别"></select>
         <button id="circle">圆形</button><button id="polygon">多边形</button>
-        <button id="backPoint" data-icon="undo" title="撤销上一个点" aria-label="撤销上一个点"></button>
-        <button id="finish" class="soft">完成</button><button id="cancel">取消</button>
+        <button id="backPoint" data-icon="undo" title="撤销上一个点 (⌘Z)" aria-label="撤销上一个点"></button>
+        <button id="finish" class="soft" title="闭合轮廓 (Enter)">完成</button><button id="cancel" title="取消 (Esc)">取消</button>
       </div>
       <span class="spacer"></span>
       <button id="raw" data-icon="eye" aria-label="按住查看原图" title="按住查看原图，松开恢复标注"><span>原图</span><kbd>空格</kbd></button>
-      <button id="compare" data-icon="columns" title="并排对照" aria-label="并排对照"><span>对照</span></button>
+      <button id="compare" data-icon="columns" title="并排对照 (C)" aria-label="并排对照"><span>对照</span></button>
       <i></i>
       <div class="row zoom">
         <button id="minus" data-icon="minus" aria-label="缩小"></button>
-        <button id="fit" aria-label="缩放到整帧" title="缩放到整帧"></button>
+        <button id="fit" aria-label="缩放到整帧" title="缩放到整帧 (0)"></button>
         <button id="plus" data-icon="plus" aria-label="放大"></button>
       </div>
     </div>
@@ -76,18 +87,21 @@
     <div class="sheet">
       <section id="proposals" hidden>
         <div class="row sectionTitle">
-          <h2>修改建议</h2><span class="spacer"></span>
+          <h2>修改建议</h2><span id="proposalSource" class="sourceTag"></span><span class="spacer"></span>
           <div class="row" id="switch">
-            <button id="before" data-icon="left" aria-label="上一条建议"></button>
-            <small id="position"></small><button id="after" data-icon="right" aria-label="下一条建议"></button>
+            <button id="before" data-icon="left" aria-label="上一条建议" title="上一条建议 ([)"></button>
+            <small id="position"></small><button id="after" data-icon="right" aria-label="下一条建议" title="下一条建议 (])"></button>
           </div>
         </div>
         <button id="resume" class="light" hidden></button>
         <div id="proposal">
-          <button id="showProposal" title="定位到建议位置"><b class="dot"></b><strong id="action"></strong><span class="spacer"></span><small id="dims"></small></button>
+          <button id="showProposal" title="定位到建议位置 (F)"><b class="dot"></b><strong id="action"></strong><span class="spacer"></span><small id="dims"></small></button>
           <p id="reason"></p>
           <p id="proposalHelp"></p>
-          <div class="row choice"><button id="ignore">忽略</button><button class="soft" id="apply" data-icon="check">采纳</button></div>
+          <div class="row choice">
+            <button id="ignore" title="忽略本条建议 (X)">忽略<kbd>X</kbd></button>
+            <button class="soft" id="apply" data-icon="check" title="采纳到草稿 (A)">采纳<kbd>A</kbd></button>
+          </div>
         </div>
       </section>
       <section id="guide" hidden>
@@ -102,8 +116,8 @@
         <div id="objects"></div>
         <div class="row" id="actions" hidden>
           <select id="relabel" aria-label="更改选中类别"></select>
-          <button id="redraw">重画</button>
-          <button id="remove" data-icon="trash" title="从草稿中删除">删除</button>
+          <button id="redraw" title="重画替换当前轮廓">重画</button>
+          <button id="remove" data-icon="trash" title="从草稿中删除 (Delete)">删除</button>
         </div>
         <p id="editHelp" hidden></p>
         <div id="missing" hidden></div>
@@ -118,8 +132,8 @@
     <footer>
       <div class="row frameState"><span id="status"></span><span class="spacer"></span><small id="split"></small></div>
       <div class="row decisions">
-        <button id="skip">跳过</button>
-        <button id="approve" class="primary"><span id="approveText"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h12m-6-6 6 6-6 6"/></svg></button>
+        <button id="skip" title="跳过本帧 (S)">跳过</button>
+        <button id="approve" class="primary" title="确认并进入下一帧 (Enter)"><span id="approveText"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10h12m-6-6 6 6-6 6"/></svg></button>
       </div>
     </footer>
   </section>
@@ -148,6 +162,16 @@
     <details id="bill"><summary>模型与费用</summary><p id="usage"></p><p id="batchUsage"></p><p id="samUsage"></p></details>
   </div>
   <h3>确认前检查</h3><p>请核对整帧中可见的球、草地、人工铺面、实体路沿、旗杆和标桩。只保存草稿中的轮廓，未采纳的建议不会加入标注。</p>
+  <details class="shortcuts"><summary>键盘快捷键</summary>
+    <div class="shortcutGrid">
+      <span><kbd>A</kbd> 采纳建议</span><span><kbd>X</kbd> 忽略建议</span>
+      <span><kbd>[</kbd> <kbd>]</kbd> 切换建议</span><span><kbd>空格</kbd> 按住看原图</span>
+      <span><kbd>V</kbd> / <kbd>H</kbd> / <kbd>D</kbd> 编辑·拖动·补画</span><span><kbd>F</kbd> / <kbd>0</kbd> 定位·整帧</span>
+      <span><kbd>C</kbd> 并排对照</span><span><kbd>Delete</kbd> 删除选中</span>
+      <span><kbd>←</kbd> <kbd>→</kbd> 切帧</span><span><kbd>Enter</kbd> 确认并下一帧</span>
+      <span><kbd>1</kbd>–<kbd>6</kbd> 切换类别</span><span><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> 撤销·重做</span>
+    </div>
+  </details>
 </dialog>
 <dialog id="notes">
   <div class="row"><h2>本帧备注</h2><span class="spacer"></span><button class="close" aria-label="关闭" data-icon="close"></button></div>
