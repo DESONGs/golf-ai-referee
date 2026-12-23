@@ -25,7 +25,9 @@ function evidence(c) {
 }
 document.addEventListener('click',e=>{
   const part=e.target.closest('[data-cut]');if(!part)return;
-  const v=part.closest('.gridCase').querySelector('video');
+  const box=part.closest('.gridCase');
+  const v=box.querySelector('video');
+  box.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('is-cue',b===part));
   v.pause();
   v.currentTime=Number(part.dataset.cut);
   if(v.readyState<1)v.addEventListener('loadedmetadata',()=>v.currentTime=Number(part.dataset.cut),{once:true});
@@ -53,6 +55,20 @@ function focusItem() {
 }
 function afterPage(){
   highlightStep(focusItem());
+  document.querySelectorAll('#app .gridCase').forEach(box=>{
+    const v=box.querySelector('video');
+    if(!v || v.dataset.cueBound)return;
+    v.dataset.cueBound='1';
+    const syncCue=()=>{
+      const t=v.currentTime||0;
+      const btns=[...box.querySelectorAll('[data-cut]')];
+      let activeBtn=btns[0];
+      for(const b of btns){if(t>=Number(b.dataset.cut)-0.4)activeBtn=b;}
+      btns.forEach(b=>b.classList.toggle('is-cue',b===activeBtn));
+    };
+    v.addEventListener('timeupdate',syncCue);
+    v.addEventListener('seeked',syncCue);
+  });
   requestAnimationFrame(()=>{
     // Keep the latest message in view, even after the prototype clears its toast.
     const c=state.cases.find(field);
