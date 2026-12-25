@@ -55,16 +55,77 @@ assert.equal(await page.locator('.report figure img').count(),2)
 assert.equal(await page.locator('aside').last().innerText().then(t=>t.includes('97%')),false)
 await page.waitForTimeout(620)
 await page.screenshot({path:'work/decision-desktop.png'})
-// Verify interactive evidence lightbox and 3-step referee pre-sign checklist.
+// Verify active cue highlight color (#FD7106), checklist in-place update (no video reset), lightbox tab switch & desktop jump (0 errors).
+await page.locator('[data-cut="5.631"]').first().click()
+await page.waitForTimeout(150)
+const cueBorder=await page.locator('#app .gridCase .cuts button.is-cue').first().evaluate(el=>getComputedStyle(el).borderLeftColor)
+assert.match(cueBorder,/^rgba?\(253, 113, 6/)
+const beforeCheckTime=await page.locator('#app .gridCase video').first().evaluate(v=>v.currentTime)
+assert.ok(Math.abs(beforeCheckTime-5.631)<0.3)
+await page.locator('[data-verify="site"]').first().click()
+assert.match(await page.locator('.verification [data-verify-count]').first().innerText(),/已核 1\/3/)
+const afterCheckTime=await page.locator('#app .gridCase video').first().evaluate(v=>v.currentTime)
+assert.ok(Math.abs(afterCheckTime-beforeCheckTime)<0.2,'Checklist toggle must not reset video time')
 await page.locator('[data-plate="ball"]').first().click()
 assert.equal(await page.locator('#plateModal').isVisible(),true)
+await page.locator('#plateModal [data-pm-tab="cart"]').click()
 await page.locator('#plateModal [data-pm="toggle"]').click()
 assert.equal(await page.locator('#plateModal .pm-stage.hide-svg').count(),1)
-await page.locator('#plateModal [data-pm="close"]').click()
+await page.locator('#plateModal [data-pm="jump"]').click()
+await page.waitForTimeout(180)
 assert.equal(await page.locator('#plateModal').isVisible(),false)
+const jumpedTime=await page.locator('#app .gridCase video').first().evaluate(v=>v.currentTime)
+assert.ok(Math.abs(jumpedTime-12.037)<0.35,'Lightbox jump must seek video cleanly without errors')
+// Verify 1280x720 laptop ergonomics: pinned decision dock visible + lightbox buttons unclipped.
+await page.setViewportSize({width:1280,height:720})
+await page.waitForTimeout(220)
+const dockBox=await page.locator('.ai-dock [data-action="approve-case"]').first().boundingBox()
+assert.ok(dockBox && dockBox.y+dockBox.height<=720.5,'Approve button must stay visible inside 1280x720')
+await page.screenshot({path:'work/qa-1280x720-desk.png'})
+await page.locator('[data-plate="cart"]').first().click()
+await page.waitForTimeout(180)
+const modalCheck=await page.evaluate(()=>{
+  const dlg=document.getElementById('plateModal').getBoundingClientRect();
+  const stage=document.querySelector('#plateModal .pm-stage').getBoundingClientRect();
+  const jump=document.querySelector('#plateModal [data-pm="jump"]').getBoundingClientRect();
+  const tog=document.querySelector('#plateModal [data-pm="toggle"]').getBoundingClientRect();
+  return {dlgBottom:dlg.bottom,stageW:stage.width,stageH:stage.height,jumpBottom:jump.bottom,togBottom:tog.bottom,vh:window.innerHeight};
+})
+assert.ok(modalCheck.stageH>=320 && modalCheck.stageW>=450,'1280x720 lightbox image stage must render at full size')
+assert.ok(modalCheck.jumpBottom<=modalCheck.dlgBottom+1 && modalCheck.jumpBottom<=modalCheck.vh,'1280x720 lightbox jump button must not clip')
+assert.ok(modalCheck.togBottom<=modalCheck.dlgBottom+1 && modalCheck.togBottom<=modalCheck.vh,'1280x720 lightbox toggle button must not clip')
+await page.screenshot({path:'work/qa-1280x720-modal.png'})
+await page.locator('#plateModal [data-pm="close"]').click()
+// Verify per-case checklist isolation (CASE-98 must not inherit CASE-97 checked items).
+await page.setViewportSize({width:1400,height:1030})
+await tap('switch-view','mobile')
+await page.locator('[data-action="toggle-caddie-composer"]').first().click()
+await tap('caddie-submit')
+await tap('switch-view','desktop')
+const newCaseCount=await page.locator('.verification [data-verify-count]').first().innerText()
+assert.equal(newCaseCount,'确认后再签发','New case must start with 0/3 checks')
+// Switch back to CASE-97 (which still remembers 1/3) and clean up temp CASE-98 so downstream steps run on CASE-97.
+await page.evaluate(()=>{state.cases.shift();state.selectedCaseId=state.cases[0].id;state.caddieActiveCaseId=state.cases[0].id;render();})
+assert.match(await page.locator('.verification [data-verify-count]').first().innerText(),/已核 1\/3/)
 await page.locator('[data-verify="site"]').first().click()
-assert.match(await page.locator('.verification .eyeline span').first().innerText(),/已核 1\/3/)
-await page.locator('[data-verify="site"]').first().click()
+// Verify 390x844 mobile lightbox jump automatically switches from AI pane to Chat/Video pane and seeks cleanly.
+await page.setViewportSize({width:390,height:844})
+await page.evaluate(()=>{state.desktopMobilePane='ai';render();})
+await page.waitForTimeout(160)
+await page.screenshot({path:'work/qa-390-desk-ai.png'})
+await page.locator('.mobileplate [data-plate="cart"]').first().click()
+await page.waitForTimeout(150)
+await page.locator('#plateModal [data-pm="jump"]').click()
+await page.waitForTimeout(220)
+const mobJump=await page.evaluate(()=>{
+  const v=document.querySelector('#app .gridCase video');
+  return {pane:state.desktopMobilePane,vw:v?v.offsetWidth:0,t:v?v.currentTime:0,sw:document.body.scrollWidth};
+})
+assert.equal(mobJump.pane,'chat')
+assert.ok(mobJump.vw>100 && Math.abs(mobJump.t-12.037)<0.35,'Mobile jump must reveal visible video at target timestamp')
+assert.ok(mobJump.sw<=391)
+await page.setViewportSize({width:1400,height:1030})
+await page.waitForTimeout(160)
 
 await tap('open-drawer','delay');await tap('set-delay-cat','要求球童补拍')
 await page.fill('#delay-note-input',text.delay)

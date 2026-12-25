@@ -27,12 +27,13 @@ sub('球童询问抛球方向','口述没有给出判法')
 sub('<!-- Rule Header -->','${field(c)?reportHead(c,p):`<!-- Rule Header -->')
 sub('<!-- Turnsu Agent Approval Gate (2px #FD7106 Left Rail) -->', '''`}
               <!-- Turnsu Agent Approval Gate (2px #FD7106 Left Rail) -->''')
+sub('''<aside class="${state.desktopMobilePane === 'ai' ? 'flex' : 'hidden'} lg:flex lg:col-span-4 flex-col min-h-0 overflow-y-auto custom-scroll">''','''<aside class="ai-col ${state.desktopMobilePane === 'ai' ? 'flex' : 'hidden'} lg:flex lg:col-span-4 flex-col min-h-0"><div class="ai-scroll flex-1 min-h-0 overflow-y-auto custom-scroll">''')
 sub('''<div class="px-6 py-4 hl-b space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="ts-kicker">${p.aiSecondary ?''','''<div class="${field(c)?'fieldWrap':'px-6 py-4'} hl-b space-y-3">
+                  <span class="ts-kicker">${p.aiSecondary ?''','''<div class="${field(c)?'fieldWrap':'px-6 py-4'} space-y-3">
                 ${field(c)?reportAction(c,p):`<div class="flex items-center justify-between">
                   <span class="ts-kicker">${p.aiSecondary ?''')
-sub('<!-- Primary Human Decision Controls','`}\n                <!-- Primary Human Decision Controls')
+sub('<!-- Primary Human Decision Controls','`}</div></div>\n              <div class="ai-dock hl-t space-y-2.5">\n                <!-- Primary Human Decision Controls')
 sub('''<div class="my-3 ts-agent-gate space-y-1.5 text-xs">''','''${field(detailCase)?mobileRec(detailCase,dp):`<div class="my-3 ts-agent-gate space-y-1.5 text-xs">''')
 sub('''                </div>
               </div>

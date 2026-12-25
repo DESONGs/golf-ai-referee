@@ -1,27 +1,27 @@
-:root{--bar:44px;color-scheme:light}
-html{scroll-padding-top:calc(var(--bar) + 72px)}
+:root{--bar:38px;color-scheme:light}
+html{scroll-padding-top:calc(var(--bar) + 64px)}
 body{font-family:'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#fff;margin:0}
 
-/* Turnsu v3.3 Slim 44px Hairline Stepper Rail (2px #FD7106 Active Underline) */
+/* Turnsu v3.3 Quiet 38px Hairline Demo Stepper Rail (2px #FD7106 Active Underline) */
 #walk{
-  font:12.5px/1.4 'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-  color:#f5f2ed;background:#141312;border-bottom:1px solid rgba(245,242,237,.12);
+  font:12px/1.35 'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#f5f2ed;background:#141312;border-bottom:1px solid rgba(245,242,237,.11);
   box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
-  gap:16px;padding:0 24px;height:var(--bar);position:sticky;top:0;z-index:45
+  gap:14px;padding:0 20px;height:var(--bar);position:sticky;top:0;z-index:45
 }
-#walk strong{font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:8px}
+#walk strong{font-size:12.5px;font-weight:600;white-space:nowrap;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:7px}
 #walk strong i{
-  color:#ff9e52;font-size:12px;letter-spacing:.04em;margin-right:2px;
+  color:#ff9e52;font-size:11.5px;letter-spacing:.04em;
   font-variant-numeric:tabular-nums;font-style:normal;font-family:'SF Mono',ui-monospace,monospace
 }
-#walk small{color:rgba(245,242,237,.54);font-size:11.5px;white-space:nowrap}
+#walk small{color:rgba(245,242,237,.48);font-size:11px;white-space:nowrap}
 #milestones{display:flex;align-items:stretch;gap:14px;overflow:auto;scrollbar-width:none;height:100%;position:relative}
 #milestones a{
   position:relative;font-weight:500;text-decoration:none;cursor:pointer;
-  color:rgba(245,242,237,.64);white-space:nowrap;display:inline-flex;gap:6px;
+  color:rgba(245,242,237,.6);white-space:nowrap;display:inline-flex;gap:5px;
   align-items:center;padding:0 2px;height:100%;transition:color .14s ease
 }
-#milestones a b{color:rgba(245,242,237,.42);font:500 11px 'SF Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#milestones a b{color:rgba(245,242,237,.38);font:500 10.5px 'SF Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
 #milestones a:hover{color:#f5f2ed}
 #milestones a[aria-current=step]{color:#f5f2ed;font-weight:600}
 #milestones a[aria-current=step] b{color:#ff9e52}
@@ -29,14 +29,14 @@ body{font-family:'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-ser
   content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:#fd7106
 }
 
-#app{min-height:calc(100dvh - var(--bar));--td-header-height:56px}
+#app{min-height:calc(100dvh - var(--bar));--td-header-height:52px}
 #app header{top:var(--bar)}
 #app .ts-row:not(.is-active) .text-xs{color:var(--td-text-color-secondary)}
 #app [data-action=switch-view]{font-size:13px}
-#app .ts-device-surface{height:min(725px,calc(100dvh - var(--bar) - 210px));min-height:585px}
+#app .ts-device-surface{height:min(720px,calc(100dvh - var(--bar) - 188px));min-height:560px}
 #app .ts-device-surface>div:first-child,#app .ts-device-surface>div:last-child:not(.overflow-y-auto){flex-shrink:0}
 #app .ts-device-surface .overflow-y-auto{overscroll-behavior:contain}
-#app .desk-grid{height:calc(100dvh - var(--bar) - 57px)}
+#app .desk-grid{height:calc(100dvh - var(--bar) - 53px)}
 #app .demoSmall{font-size:12px;color:var(--td-text-color-secondary)}
 
 /* Borderless Hairline Video + Interactive Cue Rail */
@@ -45,29 +45,33 @@ body{font-family:'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-ser
   border-radius:6px;overflow:hidden;background:var(--td-bg-color-subtle);
   border:1px solid var(--td-hairline);isolation:isolate
 }
-.gridCase video{display:block;height:330px;width:186px;max-width:100%;object-fit:contain;background:#121210;align-self:center}
-.gridCase.compact video{width:133px;height:236px}
-.gridCase .cuts{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 16px;gap:0}
-.gridCase .cuts p{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--td-text-color-secondary);margin:0 0 6px}
-.gridCase .cuts button{
+#app .gridCase video{display:block;height:290px;width:163px;max-width:100%;object-fit:contain;background:#121210;align-self:center}
+#app .gridCase.compact video{width:130px;height:230px}
+#app .gridCase .cuts{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;gap:0}
+#app .gridCase .cuts p{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--td-text-color-secondary);margin:0 0 6px}
+#app .gridCase .cuts button{
   cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:2px;width:100%;
-  font-size:13px;padding:10px 8px 10px 10px;border:0;border-left:2px solid transparent;
+  font-size:13px;padding:9px 8px 9px 10px;border:0;border-left:2px solid transparent;
   background:transparent;color:var(--td-text-color-primary);
-  border-bottom:1px solid var(--td-hairline-subtle);transition:background-color .14s ease,border-color .14s ease
+  border-bottom:1px solid var(--td-hairline-subtle);
+  transition:background-color .14s ease,border-color .14s ease
 }
-.gridCase .cuts button:hover{background:var(--td-bg-color-row-hover)}
-.gridCase .cuts button:hover span,.gridCase .cuts button:focus-visible span{color:var(--turnsu-orange-text)}
-.gridCase .cuts button.is-cue{border-left-color:#fd7106;background:var(--td-bg-color-row-active)}
-.gridCase .cuts button:last-child{border-bottom:0}
-.gridCase .cuts .mono{font-size:11px;color:var(--turnsu-orange-text)}
-.gridCase .cuts button em{font-style:normal;font-size:12px;color:var(--td-text-color-secondary);line-height:1.48;margin-top:1px}
-.gridCase.compact .cuts{padding:6px 10px}
-.gridCase.compact .cuts p{font-size:11px}
-.gridCase.compact .cuts button{font-size:12px;padding:7px 6px 7px 8px}
-.gridCase.compact .cuts .mono{font-size:11px}
-.gridCase.compact .cuts em{display:none}
+#app .gridCase .cuts button:hover{background:var(--td-bg-color-row-hover)}
+#app .gridCase .cuts button:hover span,#app .gridCase .cuts button:focus-visible span{color:var(--turnsu-orange-text)}
+#app .gridCase .cuts button.is-cue{
+  border-left:2px solid #fd7106;
+  background:var(--td-bg-color-row-active)
+}
+#app .gridCase .cuts button:last-child{border-bottom:0}
+#app .gridCase .cuts .mono{font-size:11px;color:var(--turnsu-orange-text)}
+#app .gridCase .cuts button em{font-style:normal;font-size:12px;color:var(--td-text-color-secondary);line-height:1.45;margin-top:1px}
+#app .gridCase.compact .cuts{padding:5px 10px}
+#app .gridCase.compact .cuts p{font-size:11px}
+#app .gridCase.compact .cuts button{font-size:12px;padding:7px 6px 7px 8px}
+#app .gridCase.compact .cuts .mono{font-size:11px}
+#app .gridCase.compact .cuts em{display:none}
 
-.brief{font-size:13px;line-height:1.65;border-top:1px solid var(--td-hairline);padding:15px 0 18px;margin-top:3px}
+.brief{font-size:13px;line-height:1.65;border-top:1px solid var(--td-hairline);padding:14px 0 16px;margin-top:2px}
 .brief strong{font-size:13px;font-weight:600}
 .brief p{margin:5px 0 8px;color:var(--td-text-color-secondary)}
 .brief a{font-size:12px;color:var(--td-info-color);text-decoration:none;margin-right:14px;white-space:nowrap}
@@ -76,82 +80,61 @@ body{font-family:'PingFang SC','Inter',-apple-system,BlinkMacSystemFont,sans-ser
 #app .casefacts{display:flex;gap:8px;align-items:center;line-height:1.5;font-size:12px;margin-top:8px;color:var(--td-text-color-secondary)}
 #app .casefacts .mono{color:var(--turnsu-orange-text)}
 textarea.ts-input{line-height:1.55}
-#app .ts-agent-gate p{font-size:14px}
-#app .ts-row .mono{font-size:12px}
+#app .ts-agent-gate p{font-size:13.5px}
+#app .ts-row .mono{font-size:11.5px}
 #app .review-text{line-height:1.7}
 #app .ts-root{scrollbar-gutter:stable}
+/* Keep toast cleanly centered below header hairline so it never covers tabs or pinned decision dock */
+#app > .fixed.bottom-5{bottom:auto;top:calc(var(--bar) + 58px);left:16px;right:16px;margin-inline:auto;width:fit-content;max-width:min(440px,calc(100vw - 32px));height:auto;pointer-events:none}
 
-@media(min-width:1024px) and (max-width:1279px){
+/* Pinned Right-Column Decision Dock (Always Visible on 1280x720 & 1440x900) */
+#app .ai-col{overflow:hidden}
+#app .ai-scroll{overscroll-behavior:contain}
+#app .ai-dock{
+  flex-shrink:0;
+  background:var(--td-bg-color-page);
+  padding:12px 22px 14px;
+  max-height:62%;
+  overflow-y:auto
+}
+
+@media(max-width:1440px){
 #walk small{display:none}
+}
+@media(min-width:1024px) and (max-width:1279px){
 #app header{gap:6px;padding-inline:14px}
 #app header nav{gap:12px}
 #app header>div:last-child>.status-inline{display:none}
-#app .gridCase:not(.compact) video{width:152px;height:270px}
+#app .gridCase:not(.compact) video{width:144px;height:256px}
 #app .gridCase .cuts{padding-inline:10px}
-#app .gridCase .cuts button{padding-block:7px}
+#app .gridCase .cuts button{padding-block:6px}
 #app .desk-grid .ts-row{padding-inline:14px}
+#app .ai-dock{padding:11px 16px 12px}
 }
 @media(max-height:890px) and (min-width:1024px){
-#app .ts-device-surface{height:max(570px,calc(100dvh - var(--bar) - 192px))}
-#app .ts-device-surface>.px-5.pt-4{padding-block:10px}
-#app .ts-device-surface .py-3\.5{padding-block:9px}
-#app .ts-device-surface .gridCase.compact video{height:193px;width:109px}
+#app .ts-device-surface{height:max(545px,calc(100dvh - var(--bar) - 168px))}
+#app .ts-device-surface>.px-5.pt-4{padding-block:9px}
+#app .ts-device-surface .py-3\.5{padding-block:8px}
+#app .ts-device-surface .gridCase.compact video{height:184px;width:104px}
 #app .ts-device-surface .gridCase.compact .cuts p{display:none}
-#app .ts-device-surface .gridCase.compact .cuts button{padding-block:7px}
-#app .ts-device-surface .p-4{padding:11px}
-#app .gridCase:not(.compact) video{height:268px;width:151px}
-#app .gridCase:not(.compact) .cuts button{padding-block:7px}
+#app .ts-device-surface .gridCase.compact .cuts button{padding-block:6px}
+#app .ts-device-surface .p-4{padding:10px 14px}
+#app .gridCase:not(.compact) video{height:232px;width:130px}
+#app .gridCase:not(.compact) .cuts button{padding-block:6px}
 #app .mhead p{display:none}
-#app .mhead{padding-block:9px}
-#app .mwrap{padding-block:11px}
-#app textarea#caddie-text-input{height:65px}
+#app .mhead{padding-block:8px}
+#app .mwrap{padding-block:10px}
+#app textarea#caddie-text-input{height:64px}
 }
-@media(max-width:1023px){
-:root{--bar:42px}
-#walk{padding:0 14px;gap:10px}
-#walk small{display:none}
-#walk strong{font-size:0}
-#walk strong i{margin:0;font-size:12px}
-#milestones{gap:10px}
-#milestones a{padding:0 2px;font-size:12px}
-#milestones a b{font-size:10px}
-#app .desk-grid{height:auto}
-#app header{gap:0 8px;padding:0 14px;align-content:center}
-#app header>div:nth-of-type(1){gap:8px;flex:1 1 auto}
-#app header>div:nth-of-type(1) span{font-size:11px;white-space:nowrap}
-#app header>div:last-child>.status-inline{display:none}
-#app header>div:last-child button{padding:0 8px;height:27px}
-#app header nav{order:3;flex-basis:100%;justify-content:space-around;gap:10px}
-#app header nav .ts-nav-tab{height:38px;padding-inline:0;font-size:12px}
-#app .desk-grid .ts-sub-tab{font-size:12px}
-#app .ts-device-surface{height:auto;max-height:none;min-height:520px;border-radius:14px}
-#app .ts-device-surface>div.overflow-y-auto{flex:auto;overflow:visible}
-#app .mhead{padding:10px 16px}
-#app .mhead>div{gap:7px}
-#app .mhead h2{font-size:15px}
-#app .mhead p,#app .mhead .ts-kicker{display:none}
-#app .mhead .ts-sub-tab{padding-block:6px}
-#app .mwrap{padding:12px}
-#app .desk-grid .px-6{padding-inline:16px}
-#app .desk-grid .px-5{padding-inline:16px}
-#app .desk-grid section>div:first-child{padding-block:9px}
-#app .desk-grid .gridCase:not(.compact) video{width:145px;height:258px}
-#app .gridCase .cuts{padding-inline:10px}
-#app .gridCase .cuts button{padding-block:7px}
-#app .gridCase .cuts em{display:none}
-#app .gridCase .cuts p{font-size:11px}
-#app .desk-grid [data-action=dispatch-course]{font-size:11px;height:28px}
-#app .desk-grid h2{font-size:15px}
-#app .ts-device-surface .px-5{padding-inline:14px}
-#app .ts-device-surface .t-btn--sm{font-size:12px;padding-inline:7px}
-#app .ts-device-surface .gridCase.compact video{width:122px;height:217px}
-#app .ts-device-surface .gridCase .cuts button{font-size:12px}
-#app .ts-device-surface .ts-input{font-size:13px}
-#app .max-w-sm.fixed{max-width:calc(100vw - 28px);right:14px;bottom:12px}
-#app .ts-device-surface .px-4{padding-inline:12px}
+@media(max-height:760px) and (min-width:1024px){
+#app .gridCase:not(.compact) video{height:198px;width:112px}
+#app .gridCase:not(.compact) .cuts button{padding-block:4px}
+#app .gridCase:not(.compact) .cuts button em{display:none}
+#app .ai-dock{padding:10px 18px 11px}
+#app .ai-dock .t-btn{height:35px}
 }
 @media(min-width:1024px){
-#app .desk-grid{flex:0 0 auto;max-height:calc(100dvh - var(--bar) - 57px);overflow:hidden}
+#app .desk-grid{flex:0 0 auto;max-height:calc(100dvh - var(--bar) - 53px);overflow:hidden}
 #app .desk-grid>div.grid{grid-template-rows:minmax(0,1fr)}
 #app .desk-grid section>.overflow-y-auto{min-height:0}
 #app .desk-grid .ts-agent-gate p{font-size:13px}
@@ -162,14 +145,53 @@ textarea.ts-input{line-height:1.55}
 #app .max-w-6xl .space-y-4>:not([hidden])~:not([hidden]){margin-top:12px}
 #app .max-w-6xl article p,#app .max-w-6xl article .pl-3{line-height:1.7;font-size:13px}
 }
-#app .gridCase .cuts button:focus-visible{outline-offset:1px}
-#app .desk-grid .ts-agent-gate{line-height:1.65}
-#app .ts-device-surface .gridCase{border-radius:6px}
-#app .max-w-6xl article .hl-subtle-b{font-size:14px}
-#app .ts-device-surface .ts-agent-gate{color:var(--td-text-color-secondary)}
-#app .ts-device-surface .ts-agent-gate .text-\[13px\]{font-size:13px}
-#app .ts-device-surface .overflow-y-auto{scrollbar-width:thin}
 @media(max-width:1023px){
+:root{--bar:38px}
+#walk{padding:0 12px;gap:10px}
+#walk small{display:none}
+#walk strong{font-size:0}
+#walk strong i{margin:0;font-size:11.5px}
+#milestones{gap:10px}
+#milestones a{padding:0 2px;font-size:11.5px}
+#milestones a b{font-size:10px}
+#app .desk-grid{height:auto}
+#app .ai-col{overflow:visible}
+#app .ai-scroll{overflow:visible}
+#app .ai-dock{position:sticky;bottom:0;z-index:12;max-height:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(18,18,17,.06)}
+#app[data-theme="dark"] .ai-dock{box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+#app header{gap:0 8px;padding:0 14px;align-content:center}
+#app header>div:nth-of-type(1){gap:8px;flex:1 1 auto}
+#app header>div:nth-of-type(1) span{font-size:11px;white-space:nowrap}
+#app header>div:last-child>.status-inline{display:none}
+#app header>div:last-child button{padding:0 8px;height:27px}
+#app header nav{order:3;flex-basis:100%;justify-content:space-around;gap:10px}
+#app header nav .ts-nav-tab{height:38px;padding-inline:0;font-size:12px}
+#app .desk-grid .ts-sub-tab{font-size:12px}
+#app .ts-device-surface{height:auto;max-height:none;min-height:500px;border-radius:12px}
+#app .ts-device-surface>div.overflow-y-auto{flex:auto;overflow:visible}
+#app .mhead{padding:10px 16px}
+#app .mhead>div{gap:7px}
+#app .mhead h2{font-size:15px}
+#app .mhead p,#app .mhead .ts-kicker{display:none}
+#app .mhead .ts-sub-tab{padding-block:6px}
+#app .mwrap{padding:12px}
+#app .desk-grid .px-6{padding-inline:16px}
+#app .desk-grid .px-5{padding-inline:16px}
+#app .desk-grid section>div:first-child{padding-block:9px}
+#app .desk-grid .gridCase:not(.compact) video{width:142px;height:252px}
+#app .gridCase .cuts{padding-inline:10px}
+#app .gridCase .cuts button{padding-block:7px}
+#app .gridCase .cuts em{display:none}
+#app .gridCase .cuts p{font-size:11px}
+#app .desk-grid [data-action=dispatch-course]{font-size:11px;height:28px}
+#app .desk-grid h2{font-size:15px}
+#app .ts-device-surface .px-5{padding-inline:14px}
+#app .ts-device-surface .t-btn--sm{font-size:12px;padding-inline:7px}
+#app .ts-device-surface .gridCase.compact video{width:120px;height:213px}
+#app .ts-device-surface .gridCase .cuts button{font-size:12px}
+#app .ts-device-surface .ts-input{font-size:13px}
+#app .max-w-sm.fixed{bottom:auto;top:calc(var(--bar) + 90px);left:14px;right:14px;margin-inline:auto;width:fit-content;max-width:calc(100vw - 28px);height:auto;pointer-events:none}
+#app .ts-device-surface .px-4{padding-inline:12px}
 #app .desk-grid>div.grid,#app .desk-grid>div.grid>section{min-width:0}
 #app .max-w-6xl .px-6{padding-inline:15px}
 #app .max-w-6xl .py-5{padding-block:14px}
@@ -180,22 +202,19 @@ textarea.ts-input{line-height:1.55}
 #app .ts-device-surface select{min-width:0}
 #app .mwrap .max-w-\[392px\]{gap:4px;font-size:11px}
 #app .mwrap .max-w-\[392px\]>span:last-child{text-align:right}
-}
-#app .narrow-review{display:none}
-@media(max-width:1023px){
 #app .narrow-review{display:block;padding:10px 16px 12px;color:var(--td-text-color-secondary);font-size:13px;line-height:1.6;background:var(--ts-agent-gate-bg)}
 #app .narrow-review strong{color:var(--turnsu-orange-text)}
 #app .ts-device-surface .py-3\.5{padding-block:10px}
 #app .ts-device-surface>.px-5.pt-4{padding-block:8px}
 #app .ts-device-surface .p-4{padding-block:10px}
-#app .ts-device-surface .gridCase.compact video{height:199px;width:112px}
+#app .ts-device-surface .gridCase.compact video{height:196px;width:110px}
 #app .ts-device-surface .gridCase .cuts button{padding-block:5px}
 #app .mwrap .space-y-3>:not([hidden])~:not([hidden]){margin-top:8px}
 #app .mwrap{padding-top:8px}
-#app .mwrap .ts-device-surface .custom-scroll:has(.gridCase){height:clamp(345px,calc(100dvh - 430px),650px);overflow-y:auto;flex:auto}
+#app .mwrap .ts-device-surface .custom-scroll:has(.gridCase){height:clamp(340px,calc(100dvh - 410px),640px);overflow-y:auto;flex:auto}
 #app .mwrap .ts-device-surface .custom-scroll:has(#caddie-text-input){height:auto;overflow-y:visible}
 #app .ts-device-surface .overflow-y-auto{overscroll-behavior:auto}
-#app .desk-grid section>.overflow-y-auto{max-height:calc(100dvh - 330px);min-height:350px;flex:auto}
+#app .desk-grid section>.overflow-y-auto{max-height:calc(100dvh - 310px);min-height:330px;flex:auto}
 #app:has(article[data-new=yes]) .max-w-6xl.grid:has(article)>div:has(article){order:-1}
 #app .ts-device-surface .gridCase.compact .cuts p{font-size:11px}
 #app .max-w-6xl article .mono{font-size:11px}
@@ -203,11 +222,18 @@ textarea.ts-input{line-height:1.55}
 #app .desk-grid .pt-3\.5 button{font-size:12px}
 #app .desk-grid .text-\[15px\]{font-size:14px}
 }
-@media(max-height:820px) and (min-width:1024px){
-#app .ts-device-surface{height:max(540px,calc(100dvh - var(--bar) - 174px));min-height:540px}
-#app .mhead .ts-kicker{display:none}
-#app .mwrap{padding-block:10px}
-#app .ts-device-surface .py-3\.5{padding-block:7px}
-#app .ts-device-surface .gridCase.compact video{height:172px;width:97px}
-#app .ts-device-surface .gridCase.compact .cuts button{padding-block:5px}
+/* Edge-to-Edge Native Mobile Experience (< 640px — No Phone-Inside-Phone Bezel) */
+@media(max-width:639px){
+#app .mwrap{padding:0}
+#app .mwrap .max-w-\[392px\]{max-width:100%}
+#app .mwrap .max-w-\[392px\].flex{display:none}
+#app .ts-device-surface{max-width:100%;border:0;border-radius:0;box-shadow:none}
 }
+#app .narrow-review{display:none}
+#app .gridCase .cuts button:focus-visible{outline-offset:1px}
+#app .desk-grid .ts-agent-gate{line-height:1.65}
+#app .ts-device-surface .gridCase{border-radius:6px}
+#app .max-w-6xl article .hl-subtle-b{font-size:14px}
+#app .ts-device-surface .ts-agent-gate{color:var(--td-text-color-secondary)}
+#app .ts-device-surface .ts-agent-gate .text-\[13px\]{font-size:13px}
+#app .ts-device-surface .overflow-y-auto{scrollbar-width:thin}

@@ -25,8 +25,8 @@ function evidence(c) {
 }
 document.addEventListener('click',e=>{
   const part=e.target.closest('[data-cut]');if(!part)return;
-  const box=part.closest('.gridCase');
-  const v=box.querySelector('video');
+  const box=part.closest('.gridCase');if(!box)return;
+  const v=box.querySelector('video');if(!v)return;
   box.querySelectorAll('[data-cut]').forEach(b=>b.classList.toggle('is-cue',b===part));
   v.pause();
   v.currentTime=Number(part.dataset.cut);
@@ -68,6 +68,7 @@ function afterPage(){
     };
     v.addEventListener('timeupdate',syncCue);
     v.addEventListener('seeked',syncCue);
+    syncCue();
   });
   requestAnimationFrame(()=>{
     // Keep the latest message in view, even after the prototype clears its toast.
