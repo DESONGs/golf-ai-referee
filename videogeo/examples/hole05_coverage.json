@@ -1,0 +1,35 @@
+{
+  "all_frame_proposals": {
+    "A": {
+      "samples": 53,
+      "within_25cm": 53,
+      "within_50cm": 53,
+      "within_25cm_two_frames": 53
+    },
+    "B": {
+      "samples": 87,
+      "within_25cm": 87,
+      "within_50cm": 87,
+      "within_25cm_two_frames": 87
+    },
+    "C": {
+      "samples": 103,
+      "within_25cm": 103,
+      "within_50cm": 103,
+      "within_25cm_two_frames": 102
+    }
+  },
+  "same_frame_proposals": {
+    "samples": 243,
+    "within_25cm": 181,
+    "within_50cm": 221
+  },
+  "manual_to_fused_25cm": {
+    "samples": 243,
+    "matched": 191
+  },
+  "fused_to_manual_25cm": {
+    "samples": 183,
+    "matched": 171
+  }
+}
